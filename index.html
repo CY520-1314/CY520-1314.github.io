@@ -31,24 +31,24 @@
   .kicker {
     font-size: 0.78rem; letter-spacing: 0.45em; color: var(--accent);
     text-transform: uppercase; margin-bottom: 1.4rem;
-    opacity: 0; animation: rise .8s .1s ease-out forwards;
+    animation: rise .8s .1s ease-out backwards;
   }
   h1 {
     font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 700;
     line-height: 1.25; letter-spacing: 0.04em;
-    opacity: 0; animation: rise .8s .25s ease-out forwards;
+    animation: rise .8s .25s ease-out backwards;
   }
   .intro {
     margin-top: 1.6rem; max-width: 30em; color: var(--ink-soft); font-size: 1.02rem;
-    opacity: 0; animation: rise .8s .4s ease-out forwards;
+    animation: rise .8s .4s ease-out backwards;
   }
   .intro em { font-style: normal; color: var(--accent-deep); }
 
   /* ── 分隔线：细线 + 淡入 ── */
   .rule {
     border: none; border-top: 1px solid var(--rule); margin: 3.5rem 0;
-    transform-origin: left; transform: scaleX(0);
-    animation: draw 1s ease-out forwards;
+    transform-origin: left;
+    animation: draw 1s ease-out backwards;
   }
 
   /* ── 文章列表：编号 + 标题，非卡片、非居中 ── */
@@ -61,7 +61,7 @@
     display: flex; align-items: baseline; gap: 1.2rem;
     padding: 1rem 0; border-bottom: 1px solid var(--rule);
     transition: padding-left .35s cubic-bezier(.22,1,.36,1);
-    opacity: 0; animation: rise .7s ease-out forwards;
+    animation: rise .7s ease-out backwards;
   }
   .post:nth-child(2) { animation-delay: .1s; }
   .post:nth-child(3) { animation-delay: .2s; }
@@ -95,19 +95,20 @@
   .flink:hover { color: var(--ink); }
   .flink:hover::after { transform: scaleX(1); }
 
-  /* ── 滚动渐现 ── */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
-  .reveal.seen { opacity: 1; transform: none; }
+  /* ── 滚动渐现：JS 可用时才隐藏，默认可见 ── */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+  .js .reveal.seen { opacity: 1; transform: none; }
 
   @keyframes rise { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform:none; } }
   @keyframes draw { to { transform: scaleX(1); } }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+<script>document.body.className='js';</script>
 <div class="wrap">
 
   <header>
