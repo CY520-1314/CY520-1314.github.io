@@ -3,64 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CY520-1314 · 个人博客</title>
+<title>CY520-1314 · 博客</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --ink: #1c1a17;
+    --ink-soft: #6e6a63;
+    --paper: #faf7f2;
+    --accent: #b3541e;
+    --accent-deep: #8a3d12;
+    --rule: #e5ded3;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    color: #e2e8f0;
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px;
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.9;
+    letter-spacing: 0.02em;
   }
-  .card {
-    max-width: 640px; width: 100%;
-    background: rgba(30,41,59,.7);
-    border: 1px solid rgba(148,163,184,.2);
-    border-radius: 20px; padding: 48px 36px;
-    backdrop-filter: blur(10px);
+  a { color: inherit; text-decoration: none; outline: none; }
+
+  .wrap { max-width: 46rem; padding: 0 1.5rem; }
+
+  /* ── 顶部：名字大字排版，左对齐 ── */
+  header { padding: 7rem 0 4rem; }
+  .kicker {
+    font-size: 0.78rem; letter-spacing: 0.45em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 1.4rem;
+    opacity: 0; animation: rise .8s .1s ease-out forwards;
   }
-  .avatar {
-    width: 84px; height: 84px; border-radius: 50%;
-    background: linear-gradient(135deg,#6366f1,#22d3ee);
-    display:flex; align-items:center; justify-content:center;
-    font-size: 34px; font-weight:700; color:#fff; margin-bottom:20px;
+  h1 {
+    font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 700;
+    line-height: 1.25; letter-spacing: 0.04em;
+    opacity: 0; animation: rise .8s .25s ease-out forwards;
   }
-  h1 { font-size: 30px; margin-bottom: 6px; color:#fff; }
-  .sub { color:#94a3b8; margin-bottom:26px; font-size:15px; }
-  .links { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
-  .links a {
-    color:#22d3ee; text-decoration:none; font-size:14px;
-    border:1px solid rgba(34,211,238,.35); border-radius:999px;
-    padding:8px 18px; transition:.2s;
+  .intro {
+    margin-top: 1.6rem; max-width: 30em; color: var(--ink-soft); font-size: 1.02rem;
+    opacity: 0; animation: rise .8s .4s ease-out forwards;
   }
-  .links a:hover { background:rgba(34,211,238,.12); }
-  p { line-height:1.9; font-size:15px; color:#cbd5e1; }
-  .sec { margin-top:26px; }
-  .sec h2 { font-size:17px; color:#fff; margin-bottom:10px; }
+  .intro em { font-style: normal; color: var(--accent-deep); }
+
+  /* ── 分隔线：细线 + 淡入 ── */
+  .rule {
+    border: none; border-top: 1px solid var(--rule); margin: 3.5rem 0;
+    transform-origin: left; transform: scaleX(0);
+    animation: draw 1s ease-out forwards;
+  }
+
+  /* ── 文章列表：编号 + 标题，非卡片、非居中 ── */
+  section { margin-bottom: 3.5rem; }
+  h2 {
+    font-size: 0.85rem; letter-spacing: 0.35em; color: var(--ink-soft);
+    font-weight: 400; margin-bottom: 1.8rem;
+  }
+  .post {
+    display: flex; align-items: baseline; gap: 1.2rem;
+    padding: 1rem 0; border-bottom: 1px solid var(--rule);
+    transition: padding-left .35s cubic-bezier(.22,1,.36,1);
+    opacity: 0; animation: rise .7s ease-out forwards;
+  }
+  .post:nth-child(2) { animation-delay: .1s; }
+  .post:nth-child(3) { animation-delay: .2s; }
+  .post:nth-child(4) { animation-delay: .3s; }
+  .post:hover { padding-left: .8rem; }
+  .post .no { font-size: .8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .post .title { font-size: 1.15rem; font-weight: 600; transition: color .3s; }
+  .post:hover .title { color: var(--accent-deep); }
+  .post .date { margin-left: auto; font-size: .8rem; color: var(--ink-soft); white-space: nowrap; }
+
+  /* ── 关于我：两栏小版式（宽屏），错落感 ── */
+  .about { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 40rem) { .about { grid-template-columns: 9rem 1fr; } }
+  .about dt {
+    font-size: .85rem; color: var(--accent-deep); letter-spacing: .2em;
+  }
+  .about dd { color: var(--ink-soft); font-size: .95rem; }
+
+  /* ── 页脚链接：下划线动画，无色块 ── */
+  footer { padding: 2rem 0 6rem; }
+  .flink {
+    position: relative; font-size: .95rem; margin-right: 2rem;
+    color: var(--ink-soft); transition: color .3s;
+  }
+  .flink::after {
+    content: ""; position: absolute; left: 0; bottom: -3px;
+    width: 100%; height: 1px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .flink:hover { color: var(--ink); }
+  .flink:hover::after { transform: scaleX(1); }
+
+  /* ── 滚动渐现 ── */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.seen { opacity: 1; transform: none; }
+
+  @keyframes rise { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform:none; } }
+  @keyframes draw { to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar">C</div>
-    <h1>你好，我是 CY520-1314 👋</h1>
-    <div class="sub">欢迎来到我的个人博客</div>
+<div class="wrap">
 
-    <div class="sec">
-      <h2>关于我</h2>
-      <p>这里会写我的自我介绍。喜欢折腾技术，正在搭建属于自己的小天地，欢迎常来逛逛。</p>
-    </div>
+  <header>
+    <p class="kicker">Personal Blog</p>
+    <h1>李承运<br>的写作角落</h1>
+    <p class="intro">在这里记录<em>技术与生活</em>——写代码时踩过的坑，读书时划过的线，以及一些不值得发朋友圈、但值得留下来的念头。</p>
+  </header>
 
-    <div class="sec">
-      <h2>我在做什么</h2>
-      <p>记录学习笔记、踩坑经验，和一些有意思的小项目。</p>
-    </div>
+  <hr class="rule">
 
-    <div class="links">
-      <a href="https://github.com/CY520-1314" target="_blank">GitHub</a>
-      <a href="mailto:your@email.com">联系我</a>
-    </div>
-  </div>
+  <section class="reveal">
+    <h2>文 章</h2>
+    <a class="post" href="#"><span class="no">01</span><span class="title">第一篇文章，正在写</span><time class="date">2026-12</time></a>
+    <a class="post" href="#"><span class="no">02</span><span class="title">为什么把博客搬到了 GitHub Pages</span><time class="date">2026-12</time></a>
+    <a class="post" href="#"><span class="no">03</span><span class="title">占位：待补一篇文章</span><time class="date">—</time></a>
+  </section>
+
+  <hr class="rule">
+
+  <section class="reveal">
+    <h2>关 于</h2>
+    <dl class="about">
+      <dt>在做</dt><dd>折腾代码，把想法部署上线</dd>
+      <dt>在写</dt><dd>学习笔记、踩坑记录、偶发的随想</dd>
+      <dt>在此</dt><dd>xitide.top —— 用域名收藏自己的字</dd>
+    </dl>
+  </section>
+
+  <footer class="reveal">
+    <a class="flink" href="https://github.com/CY520-1314" target="_blank" rel="noopener">GitHub</a>
+    <a class="flink" href="mailto:your@email.com">写信给我</a>
+  </footer>
+
+</div>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
