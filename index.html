@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CY520-1314 · 博客</title>
+<title>拾光小站 · 博客</title>
 <style>
   :root {
     --ink: #1c1a17;
@@ -12,6 +12,7 @@
     --accent: #b3541e;
     --accent-deep: #8a3d12;
     --rule: #e5ded3;
+    --ease: cubic-bezier(.22,1,.36,1);
   }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
@@ -26,8 +27,61 @@
 
   .wrap { max-width: 46rem; padding: 0 1.5rem; }
 
+  /* ── 顶部导航：fixed 毛玻璃、无边框，汉堡按钮 ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 1.4rem;
+    background: rgba(250,247,242,.72);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: none;
+    animation: navdrop .7s ease-out backwards;
+  }
+  .nav .brand {
+    font-weight: 700; font-size: 1.05rem; letter-spacing: .12em;
+  }
+  .burger {
+    width: 40px; height: 40px; border: none; background: transparent;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 6px; cursor: pointer; padding: 0;
+  }
+  .burger span {
+    display: block; width: 22px; height: 1.5px; background: var(--ink);
+    transition: transform .45s var(--ease), opacity .3s ease;
+  }
+  .nav.open .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .nav.open .burger span:nth-child(2) { opacity: 0; transform: scaleX(.4); }
+  .nav.open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+  .menu {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9;
+    padding: 4.6rem 1.4rem 1.6rem;
+    background: rgba(250,247,242,.85);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .5s var(--ease);
+  }
+  .nav.open ~ .menu { clip-path: inset(0 0 0% 0); }
+  .menu a {
+    display: block; padding: .8rem 0;
+    font-size: 1.15rem; font-weight: 600;
+    opacity: 0; transform: translateY(-14px);
+    transition: opacity .35s ease, transform .45s var(--ease);
+  }
+  .menu a .no { font-size: .75rem; color: var(--accent); margin-right: .8rem; font-variant-numeric: tabular-nums; }
+  .nav.open ~ .menu a { opacity: 1; transform: none; }
+  .nav.open ~ .menu a:nth-child(1) { transition-delay: .12s; }
+  .nav.open ~ .menu a:nth-child(2) { transition-delay: .18s; }
+  .nav.open ~ .menu a:nth-child(3) { transition-delay: .24s; }
+  .nav.open ~ .menu a:nth-child(4) { transition-delay: .30s; }
+  .menu a:active { color: var(--accent-deep); }
+  .navmask {
+    position: fixed; inset: 0; z-index: 8; display: none;
+  }
+  .nav.open ~ .navmask { display: block; }
+
   /* ── 顶部：名字大字排版，左对齐 ── */
-  header { padding: 7rem 0 4rem; }
+  header { padding: 8.5rem 0 4rem; }
   .kicker {
     font-size: 0.78rem; letter-spacing: 0.45em; color: var(--accent);
     text-transform: uppercase; margin-bottom: 1.4rem;
@@ -101,6 +155,7 @@
 
   @keyframes rise { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform:none; } }
   @keyframes draw { to { transform: scaleX(1); } }
+  @keyframes navdrop { from { opacity:0; transform: translateY(-12px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
     .js .reveal { opacity: 1; transform: none; }
@@ -109,7 +164,22 @@
 </head>
 <body>
 <script>document.body.className='js';</script>
-<div class="wrap">
+
+<nav class="nav" id="nav">
+  <span class="brand">拾光小站</span>
+  <button class="burger" id="burger" aria-label="菜单" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="menu">
+  <a href="#top">首页</a>
+  <a href="#posts">文章</a>
+  <a href="#about">关于</a>
+  <a href="https://github.com/CY520-1314" target="_blank" rel="noopener">GitHub</a>
+</div>
+<div class="navmask" id="navmask"></div>
+
+<div class="wrap" id="top">
 
   <header>
     <p class="kicker">Personal Blog</p>
@@ -119,7 +189,7 @@
 
   <hr class="rule">
 
-  <section class="reveal">
+  <section class="reveal" id="posts">
     <h2>文 章</h2>
     <a class="post" href="#"><span class="no">01</span><span class="title">第一篇文章，正在写</span><time class="date">2026-12</time></a>
     <a class="post" href="#"><span class="no">02</span><span class="title">为什么把博客搬到了 GitHub Pages</span><time class="date">2026-12</time></a>
@@ -128,7 +198,7 @@
 
   <hr class="rule">
 
-  <section class="reveal">
+  <section class="reveal" id="about">
     <h2>关 于</h2>
     <dl class="about">
       <dt>在做</dt><dd>折腾代码，把想法部署上线</dd>
@@ -148,6 +218,18 @@
     if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
   }), { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const nav = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  const mask = document.getElementById('navmask');
+  function toggle(force) {
+    const open = force !== undefined ? force : !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  }
+  burger.addEventListener('click', () => toggle());
+  mask.addEventListener('click', () => toggle(false));
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => toggle(false)));
 </script>
 </body>
 </html>
