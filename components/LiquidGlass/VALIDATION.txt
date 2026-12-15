@@ -1,0 +1,57 @@
+Validation performed in the build workspace
+===========================================
+
+1. Full Java source compile against Android API-shape stubs:
+   RESULT: PASS
+   Files compiled: 38 Java source files.
+
+   Project compiler declaration:
+     sourceCompatibility JavaVersion.VERSION_1_7
+     targetCompatibility JavaVersion.VERSION_1_7
+
+   Installed javac is 21 and has removed -source/-target 7, so static compile
+   validation was performed with source/target 8 plus a language-feature scan.
+   No Java-8+ language constructs are used (no lambdas, method references,
+   interface default methods, records, sealed classes, or local-var syntax).
+
+2. Lua table bridge behavior:
+   - reflected length()+get(Object) fake Lua table -> two tab records
+   - keyed text lookup -> Settings
+   - unsigned-looking color string 0xff0088ff -> correct Java int bits
+   RESULT: PASS
+
+3. Public config objects:
+   - SimpleGlassEffects table parsing
+   - GlassShape table parsing
+   RESULT: PASS
+
+4. AGSL source set retained from KT port:
+   ROUNDED_RECT_REFRACTION
+   ROUNDED_RECT_REFRACTION_WITH_DISPERSION
+   DEFAULT_HIGHLIGHT
+   AMBIENT_HIGHLIGHT
+   INTERACTIVE_HIGHLIGHT
+
+5. Interactive highlight release behavior:
+   - press alpha is now a monotonic linear ramp (default 140 ms in / 220 ms out)
+   - release can only decrease from the current visible alpha to zero
+   - no under-damped alpha spring / no zero-crossing rebound
+   - BottomTabs ACTION_UP uses settleToValue() + releasePressNow(); it does NOT
+     call animateToValue(), so releasing cannot trigger a second press pulse
+   - DampedDragAnimation pressProgress is also monotonic linear for indicator
+     highlight/shadow/lens state (default 120 ms in / 180 ms out)
+
+6. Package/application id:
+   com.liquidglass.java.miba
+
+7. Project shape:
+   single app module, based on uploaded Application3 shell.
+
+No full Android SDK/emulator is installed in this execution environment, so
+this is source/static validation rather than a claimed APK/device run.
+
+8. Android View inherited-method compatibility:
+   - validation stub now includes View.getAnimation(): android.view.animation.Animation
+   - LiquidToggle/LiquidSlider/LiquidBottomTabs use getDragAnimation() and
+     getDampedDragAnimation() instead of the conflicting getAnimation() name
+   RESULT: PASS

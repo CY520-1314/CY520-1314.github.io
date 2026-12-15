@@ -1,0 +1,3 @@
+InteractiveHighlight shader equal: True
+KT sha256: dea51925c2f1a9af1b0c6ff70fabdad8d79288bab59c98012a1afb1baee58768
+Java sha256: dea51925c2f1a9af1b0c6ff70fabdad8d79288bab59c98012a1afb1baee58768
