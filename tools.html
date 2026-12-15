@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>工具 · CY520-1314 · 博客</title>
+<link id="theme-sakura" rel="stylesheet" href="themes/sakura/theme.css" media="all">
+<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/theme.css" media="not all">
+<script>
+/* 首屏主题：两套主题样式表都已加载（用 media 开关），切换只改 media → 不会重新下载 → 不会闪纯文本 */
+(function () {
+  try {
+    var t = localStorage.getItem('blog-theme') || 'sakura';
+    document.getElementById('theme-sakura').media = (t === 'sakura') ? 'all' : 'not all';
+    document.getElementById('theme-liquid-glass').media = (t === 'liquid-glass') ? 'all' : 'not all';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<script src="theme.js"></script>
+<script src="components/web/liquid-button.js"></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<nav class="nav glass lq-surface" id="nav">
+  <span class="brand">未命名</span>
+  <button class="burger lq-btn lq-btn--icon" id="burger" aria-label="菜单" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="menu glass lq-surface">
+  <a class="lq-btn" href="index.html">首页</a>
+  <a class="lq-btn" href="settings.html">设置</a>
+  <a class="lq-btn" href="tools.html">工具</a>
+  <a class="lq-btn" href="articles.html">文章</a>
+</div>
+<div class="navmask" id="navmask"></div>
+
+<div class="wrap settings">
+  <h1>工具</h1>
+  <p class="page-desc">这里暂时还没有工具，等你来放。</p>
+</div>
+
+<script>
+/* 汉堡菜单 */
+(function () {
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var mask = document.getElementById('navmask');
+  function toggle(force) {
+    var open = force !== undefined ? force : !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  }
+  burger.addEventListener('click', function () { toggle(); });
+  mask.addEventListener('click', function () { toggle(false); });
+  document.querySelectorAll('.menu a').forEach(function (a) {
+    a.addEventListener('click', function () { toggle(false); });
+  });
+})();
+</script>
+<script>
+/* 锁定缩放：拦掉双指手势与双击放大（老浏览器兜底） */
+(function () {
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, {passive:false});
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); }, {passive:false});
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, {passive:false});
+})();
+</script>
+</body>
+</html>

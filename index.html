@@ -34,24 +34,67 @@
 <div class="menu glass lq-surface">
   <a class="lq-btn" href="index.html">首页</a>
   <a class="lq-btn" href="settings.html">设置</a>
+  <a class="lq-btn" href="tools.html">工具</a>
+  <a class="lq-btn" href="articles.html">文章</a>
 </div>
 <div class="navmask" id="navmask"></div>
 
 <div class="wrap" id="top">
 
   <header>
-    <figure class="portrait">
+    <figure class="portrait enter">
       <img src="avatar.jpg" alt="我的头像" width="112" height="112">
     </figure>
     <div class="hero-text">
-      <p class="kicker">Personal Blog</p>
-      <h1>未命名</h1>
-      <p class="intro">这里暂时还什么都没有，<em>名字和内容</em>都还在路上。</p>
+      <p class="kicker enter">Personal Blog</p>
+      <h1 class="enter">未命名</h1>
+      <p class="intro enter">这里暂时还什么都没有，<em>名字和内容</em>都还在路上。</p>
     </div>
   </header>
 
+  <section class="arch" aria-labelledby="arch-title">
+    <p class="arch-kicker enter">Site Map</p>
+    <h2 class="arch-title enter" id="arch-title">博客架构</h2>
+    <div class="arch-deck">
+      <article class="arch-card enter">
+        <span class="arch-no">01</span>
+        <h3>页面</h3>
+        <p>首页、文章、工具、设置，共用同一套导航与主题。</p>
+      </article>
+      <article class="arch-card enter">
+        <span class="arch-no">02</span>
+        <h3>主题</h3>
+        <p>原生主题与液态玻璃，颜色、控件各自分层。</p>
+      </article>
+      <article class="arch-card enter">
+        <span class="arch-no">03</span>
+        <h3>组件</h3>
+        <p>胶囊导航、玻璃按钮、开关与滑块，数值取自组件库。</p>
+      </article>
+    </div>
+  </section>
+
 </div>
 
+
+<script>
+/* 首次进入：内容随机顺序出现（不是固定从上往下） */
+(function () {
+  var els = document.querySelectorAll('.enter');
+  if (!els.length) return;
+  var n = els.length;
+  var order = [];
+  for (var i = 0; i < n; i++) order.push(i);
+  for (var j = n - 1; j > 0; j--) {
+    var k = Math.floor(Math.random() * (j + 1));
+    var tmp = order[j]; order[j] = order[k]; order[k] = tmp;
+  }
+  for (var m = 0; m < n; m++) {
+    var slot = order[m] * 0.07;
+    els[m].style.setProperty('--enter-delay', (0.04 + slot).toFixed(2) + 's');
+  }
+})();
+</script>
 <script>
 /* 汉堡菜单 */
 (function () {

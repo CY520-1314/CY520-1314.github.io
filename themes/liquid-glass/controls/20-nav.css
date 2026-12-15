@@ -41,7 +41,7 @@
   position: fixed; top: .7rem; left: 50%; transform: translateX(-50%);
   z-index: 9; width: calc(100% - 1.6rem); max-width: 46rem;
   box-sizing: border-box;
-  padding: 64px 1.2rem 1.2rem;  /* 顶边与导航 64px 胶囊完全重合（同一 top） */
+  padding: 56px 1.2rem 1.2rem;  /* 顶边与导航同一 top；首项上沿收进胶囊 8px，视觉上贴紧导航 */
   border-radius: 32px;                     /* 与导航胶囊 64px/2 对齐，避免边缘错位 */
   clip-path: inset(0 0 100% 0 round 32px);
   transition: clip-path .55s var(--ease);

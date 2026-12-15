@@ -25,7 +25,7 @@
   function setup(el) {
     if (el.__lqBound) return;
     el.__lqBound = true;
-    var surfaceOnly = (el.className || '').indexOf('lq-surface') !== -1 && (el.className || '').indexOf('lq-btn') === -1;
+    var isSurface = (el.className || '').indexOf('lq-surface') !== -1 && (el.className || '').indexOf('lq-btn') === -1;
     var p = new Spring(0);          // pressProgress
     var px = new Spring(0), py = new Spring(0);
     var startX = 0, startY = 0;
@@ -45,9 +45,13 @@
       var maxOffset = Math.min(w, h);
       var tx = maxOffset * Math.tanh(0.05 * ox / maxOffset);
       var ty = maxOffset * Math.tanh(0.05 * oy / maxOffset);
-      // .lq-surface（导航条等）的 CSS 已有 translateX(-50%)，不能覆盖 transform，只上高光
-      if (!surfaceOnly) {
-        var scale = 1 + (4 / h) * v;
+      var scale = 1 + (4 / h) * v;
+      if (isSurface) {
+        // .lq-surface（导航条/菜单板）的 transform 由 CSS 负责（含 translateX(-50%)），这里只传变量
+        el.style.setProperty('--lq-dx', tx.toFixed(2) + 'px');
+        el.style.setProperty('--lq-dy', ty.toFixed(2) + 'px');
+        el.style.setProperty('--lq-s', scale.toFixed(4));
+      } else {
         el.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
       }
     }
@@ -66,33 +70,26 @@
     }
     function kick() { if (!raf && requestAnimationFrame) raf = requestAnimationFrame(tick); }
 
-    function local(e) {
-      if (!rect) rect = el.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    }
-
-    el.addEventListener('pointerdown', function (e) {
+    function down(cx, cy) {
       if (document.documentElement.getAttribute('data-theme') !== 'liquid-glass') return;
       rect = el.getBoundingClientRect();     // 按下瞬间量一次，之后不再量（transform 会改 rect）
-      var q = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      var q = { x: cx - rect.left, y: cy - rect.top };
       pressed = true; startX = q.x; startY = q.y;
       p.target = 1; px.value = q.x; py.value = q.y; px.target = q.x; py.target = q.y;
       px.velocity = 0; py.velocity = 0;
-      try { el.setPointerCapture(e.pointerId); } catch (err) {}
-      if (e.stopPropagation) e.stopPropagation();
       el.classList.add('lq-pressing');   // CSS 过渡暂停，拖动才跟手
       kick();
-      if (e.pointerType === 'mouse') e.preventDefault();
-    });
-    el.addEventListener('pointermove', function (e) {
+    }
+    function move(cx, cy) {
       if (!pressed) return;
-      var q = local(e);
+      if (!rect) rect = el.getBoundingClientRect();
+      var q = { x: cx - rect.left, y: cy - rect.top };
       px.value = q.x; py.value = q.y;   // snapTo(pointer)
-      px.target = q.x; py.target = q.y; // 关键：target 一起改，否则弹簧会往起点拉 → 抽搐
-      px.velocity = 0; py.velocity = 0;  // snapTo 同时清速度
+      px.target = q.x; py.target = q.y; // target 一起改，否则弹簧往起点拉 → 抽搐
+      px.velocity = 0; py.velocity = 0;
       apply();                            // 立即重绘（否则弹簧停下后没有帧循环 → 拖了没反应）
       kick();
-    });
+    }
     function release() {
       if (!pressed) return;
       pressed = false;
@@ -100,8 +97,43 @@
       p.target = 0; px.target = startX; py.target = startY;
       kick();
     }
-    el.addEventListener('pointerup', release);
-    el.addEventListener('pointercancel', release);
+
+    if (window.PointerEvent) {
+      el.addEventListener('pointerdown', function (e) {
+        // 子元素自己也是 .lq-btn/.lq-surface 时交给它处理（否则父级 setPointerCapture 抢走指针，click 会落到父级）
+        var t = e.target;
+        while (t && t !== el) {
+          if (t.__lqBound) return;
+          t = t.parentNode;
+        }
+        down(e.clientX, e.clientY);
+        if (!pressed) return;
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        kick();
+      });
+      // 监听放在 window：不依赖 setPointerCapture，老浏览器捕获失败也能继续拖
+      window.addEventListener('pointermove', function (e) { move(e.clientX, e.clientY); });
+      window.addEventListener('pointerup', release);
+      window.addEventListener('pointercancel', release);
+    } else {
+      // 老 WebView 没有 PointerEvent：用 touch 事件回退，不影响链接点击
+      el.addEventListener('touchstart', function (e) {
+        var tgt = e.target;
+        while (tgt && tgt !== el) {
+          if (tgt.__lqBound) return;
+          tgt = tgt.parentNode;
+        }
+        var t = e.changedTouches && e.changedTouches[0];
+        if (t) down(t.clientX, t.clientY);
+        kick();
+      });
+      window.addEventListener('touchmove', function (e) {
+        var t = e.changedTouches && e.changedTouches[0];
+        if (t) move(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', release);
+      window.addEventListener('touchcancel', release);
+    }
   }
 
   window.LiquidButtons = { init: function () {
@@ -112,6 +144,12 @@
         all[j].style.transform = '';
         all[j].style.removeProperty('--lq-base');
         all[j].style.removeProperty('--lq-spot');
+        all[j].style.removeProperty('--lq-x');
+        all[j].style.removeProperty('--lq-y');
+        all[j].style.removeProperty('--lq-r');
+        all[j].style.removeProperty('--lq-dx');
+        all[j].style.removeProperty('--lq-dy');
+        all[j].style.removeProperty('--lq-s');
       }
       return;
     }
