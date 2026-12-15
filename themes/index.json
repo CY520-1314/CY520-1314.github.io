@@ -1,6 +1,6 @@
 {
   "default": "sakura",
   "themes": [
-    { "id": "sakura", "name": "樱粉（头像主题）", "dir": "themes/sakura/" }
+    { "id": "sakura", "name": "樱粉（头像主题）", "entry": "themes/sakura/theme.css" }
   ]
 }

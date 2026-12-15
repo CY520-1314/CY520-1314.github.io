@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CY520-1314 · 博客</title>
-<style id="theme-vars"></style>
-<style id="theme-controls"></style>
+<!-- 主题：换主题只改这一行（themes/<名字>/theme.css） -->
+<link rel="stylesheet" href="themes/sakura/theme.css">
 </head>
 <body>
-<script>document.body.className='js';</script>
+<script>if ('IntersectionObserver' in window) document.body.className = 'js';</script>
 <div class="bg" aria-hidden="true"></div>
 
 <nav class="nav glass" id="nav">
@@ -65,49 +65,32 @@
 </div>
 
 <script>
-/* ─── 主题引擎：向 themes/ 索要主题与它的控件 ───
-   themes/index.json  →  默认主题 id
-   themes/<id>/theme.json  →  colors 变量 + controls 清单
-   themes/<id>/<control>   →  逐个控件 CSS
-   换主题只需改 themes/index.json 的 default（或 URL ?theme=xxx）
-*/
-(async () => {
-  const params = new URLSearchParams(location.search);
-  try {
-    const idx = await (await fetch('themes/index.json', {cache: 'no-store'})).json();
-    const id = params.get('theme') || idx.default || (idx.themes && idx.themes[0].id);
-    const theme = await (await fetch(`themes/${id}/theme.json`, {cache: 'no-store'})).json();
-
-    // 1) 颜色变量
-    const vars = Object.entries(theme.colors || {}).map(([k, v]) => `${k}:${v};`).join('');
-    document.getElementById('theme-vars').textContent = `:root{${vars}--ease:${theme.ease || 'cubic-bezier(.22,1,.36,1)'};}`;
-
-    // 2) 向主题文件夹索要控件样式，按清单顺序加载
-    const sheets = await Promise.all((theme.controls || []).map(f =>
-      fetch(`themes/${id}/${f}`, {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '')));
-    document.getElementById('theme-controls').textContent = sheets.join('\n');
-    document.documentElement.dataset.theme = id;
-
-    // 3) 主题就绪后再启用滚动渐现（无主题时内容默认可见）
-    const io = new IntersectionObserver(es => es.forEach(e => {
+/* 滚动渐现（旧浏览器没有 IntersectionObserver 时，内容默认可见，不做隐藏） */
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
-    }), { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } catch (e) {
-    console.warn('主题加载失败，使用无主题默认显示', e);
-  }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+}
 
-  const nav = document.getElementById('nav');
-  const burger = document.getElementById('burger');
-  const mask = document.getElementById('navmask');
+/* 汉堡菜单 */
+(function () {
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var mask = document.getElementById('navmask');
   function toggle(force) {
-    const open = force !== undefined ? force : !nav.classList.contains('open');
+    var open = force !== undefined ? force : !nav.classList.contains('open');
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open);
   }
-  burger.addEventListener('click', () => toggle());
-  mask.addEventListener('click', () => toggle(false));
-  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  burger.addEventListener('click', function () { toggle(); });
+  mask.addEventListener('click', function () { toggle(false); });
+  document.querySelectorAll('.menu a').forEach(function (a) {
+    a.addEventListener('click', function () { toggle(false); });
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+/* ── 主题色板（sakura 樱粉）── 头发的粉是主角 */
+:root {
+  --ink: #33262f;
+  --ink-soft: #7d6c76;
+  --paper: #fbf3f6;
+  --accent: #a86a86;
+  --accent-deep: #7d4c62;
+  --rule: #e9d5dd;
+  --glass: rgba(251,243,246,.62);
+  --glow-a: rgba(196,132,158,.30);
+  --glow-b: rgba(122,131,104,.22);
+  --glow-c: rgba(226,207,229,.32);
+  --shadow: rgba(110,60,80,.45);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
