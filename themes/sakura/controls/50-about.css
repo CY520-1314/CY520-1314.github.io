@@ -1,0 +1,6 @@
+/* ── 50 · 关于与页脚 ── */
+.about { display: grid; grid-template-columns: 1fr; gap: .9rem; }
+@media (min-width: 40rem) { .about { grid-template-columns: 8rem 1fr; } }
+.about dt { font-size: .85rem; color: var(--accent-deep); letter-spacing: .2em; }
+.about dd { color: var(--ink-soft); font-size: .95rem; }
+footer { padding: 2rem 0 5rem; color: var(--ink-soft); font-size: .85rem; }

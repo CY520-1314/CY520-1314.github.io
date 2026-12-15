@@ -4,176 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CY520-1314 · 博客</title>
-<style>
-  :root {
-    --ink: #1c1a17;
-    --ink-soft: #6e6a63;
-    --paper: #faf7f2;
-    --accent: #b3541e;
-    --accent-deep: #8a3d12;
-    --rule: #e5ded3;
-    --glass: rgba(250,247,242,.62);
-    --ease: cubic-bezier(.22,1,.36,1);
-  }
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; background: var(--paper); }
-  body {
-    font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
-    background: transparent;
-    color: var(--ink);
-    line-height: 1.85;
-    letter-spacing: 0.02em;
-  }
-  a { color: inherit; text-decoration: none; outline: none; }
-
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.6rem; }
-
-  /* ── 背景：暖色光晕 + 纸纹，不单调 ── */
-  .bg {
-    position: fixed; inset: -2%; z-index: -2; pointer-events: none;
-    background:
-      radial-gradient(55rem 42rem at 88% -5%, rgba(214,150,120,.26), transparent 62%),
-      radial-gradient(42rem 36rem at -12% 30%, rgba(150,168,110,.22), transparent 66%),
-      radial-gradient(50rem 44rem at 75% 100%, rgba(201,172,112,.18), transparent 62%);
-    animation: drift 24s ease-in-out infinite alternate;
-  }
-  .bg::after {
-    content: ""; position: absolute; inset: 0; opacity: .45;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
-  }
-  @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(0,-16px,0) scale(1.04); } }
-
-  /* ── 头像 ── */
-  .portrait { margin: 0; flex: 0 0 auto; width: 112px; height: 112px; animation: rise .8s .05s ease-out backwards; }
-  .portrait img {
-    display: block; width: 100%; height: 100%; object-fit: cover;
-    border-radius: 10px; transform: rotate(-2.5deg);
-    box-shadow: 0 18px 36px -22px rgba(90,55,30,.55);
-    transition: transform .55s var(--ease);
-  }
-  .portrait:hover img { transform: rotate(0deg) scale(1.03); }
-
-  /* ── 通用毛玻璃：无边缘线 ── */
-  .glass {
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(22px) saturate(1.4);
-    backdrop-filter: blur(22px) saturate(1.4);
-    border: none; outline: none;
-  }
-
-  /* ── 顶部导航：fixed 高斯模糊、无边框 ── */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: .95rem 1.4rem;
-    animation: navdrop .7s ease-out backwards;
-  }
-  .nav .brand {
-    font-weight: 700; font-size: 1.05rem; letter-spacing: .14em;
-  }
-  .burger {
-    width: 42px; height: 42px; border: none; background: transparent;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    gap: 6px; cursor: pointer; padding: 0;
-  }
-  .burger span {
-    display: block; width: 22px; height: 1.5px; background: var(--ink);
-    transition: transform .45s var(--ease), opacity .3s ease;
-  }
-  .nav.open .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-  .nav.open .burger span:nth-child(2) { opacity: 0; transform: scaleX(.4); }
-  .nav.open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-
-  /* ── 展开菜单：同一块毛玻璃，条目弹出 ── */
-  .menu {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 9;
-    padding: 4.8rem 1.6rem 1.8rem;
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path .55s var(--ease);
-  }
-  .nav.open ~ .menu { clip-path: inset(0 0 0% 0); }
-  .menu a {
-    display: flex; align-items: baseline; gap: .9rem;
-    padding: .85rem 0;
-    font-size: 1.18rem; font-weight: 600;
-    opacity: 0; transform: translateY(-14px);
-    transition: opacity .35s ease, transform .5s var(--ease);
-  }
-  .menu a .no { font-size: .72rem; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .nav.open ~ .menu a { opacity: 1; transform: none; }
-  .nav.open ~ .menu a:nth-child(1) { transition-delay: .10s; }
-  .nav.open ~ .menu a:nth-child(2) { transition-delay: .16s; }
-  .nav.open ~ .menu a:nth-child(3) { transition-delay: .22s; }
-  .nav.open ~ .menu a:nth-child(4) { transition-delay: .28s; }
-  .menu a:active { color: var(--accent-deep); }
-  .navmask { position: fixed; inset: 0; z-index: 8; display: none; }
-  .nav.open ~ .navmask { display: block; }
-
-  /* ── 首屏：左边头像，右边名字与一句话 ── */
-  header { padding: 8.5rem 0 3.5rem; display: flex; align-items: flex-start; gap: 1.3rem; }
-  .hero-text { min-width: 0; }
-  .kicker {
-    font-size: 0.78rem; letter-spacing: 0.45em; color: var(--accent);
-    text-transform: uppercase; margin-bottom: 1.3rem;
-    animation: rise .8s .1s ease-out backwards;
-  }
-  h1 {
-    font-size: clamp(2.3rem, 8vw, 3.4rem); font-weight: 700;
-    line-height: 1.28; letter-spacing: 0.04em;
-    animation: rise .8s .25s ease-out backwards;
-  }
-  .intro {
-    margin-top: 1.5rem; max-width: 28em; color: var(--ink-soft); font-size: 1rem;
-    animation: rise .8s .4s ease-out backwards;
-  }
-  .intro em { font-style: normal; color: var(--accent-deep); }
-  @media (max-width: 30rem) {
-    .portrait { width: 86px; height: 86px; }
-    h1 { font-size: clamp(1.9rem, 7.4vw, 2.6rem); }
-  }
-
-  /* ── 区块标题 ── */
-  section { margin-bottom: 3.2rem; }
-  h2 {
-    font-size: 0.85rem; letter-spacing: 0.35em; color: var(--ink-soft);
-    font-weight: 400; margin-bottom: 1.6rem;
-  }
-
-  /* ── 工具 / 仓库：行式列表，左右对齐，不居中 ── */
-  .row {
-    display: flex; align-items: baseline; gap: 1rem;
-    padding: 1rem 0; border-bottom: 1px solid var(--rule);
-    transition: padding-left .35s var(--ease);
-    animation: rise .7s ease-out backwards;
-  }
-  .row:nth-child(2) { animation-delay: .08s; }
-  .row:nth-child(3) { animation-delay: .16s; }
-  .row:hover, .row:active { padding-left: .6rem; }
-  .row .no { font-size: .75rem; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .row .name { font-size: 1.1rem; font-weight: 600; }
-  .row .desc { font-size: .88rem; color: var(--ink-soft); flex: 1; }
-  .row .go { font-size: .8rem; color: var(--accent-deep); white-space: nowrap; }
-
-  /* ── 关于：两栏，错落 ── */
-  .about { display: grid; grid-template-columns: 1fr; gap: .9rem; }
-  @media (min-width: 40rem) { .about { grid-template-columns: 8rem 1fr; } }
-  .about dt { font-size: .85rem; color: var(--accent-deep); letter-spacing: .2em; }
-  .about dd { color: var(--ink-soft); font-size: .95rem; }
-
-  /* ── 页脚 ── */
-  footer { padding: 2rem 0 5rem; color: var(--ink-soft); font-size: .85rem; }
-
-  /* ── 滚动渐现：JS 可用时才隐藏，默认可见 ── */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s var(--ease); }
-  .js .reveal.seen { opacity: 1; transform: none; }
-
-  @keyframes rise { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform:none; } }
-  @keyframes navdrop { from { opacity:0; transform: translateY(-12px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-    .js .reveal { opacity: 1; transform: none; }
-  }
-</style>
+<style id="theme-vars"></style>
+<style id="theme-controls"></style>
 </head>
 <body>
 <script>document.body.className='js';</script>
@@ -231,11 +63,39 @@
   </footer>
 
 </div>
+
 <script>
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
-  }), { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* ─── 主题引擎：向 themes/ 索要主题与它的控件 ───
+   themes/index.json  →  默认主题 id
+   themes/<id>/theme.json  →  colors 变量 + controls 清单
+   themes/<id>/<control>   →  逐个控件 CSS
+   换主题只需改 themes/index.json 的 default（或 URL ?theme=xxx）
+*/
+(async () => {
+  const params = new URLSearchParams(location.search);
+  try {
+    const idx = await (await fetch('themes/index.json', {cache: 'no-store'})).json();
+    const id = params.get('theme') || idx.default || (idx.themes && idx.themes[0].id);
+    const theme = await (await fetch(`themes/${id}/theme.json`, {cache: 'no-store'})).json();
+
+    // 1) 颜色变量
+    const vars = Object.entries(theme.colors || {}).map(([k, v]) => `${k}:${v};`).join('');
+    document.getElementById('theme-vars').textContent = `:root{${vars}--ease:${theme.ease || 'cubic-bezier(.22,1,.36,1)'};}`;
+
+    // 2) 向主题文件夹索要控件样式，按清单顺序加载
+    const sheets = await Promise.all((theme.controls || []).map(f =>
+      fetch(`themes/${id}/${f}`, {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '')));
+    document.getElementById('theme-controls').textContent = sheets.join('\n');
+    document.documentElement.dataset.theme = id;
+
+    // 3) 主题就绪后再启用滚动渐现（无主题时内容默认可见）
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } catch (e) {
+    console.warn('主题加载失败，使用无主题默认显示', e);
+  }
 
   const nav = document.getElementById('nav');
   const burger = document.getElementById('burger');
