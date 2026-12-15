@@ -6,7 +6,7 @@
 <title>设置 · CY520-1314 · 博客</title>
 <link id="theme-link" rel="stylesheet" href="themes/sakura/theme.css">
 <script src="theme.js"></script>
-<script src="liquid-button.js"></script>
+<script src="components/web/liquid-button.js"></script>
 </head>
 <body>
 <script>if ('IntersectionObserver' in window) document.body.className = 'js';</script>
@@ -50,8 +50,8 @@
   var cur = window.BlogTheme ? window.BlogTheme.read() : 'sakura';
   function paint() {
     for (var i = 0; i < opts.length; i++) {
-      if (opts[i].getAttribute('data-theme-id') === cur) opts[i].className = 'theme-opt active';
-      else opts[i].className = 'theme-opt';
+      if (opts[i].getAttribute('data-theme-id') === cur) opts[i].classList.add('active');
+      else opts[i].classList.remove('active');
     }
   }
   paint();
