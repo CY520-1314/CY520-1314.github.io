@@ -81,7 +81,7 @@
 }
 .lq-slider::-webkit-slider-runnable-track {
   height: 6px; border-radius: 999px;
-  background: linear-gradient(to right, var(--lq-slider-accent, #0088ff) var(--lq-val, 0%), var(--lq-track, rgba(120,120,120,.20)) var(--lq-val, 0%));
+  background: linear-gradient(to right, var(--lq-slider-accent, #a86a86) var(--lq-val, 0%), var(--lq-track, rgba(120,120,120,.20)) var(--lq-val, 0%));
 }
 .lq-slider::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
@@ -112,7 +112,7 @@
   font-family: inherit; font-size: 12px; color: var(--lq-content, #000); cursor: pointer;
 }
 .lq-tab img { width: 28px; height: 28px; object-fit: contain; }
-.lq-tab--active { background: color-mix(in srgb, var(--lq-slider-accent, #0088ff) 12%, transparent); }
+.lq-tab--active { background: color-mix(in srgb, var(--lq-slider-accent, #a86a86) 12%, transparent); }
 
 /* 导航胶囊：按下/拖动时整体跟手（位移与缩放来自 liquid-button.js 的 --lq-dx/--lq-dy/--lq-s） */
 .nav.lq-surface, .menu.lq-surface {

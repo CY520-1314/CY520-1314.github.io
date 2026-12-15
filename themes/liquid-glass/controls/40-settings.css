@@ -12,7 +12,4 @@
   gap: .9rem; margin-bottom: .7rem;
 }
 .theme-opt .tname { font-size: 1.05rem; font-weight: 700; }
-.theme-opt .tsub { font-size: .8rem; color: var(--ink-soft); flex: 1; }
-.theme-opt .tick { font-size: .8rem; color: var(--accent-deep); opacity: 0; }
-.theme-opt.active .tick { opacity: 1; }
 .back.lq-btn { margin-top: 1.8rem; font-size: 16px; text-decoration: none; }

@@ -5,7 +5,8 @@
    translation: maxOffset * tanh(0.05 * offset / maxOffset)
    ES5，兼容旧浏览器。 */
 (function () {
-  var K = 300, C = 2 * 0.5 * Math.sqrt(300);
+  /* 临界阻尼弹簧（ω = 40）：解析解，任意 dt 都稳定，松手约 0.1s 内收住 */
+  var OMEGA = 40;
 
   function Spring(initial) {
     this.value = initial || 0;
@@ -13,10 +14,19 @@
     this.velocity = 0;
   }
   Spring.prototype.step = function (dt) {
-    var a = K * (this.target - this.value) - C * this.velocity;
-    this.velocity += a * dt;
-    this.value += this.velocity * dt;
-    if (Math.abs(this.target - this.value) < 0.001 && Math.abs(this.velocity) < 0.01) {
+    if (dt <= 0) return true;
+    var x = this.value - this.target;
+    var v = this.velocity;
+    if (Math.abs(x) < 0.0005 && Math.abs(v) < 0.02) {
+      this.value = this.target; this.velocity = 0; return false;
+    }
+    var e = Math.exp(-OMEGA * dt);
+    var c = v + OMEGA * x;
+    var nx = (x + c * dt) * e;
+    var nv = (v - OMEGA * c * dt) * e;
+    this.value = this.target + nx;
+    this.velocity = nv;
+    if (Math.abs(nx) < 0.0005 && Math.abs(nv) < 0.005) {
       this.value = this.target; this.velocity = 0; return false;
     }
     return true;
@@ -94,26 +104,35 @@
       if (!pressed) return;
       pressed = false;
       el.classList.remove('lq-pressing');
-      p.target = 0; px.target = startX; py.target = startY;
+      // 松手立刻回正：位置与按压同时归位，速度清零，避免再等弹簧跑一段
+      p.target = 0; p.velocity = 0;
+      px.target = startX; px.value = startX; px.velocity = 0;
+      py.target = startY; py.value = startY; py.velocity = 0;
       kick();
     }
+
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
     if (window.PointerEvent) {
       el.addEventListener('pointerdown', function (e) {
         // 子元素自己也是 .lq-btn/.lq-surface 时交给它处理（否则父级 setPointerCapture 抢走指针，click 会落到父级）
+        // 子元素是链接/按钮时也不接管，避免抢走 click 导致链接不跳转（无 WebGL 回退按钮同理）
         var t = e.target;
         while (t && t !== el) {
           if (t.__lqBound) return;
+          var tn = (t.tagName || '').toUpperCase();
+          if (tn === 'A' || tn === 'BUTTON') return;
           t = t.parentNode;
         }
         down(e.clientX, e.clientY);
         if (!pressed) return;
+        if (e.pointerType !== 'mouse' && e.cancelable) { /* 触摸拖动时避免页面滚动/原生拖拽 */ }
         try { el.setPointerCapture(e.pointerId); } catch (err) {}
         kick();
       });
       // 监听放在 window：不依赖 setPointerCapture，老浏览器捕获失败也能继续拖
       window.addEventListener('pointermove', function (e) { move(e.clientX, e.clientY); });
-      window.addEventListener('pointerup', release);
+      window.addEventListener('pointerup', function (e) { move(e.clientX, e.clientY); release(); });
       window.addEventListener('pointercancel', release);
     } else {
       // 老 WebView 没有 PointerEvent：用 touch 事件回退，不影响链接点击
@@ -121,6 +140,8 @@
         var tgt = e.target;
         while (tgt && tgt !== el) {
           if (tgt.__lqBound) return;
+          var tg = (tgt.tagName || '').toUpperCase();
+          if (tg === 'A' || tg === 'BUTTON') return;
           tgt = tgt.parentNode;
         }
         var t = e.changedTouches && e.changedTouches[0];
@@ -131,7 +152,11 @@
         var t = e.changedTouches && e.changedTouches[0];
         if (t) move(t.clientX, t.clientY);
       }, { passive: true });
-      window.addEventListener('touchend', release);
+      window.addEventListener('touchend', function (e) {
+        var t = e.changedTouches && e.changedTouches[0];
+        if (t) move(t.clientX, t.clientY);
+        release();
+      });
       window.addEventListener('touchcancel', release);
     }
   }

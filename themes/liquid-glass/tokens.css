@@ -6,8 +6,8 @@
   --ink: #000;
   --ink-soft: #5c5c60;
   --paper: #f2ebef;
-  --accent: #0088ff;
-  --accent-deep: #0065c4;
+  --accent: #a86a86;
+  --accent-deep: #7d4c62;
   --rule: rgba(0,0,0,.08);
   --glass-container: rgba(250,250,250,.26);
   --glass-stroke: rgba(255,255,255,.90);
@@ -23,8 +23,8 @@
   --lq-content: #000;
   --lq-stroke: rgba(255,255,255,.68);
   --lq-track: rgba(120,120,120,.20);
-  --lq-toggle-accent: #34C759;
-  --lq-slider-accent: #0088ff;
+  --lq-toggle-accent: #7a8368;
+  --lq-slider-accent: #a86a86;
   --lq-container: rgba(250,250,250,.26);
   --lq-btn-blur: 4px;   /* 原 2px 上调 */
   --lq-btn-sat: 1.9;     /* 原 1.5 上调 */
@@ -34,8 +34,8 @@
     --ink: #f0e9ef;
     --ink-soft: #b9acb6;
     --paper: #16121a;
-    --accent: #63b3ff;
-    --accent-deep: #9fd0ff;
+    --accent: #d39ab6;
+    --accent-deep: #eab8ce;
     --rule: rgba(255,255,255,.12);
     --glass-container: rgba(40,32,44,.32);
     --glass-stroke: rgba(255,255,255,.45);
@@ -46,8 +46,8 @@
     --lq-content: #f0e9ef;
     --lq-stroke: rgba(255,255,255,.30);
     --lq-track: rgba(255,255,255,.16);
-    --lq-toggle-accent: #30D158;
-    --lq-slider-accent: #63b3ff;
+    --lq-toggle-accent: #9aa885;
+    --lq-slider-accent: #d39ab6;
     --lq-container: rgba(40,32,44,.32);
   }
 }

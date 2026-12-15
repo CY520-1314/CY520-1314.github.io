@@ -1,0 +1,564 @@
+/* themes/liquid-glass/theme.css */
+/* ── 液态玻璃主题入口 ── */
+/* themes/liquid-glass/tokens.css */
+/* ── 液态玻璃主题 · 色板 ──
+   浅色原值来自 LiquidGlass: container rgb(250,250,250) α.40 / accent #0088FF /
+   content black / blur 8dp / vibrancy saturate 1.5
+   本页按要求：玻璃反射↑、透明度↑（--glass-alpha 与 --glass-sat 上调） */
+:root {
+  --ink: #000;
+  --ink-soft: #5c5c60;
+  --paper: #f2ebef;
+  --accent: #a86a86;
+  --accent-deep: #7d4c62;
+  --rule: rgba(0,0,0,.08);
+  --glass-container: rgba(250,250,250,.26);
+  --glass-stroke: rgba(255,255,255,.90);
+  --glass-shadow: rgba(0,0,0,.10);
+  --glass-blur: 14px;         /* 原 8px，这里按用户要求抬高 */
+  --glass-sat: 1.9;           /* 原 1.5，玻璃反射拉高 */
+  --glass-bright: 1.12;        /* 玻璃反射拉高：提亮 */
+  --glow-a: rgba(226,158,186,.55);
+  --glow-b: rgba(150,160,120,.40);
+  --glow-c: rgba(228,214,236,.60);
+  --ease: cubic-bezier(.22,1,.36,1);
+  /* 组件库变量（components/web/liquid-glass.css） */
+  --lq-content: #000;
+  --lq-stroke: rgba(255,255,255,.68);
+  --lq-track: rgba(120,120,120,.20);
+  --lq-toggle-accent: #7a8368;
+  --lq-slider-accent: #a86a86;
+  --lq-container: rgba(250,250,250,.26);
+  --lq-btn-blur: 4px;   /* 原 2px 上调 */
+  --lq-btn-sat: 1.9;     /* 原 1.5 上调 */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0e9ef;
+    --ink-soft: #b9acb6;
+    --paper: #16121a;
+    --accent: #d39ab6;
+    --accent-deep: #eab8ce;
+    --rule: rgba(255,255,255,.12);
+    --glass-container: rgba(40,32,44,.32);
+    --glass-stroke: rgba(255,255,255,.45);
+    --glass-shadow: rgba(0,0,0,.45);
+    --glow-a: rgba(150,84,112,.45);
+    --glow-b: rgba(96,106,76,.30);
+    --glow-c: rgba(120,98,138,.40);
+    --lq-content: #f0e9ef;
+    --lq-stroke: rgba(255,255,255,.30);
+    --lq-track: rgba(255,255,255,.16);
+    --lq-toggle-accent: #9aa885;
+    --lq-slider-accent: #d39ab6;
+    --lq-container: rgba(40,32,44,.32);
+  }
+}
+
+
+/* themes/liquid-glass/controls/00-reset.css */
+/* ── 00 · 基础重置（固定视口，禁止缩放） ── */
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--paper); }
+html, body { width:100%; height:100%; overflow:hidden; overscroll-behavior:none; }
+body {
+  position: fixed; inset: 0;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.7;
+  touch-action: none;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration: none; outline: none; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.4rem; height:100%; overflow:hidden; }
+.wrap::-webkit-scrollbar { display:none; }
+
+
+/* themes/liquid-glass/controls/10-background.css */
+/* ── 10 · 背景：彩色光斑（被玻璃折射的基础） ── */
+.bg {
+  position: fixed; inset: -10%; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(26rem 22rem at 12% 10%, var(--glow-a), transparent 60%),
+    radial-gradient(24rem 22rem at 92% 20%, var(--glow-c), transparent 62%),
+    radial-gradient(30rem 26rem at 72% 96%, var(--glow-b), transparent 60%),
+    radial-gradient(20rem 18rem at 18% 80%, var(--glow-a), transparent 60%);
+  filter: blur(8px) saturate(1.15);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(0,-14px,0) scale(1.04); } }
+
+
+/* themes/liquid-glass/controls/20-nav.css */
+/* ── 20 · 导航：按 LiquidBottomTabs 的玻璃配方（原值） ──
+   panel: shape capsule, vibrancy → saturate(1.5), blur(8dp),
+          containerColor rgb(250,250,250) α0.40, Highlight.DEFAULT, Shadow.DEFAULT
+   尺寸: 64dp 面板高 / 56dp 内层 / 4dp inset / 指示器宽 (w-8dp)/tab数 */
+.glass {
+  background: var(--glass-container);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  box-shadow: 0 4px 24px var(--glass-shadow),
+              inset 0 0 .5px .5px var(--glass-stroke);
+  border: none; outline: none;
+}
+
+.nav {
+  position: fixed; top: .7rem; left: 50%; transform: translateX(-50%);
+  z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  width: calc(100% - 1.6rem); max-width: 46rem;
+  height: 64px; box-sizing: border-box;
+  padding: 4px 8px 4px 20px;
+  border-radius: 999px;
+  animation: navdrop .7s var(--ease) backwards;
+}
+.nav .brand { font-weight: 700; font-size: 1.02rem; letter-spacing: .12em; }
+.burger {
+  width: 45px; height: 45px; border: none; background: transparent;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 6px; cursor: pointer; padding: 0; border-radius: 50%;
+  transition: transform .35s var(--ease), background .3s;
+}
+.burger span {
+  display: block; width: 20px; height: 1.6px; background: var(--ink);
+  border-radius: 2px;
+  transition: transform .45s var(--ease), opacity .3s ease;
+}
+.nav.open .burger span:nth-child(1) { transform: translateY(7.6px) rotate(45deg); }
+.nav.open .burger span:nth-child(2) { opacity: 0; transform: scaleX(.4); }
+.nav.open .burger span:nth-child(3) { transform: translateY(-7.6px) rotate(-45deg); }
+
+.menu {
+  position: fixed; top: .7rem; left: 50%; transform: translateX(-50%);
+  z-index: 9; width: calc(100% - 1.6rem); max-width: 46rem;
+  box-sizing: border-box;
+  padding: 56px 1.2rem 1.2rem;  /* 顶边与导航同一 top；首项上沿收进胶囊 8px，视觉上贴紧导航 */
+  border-radius: 32px;                     /* 与导航胶囊 64px/2 对齐，避免边缘错位 */
+  clip-path: inset(0 0 100% 0 round 32px);
+  transition: clip-path .55s var(--ease);
+  display: flex; flex-direction: column; gap: 1rem;   /* 按钮不重叠 */
+}
+.nav.open ~ .menu { clip-path: inset(0 0 0% 0 round 32px); }
+.menu a {
+  display: flex; align-items: center; padding: .85rem 1rem; border-radius: 999px;
+  font-size: 1.1rem; font-weight: 600;
+  opacity: 0;
+  transition: opacity .35s ease, background .25s;
+}
+/* 菜单项也是 LiquidButton（lq-btn）：覆盖 lq-btn 的 inline-flex 以保持块级 */
+.menu a.lq-btn { width: 100%; justify-content: flex-start; text-align: left; border-radius: 999px; flex: 0 0 auto;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06), inset 0 0 .5px .5px var(--lq-stroke); }
+.nav.open ~ .menu a { opacity: 1; }
+.nav.open ~ .menu a:nth-child(1) { transition-delay: .04s; }
+.nav.open ~ .menu a:nth-child(2) { transition-delay: .08s; }
+.nav.open ~ .menu a:nth-child(3) { transition-delay: .12s; }
+.nav.open ~ .menu a:nth-child(4) { transition-delay: .16s; }
+.navmask { position: fixed; inset: 0; z-index: 8; display: none; }
+.nav.open ~ .navmask { display: block; }
+
+/* nav 玻璃条本身也是可拖拽的 LiquidButton 表面（.lq-surface） */
+.nav.lq-surface, .menu.lq-surface { isolation: isolate; }
+
+/* 导航里的头像（同主页头像，斜 -2.5°） */
+.brand-avatar { display: inline-flex; width: 38px; height: 38px; }
+.brand-avatar img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border-radius: 9px; transform: rotate(-2.5deg);
+  transition: transform .55s var(--ease);
+}
+.brand-avatar:hover img, .brand-avatar:active img { transform: rotate(0deg) scale(1.04); }
+
+.menu a { -webkit-user-drag: none; user-select: none; }
+.nav .brand, .nav .burger { position: relative; z-index: 1; }
+.menu { visibility: hidden; transition: clip-path .55s var(--ease), visibility .55s; }
+.nav.open ~ .menu { visibility: visible; }
+.nav { overflow: visible; }
+.nav-glass {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+  border-radius: inherit; overflow: hidden; pointer-events: none;
+}
+
+
+/* themes/liquid-glass/controls/30-hero.css */
+/* ── 30 · 首屏：头像玻璃卡（同 LiquidBottomTabs 玻璃配方） + 标题 ── */
+.portrait {
+  margin: 0; flex: 0 0 auto; width: 112px; height: 112px;
+  padding: 6px; border-radius: 30px;
+  background: var(--glass-container);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  box-shadow: 0 4px 24px var(--glass-shadow),
+              inset 0 0 .5px .5px var(--glass-stroke);
+}
+.portrait img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border-radius: 24px;
+  transition: transform .55s var(--ease);
+}
+.portrait:hover img { transform: scale(1.04); }
+
+header { padding: 6.8rem 0 1.8rem; display: flex; align-items: flex-start; gap: 1.2rem; }
+.hero-text { min-width: 0; }
+.kicker {
+  font-size: .74rem; letter-spacing: .4em; color: var(--accent-deep);
+  text-transform: uppercase; margin-bottom: 1rem;
+}
+h1 {
+  font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 800;
+  line-height: 1.25; letter-spacing: .03em;
+}
+.intro {
+  margin-top: 1.3rem; max-width: 28em; color: var(--ink-soft); font-size: .97rem;
+}
+.intro em { font-style: normal; color: var(--accent-deep); }
+@media (max-width: 30rem) {
+  .portrait { width: 86px; height: 86px; padding: 5px; border-radius: 24px; }
+  .portrait img { border-radius: 19px; }
+  h1 { font-size: clamp(1.9rem, 7.4vw, 2.6rem); }
+}
+
+@media (max-height: 880px) {
+  header { padding-top: 6.6rem; padding-bottom: 1.4rem; }
+  .intro { margin-top: 1rem; }
+}
+
+@media (max-height: 700px) {
+  header { padding-top: 5.4rem; padding-bottom: .7rem; }
+  .kicker { margin-bottom: .5rem; }
+  .intro { margin-top: .5rem; font-size: .9rem; }
+}
+
+@media (max-height: 640px) {
+  header { padding-top: 4.9rem; padding-bottom: .4rem; gap: .8rem; }
+  .portrait { width: 64px; height: 64px; }
+  .kicker { font-size: .64rem; letter-spacing: .3em; margin-bottom: .35rem; }
+  h1 { font-size: 1.7rem; }
+  .intro { font-size: .82rem; margin-top: .35rem; }
+}
+
+
+/* themes/liquid-glass/controls/35-arch.css */
+/* ── 35 · 博客架构：对叠卡片（液态玻璃版） ── */
+.arch { margin-top: 1.2rem; }
+.arch-kicker {
+  font-size: .72rem; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--accent-deep); margin-bottom: .5rem;
+}
+.arch-title {
+  font-size: clamp(1.5rem, 5.8vw, 2rem); font-weight: 800;
+  letter-spacing: .04em; line-height: 1.3; margin-bottom: 1.1rem;
+}
+.arch-deck { position: relative; padding-bottom: .2rem; }
+.arch-card {
+  position: relative; padding: .8rem 1rem .85rem;
+  background: var(--glass-container);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  border-radius: 22px;
+  box-shadow: 0 4px 24px var(--glass-shadow),
+              inset 0 0 .5px .5px var(--glass-stroke);
+  transform: rotate(-1.1deg);
+}
+.arch-card + .arch-card { margin-top: -.55rem; }
+.arch-card:nth-child(2) { transform: rotate(.8deg); }
+.arch-card:nth-child(3) { transform: rotate(-.35deg); }
+.arch-card .arch-no {
+  display: block; font-size: .68rem; letter-spacing: .2em;
+  color: var(--accent-deep); font-variant-numeric: tabular-nums; margin-bottom: .25rem;
+}
+.arch-card h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: .04em; margin-bottom: .2rem; }
+
+@media (max-height: 880px) {
+  .arch { margin-top: .9rem; }
+  .arch-title { margin-bottom: .7rem; }
+  .arch-card { padding-top: .55rem; padding-bottom: .65rem; }
+  .arch-card h3 { font-size: .98rem; }
+  .arch-card + .arch-card { margin-top: -.45rem; }
+}
+
+@media (max-height: 700px) {
+  .arch { margin-top: .5rem; }
+  .arch-kicker { margin-bottom: .2rem; }
+  .arch-title { font-size: 1.3rem; margin-bottom: .5rem; }
+  .arch-card { padding: .45rem .8rem .6rem; }
+  .arch-card h3 { font-size: .9rem; }
+  .arch-card + .arch-card { margin-top: -.35rem; }
+}
+
+@media (max-height: 640px) {
+  .arch { margin-top: .3rem; }
+  .arch-kicker { font-size: .6rem; }
+  .arch-title { font-size: 1.1rem; margin-bottom: .3rem; }
+  .arch-card { padding: .3rem .65rem .4rem; }
+  .arch-card h3 { font-size: .82rem; margin-bottom: 0; }
+  .arch-card .arch-no { margin-bottom: 0; font-size: .6rem; }
+  .arch-card + .arch-card { margin-top: -.4rem; }
+}
+
+
+/* themes/liquid-glass/controls/40-settings.css */
+/* ── 40 · 设置页（液态玻璃版） ── */
+.settings { padding-top: 7.2rem; }
+.settings h1 { font-size: clamp(1.8rem, 6.8vw, 2.4rem); }
+.set-block { margin-top: 1.8rem; }
+.set-block h2 {
+  font-size: .8rem; letter-spacing: .3em; color: var(--ink-soft);
+  font-weight: 500; margin-bottom: .9rem;
+}
+/* 主题选项：按钮外观由 45-liquid-button.css 的 .lq-btn 提供（直搬 LiquidButton） */
+.theme-opt.lq-btn {
+  width: 100%; justify-content: flex-start; text-align: left;
+  gap: .9rem; margin-bottom: .7rem;
+}
+.theme-opt .tname { font-size: 1.05rem; font-weight: 700; }
+.back.lq-btn { margin-top: 1.8rem; font-size: 16px; text-decoration: none; }
+
+
+/* components/web/liquid-glass.css */
+/* ═══════════════════════════════════════════════════════════════
+   LiquidGlass web 组件库 —— 数值全部取自 components/LiquidGlass 源码
+   组件：LiquidButton · LiquidToggle · LiquidSlider · LiquidBottomTabs
+   使用：components/web/liquid-glass.css（由液态玻璃主题 @import）
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── LiquidButton ──
+   LiquidButton.java: setShape(GlassShape(Float.MAX_VALUE)) 胶囊
+   effects: vibrancy() = saturate(1.5) → blur(2dp)
+   content: padding 16dp 横；SpacedRow gap 8dp；text 16sp
+   onMeasure: height 48dp
+   Highlight.DEFAULT: width .5dp blur .25dp alpha 1 → white 50%
+   Shadow.DEFAULT: radius 24dp offsetY 4dp black 10%
+   InteractiveHighlight: base .08 / spot .15 / radius×1.5 / spring(.5,300)  */
+.lq-btn {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 48px; padding: 0 16px;
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--lq-content, #000); font-family: inherit; font-size: 16px; line-height: 1.2;
+  text-align: center; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  -webkit-backdrop-filter: blur(var(--lq-btn-blur, 2px)) saturate(var(--lq-btn-sat, 1.5));
+  backdrop-filter: blur(var(--lq-btn-blur, 2px)) saturate(var(--lq-btn-sat, 1.5));
+  box-shadow: 0 4px 24px rgba(0,0,0,.10),
+              inset 0 0 .5px .5px var(--lq-stroke, rgba(255,255,255,.5));
+  -webkit-user-select: none; user-select: none;
+  touch-action: manipulation; will-change: transform;
+}
+.lq-btn::before, .lq-surface::before {           /* InteractiveHighlight base: white .08 × progress (Plus) */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: #fff; opacity: var(--lq-base, 0);
+  mix-blend-mode: screen; mix-blend-mode: plus-lighter; pointer-events: none;
+}
+.lq-btn::after, .lq-surface::after {            /* InteractiveHighlight spot: white .15 × progress, r = 1.5×short */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  opacity: var(--lq-spot, 0);
+  background: radial-gradient(circle var(--lq-r, 150px) at var(--lq-x, 50%) var(--lq-y, 50%),
+              #fff 0%, rgba(255,255,255,0) 70%);
+  mix-blend-mode: screen; mix-blend-mode: plus-lighter; pointer-events: none;
+}
+.lq-btn--icon { width: 45px; height: 45px; min-height: 45px; padding: 0; }
+.lq-btn.lq-pressing, .lq-surface.lq-pressing { transition: none !important; }
+.lq-surface::before, .lq-surface::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.lq-surface::before { background: #fff; opacity: var(--lq-base, 0); }
+.lq-surface::after { opacity: var(--lq-spot, 0); background: radial-gradient(circle var(--lq-r, 150px) at var(--lq-x, 50%) var(--lq-y, 50%), #fff 0%, rgba(255,255,255,0) 70%); }
+
+/* ── LiquidToggle ──
+   LiquidToggle.java: 64×28dp；thumb 40×24dp；padding 2dp；thumb 位移 2dp→22dp
+   trackColor rgb(120,120,120) α.20 → accent #34C759（light 主题原值）
+   thumb: blur(8dp·(1-p)) → 0；surface white α(1-p)；shadow 4dp black 5%
+   innerShadow 4dp·p α p；pressScale 1→1.5                                                   */
+.lq-toggle {
+  position: relative; display: inline-block;
+  width: 64px; height: 28px; border: 0; padding: 0; cursor: pointer;
+  border-radius: 999px; background: var(--lq-track, rgba(120,120,120,.20));
+  transition: background .35s var(--ease, cubic-bezier(.22,1,.36,1));
+  -webkit-appearance: none; appearance: none; vertical-align: middle;
+}
+.lq-toggle[aria-checked="true"] { background: var(--lq-toggle-accent, #34C759); }
+.lq-toggle::after {          /* thumb */
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 40px; height: 24px; border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 2px 4px rgba(0,0,0,.05), inset 0 0 0 1px rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(8px) saturate(1.5);
+  backdrop-filter: blur(8px) saturate(1.5);
+  transition: transform .35s var(--ease, cubic-bezier(.22,1,.36,1));
+}
+.lq-toggle[aria-checked="true"]::after { transform: translateX(20px); }
+
+/* ── LiquidSlider ──
+   LiquidSlider.java: 280×24dp；track 6dp；thumb 40×24dp
+   accent #0088FF；track var(--lq-track, rgba(120,120,120,.20))
+   thumb: blur(8dp·(1-p))；lens 10dp·p / 14dp·p；surface white α(1-p)；
+   shadow 4dp black 5%；innerShadow 4dp·p α p                                   */
+.lq-slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; max-width: 280px; height: 24px; background: transparent;
+  display: block; cursor: pointer;
+}
+.lq-slider::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(to right, var(--lq-slider-accent, #a86a86) var(--lq-val, 0%), var(--lq-track, rgba(120,120,120,.20)) var(--lq-val, 0%));
+}
+.lq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 40px; height: 24px; margin-top: -9px; border: 0; border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 2px 4px rgba(0,0,0,.05), inset 0 0 0 1px rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(8px) saturate(1.5);
+  backdrop-filter: blur(8px) saturate(1.5);
+}
+
+/* ── LiquidBottomTabs ──
+   LiquidBottomTabs.java: 320×64dp；panel 64dp；inner 56dp；inset 4dp
+   indicator 宽 (w-8dp)/tab 数；panel blur 8dp + vibrancy(saturate 1.5)
+   containerColor rgb(250,250,250) α.40；accent #0088FF；content black
+   tab: icon 28dp / text 12sp / gap 2dp；press: panelScale 1 → 1+16dp/w   */
+.lq-tabs {
+  position: relative; display: flex; align-items: center;
+  height: 64px; border-radius: 999px; padding: 4px;
+  background: var(--lq-container, rgba(250,250,250,.40));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 8px)) saturate(var(--glass-sat, 1.5)) brightness(var(--glass-bright, 1));
+  backdrop-filter: blur(var(--glass-blur, 8px)) saturate(var(--glass-sat, 1.5)) brightness(var(--glass-bright, 1));
+  box-shadow: 0 4px 24px rgba(0,0,0,.10), inset 0 0 .5px .5px var(--lq-stroke, rgba(255,255,255,.5));
+}
+.lq-tabs > * { flex: 1; }
+.lq-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; height: 56px; border: 0; background: transparent; border-radius: 999px;
+  font-family: inherit; font-size: 12px; color: var(--lq-content, #000); cursor: pointer;
+}
+.lq-tab img { width: 28px; height: 28px; object-fit: contain; }
+.lq-tab--active { background: color-mix(in srgb, var(--lq-slider-accent, #a86a86) 12%, transparent); }
+
+/* 导航胶囊：按下/拖动时整体跟手（位移与缩放来自 liquid-button.js 的 --lq-dx/--lq-dy/--lq-s） */
+.nav.lq-surface, .menu.lq-surface {
+  transform: translateX(-50%) translate(var(--lq-dx, 0px), var(--lq-dy, 0px)) scale(var(--lq-s, 1));
+}
+
+
+/* themes/shared/app.css */
+/* ── 共享 · React 液态玻璃组件容器与新增区块（两套主题都引入） ── */
+#root, .app { height: 100%; }
+
+/* Glass 组件的 slot：负责圆角裁切 */
+.gslot {
+  position: relative; display: block; overflow: hidden;
+}
+
+/* 首页博客架构卡片里的模块展示槽（点击整卡切换模块，槽内不拦截指针） */
+.arch-mod {
+  margin-top: .35rem;
+  height: 64px;
+  border-radius: 16px;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(251,243,246,.35);
+}
+@media (prefers-color-scheme: dark) {
+  .arch-mod { background: rgba(40,32,44,.35); }
+}
+.arch-mod .gslot { border-radius: inherit; }
+
+.arch-card[role="button"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.arch-card:focus-visible { outline: 1px solid var(--accent-deep); outline-offset: 3px; }
+.arch-head { display: flex; align-items: baseline; gap: .7rem; }
+.arch-head h3 { margin-bottom: 0; }
+
+/* 主页制作信息 */
+.credit { margin-top: .85rem; }
+.credit h2 {
+  font-size: .95rem; font-weight: 700; letter-spacing: .08em;
+  color: var(--ink); margin-bottom: .3rem;
+}
+.credit p { font-size: .86rem; line-height: 1.7; color: var(--ink-soft); }
+
+/* 导航菜单面板里的按钮组槽 */
+.menu-body {
+  height: 240px;
+  margin-top: 8px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.menu-body .gslot { border-radius: inherit; }
+
+/* 设置页主题按钮组槽 */
+.theme-glass {
+  height: 112px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.theme-glass .gslot { border-radius: inherit; }
+
+/* 设置页返回按钮槽 */
+.back-glass {
+  width: 200px;
+  max-width: 100%;
+  height: 48px;
+  margin-top: 1.8rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.back-glass .gslot { border-radius: inherit; }
+
+/* 工具 / 文章页的滚动列表槽 */
+.scroll-mod {
+  margin-top: 1.2rem;
+  height: min(520px, calc(100vh - 250px));
+  min-height: 200px;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.scroll-mod .gslot { border-radius: inherit; }
+
+/* 无 WebGL / 组件不可用时的纯文字列表回退 */
+.page-list { list-style: none; padding: 1.2rem .4rem; }
+.page-list li { padding: .9rem 0; border-bottom: 1px solid var(--rule); font-size: 1rem; color: var(--ink); }
+.page-list li:last-child { border-bottom: 0; }
+
+@media (max-height: 700px) {
+  .credit { margin-top: .6rem; }
+  .credit p { font-size: .78rem; line-height: 1.55; }
+  .menu-body { height: 240px; }
+}
+
+/* 回退按钮组（无 WebGL 时） */
+.theme-fb { display: flex; flex-direction: column; gap: 16px; padding: 8px 0; }
+.theme-fb .theme-opt { min-height: 48px; width: 100%; text-align: left; padding: 0 20px; border-radius: 999px; border: none; font: inherit; font-size: 1rem; cursor: pointer; color: var(--ink); background: rgba(168,106,134,.12); }
+.theme-fb .theme-opt.active { background: var(--accent); color: #fff; }
+
+/* 回退菜单项（无 WebGL 时） */
+.menu-fb { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-size: 1rem; color: var(--ink); background: rgba(250,250,250,.26); margin-bottom: 16px; }
+.menu-fb:last-child { margin-bottom: 0; }
+
+/* 回退返回按钮 */
+.back-fb { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 48px; margin-top: 0; padding: 0 20px; border-radius: 999px; font-size: .95rem; color: var(--accent-deep); background: rgba(250,250,250,.26); }
+
+/* 架构卡片内玻璃槽的回退文字 */
+.arch-mod-fb { display: flex; align-items: center; height: 100%; font-size: .92rem; color: var(--ink-soft); }
+
+/* 卡片内模块槽：固定 64px，保证底部标签栏等模块完整显示；小视口靠收紧其它间距适配 */
+@media (max-height: 700px) {
+  .arch-mod { height: 64px; border-radius: 14px; }
+}
+@media (max-height: 640px) {
+  .arch-mod { height: 64px; border-radius: 12px; margin-top: .2rem; }
+}
+
+
+/* themes/liquid-glass/controls/60-reveal.css */
+/* ── 60 · 动效（液态玻璃版） ── */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s var(--ease); }
+.js .reveal.seen { opacity: 1; transform: none; }
+
+.enter { animation: rise .8s var(--enter-delay, .05s) var(--ease) backwards; }
+@keyframes rise { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform:none; } }
+@keyframes navdrop { from { opacity:0; transform: translate(-50%,-12px); } to { opacity:1; transform:translate(-50%,0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+

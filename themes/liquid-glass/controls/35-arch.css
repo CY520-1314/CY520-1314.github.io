@@ -1,5 +1,5 @@
 /* ── 35 · 博客架构：对叠卡片（液态玻璃版） ── */
-.arch { margin-top: 1.4rem; }
+.arch { margin-top: 1.2rem; }
 .arch-kicker {
   font-size: .72rem; letter-spacing: .42em; text-transform: uppercase;
   color: var(--accent-deep); margin-bottom: .5rem;
@@ -10,7 +10,7 @@
 }
 .arch-deck { position: relative; padding-bottom: .2rem; }
 .arch-card {
-  position: relative; padding: .85rem 1rem 1.7rem;
+  position: relative; padding: .8rem 1rem .85rem;
   background: var(--glass-container);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
@@ -27,15 +27,12 @@
   color: var(--accent-deep); font-variant-numeric: tabular-nums; margin-bottom: .25rem;
 }
 .arch-card h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: .04em; margin-bottom: .2rem; }
-.arch-card p { font-size: .86rem; line-height: 1.7; color: var(--ink-soft); }
-.page-desc { margin-top: 1.2rem; max-width: 28em; color: var(--ink-soft); font-size: .95rem; }
 
 @media (max-height: 880px) {
   .arch { margin-top: .9rem; }
   .arch-title { margin-bottom: .7rem; }
-  .arch-card { padding-top: .6rem; padding-bottom: 1.2rem; }
+  .arch-card { padding-top: .55rem; padding-bottom: .65rem; }
   .arch-card h3 { font-size: .98rem; }
-  .arch-card p { font-size: .8rem; line-height: 1.55; }
   .arch-card + .arch-card { margin-top: -.45rem; }
 }
 
@@ -43,17 +40,17 @@
   .arch { margin-top: .5rem; }
   .arch-kicker { margin-bottom: .2rem; }
   .arch-title { font-size: 1.3rem; margin-bottom: .5rem; }
-  .arch-card { padding: .45rem .8rem .9rem; }
+  .arch-card { padding: .45rem .8rem .6rem; }
   .arch-card h3 { font-size: .9rem; }
-  .arch-card p { font-size: .72rem; line-height: 1.45; }
   .arch-card + .arch-card { margin-top: -.35rem; }
 }
 
 @media (max-height: 640px) {
-  .arch { margin-top: .35rem; }
-  .arch-title { font-size: 1.15rem; margin-bottom: .35rem; }
-  .arch-card { padding: .35rem .7rem .7rem; }
-  .arch-card h3 { font-size: .84rem; margin-bottom: .1rem; }
-  .arch-card p { font-size: .68rem; line-height: 1.4; }
-  .arch-card .arch-no { margin-bottom: .1rem; font-size: .62rem; }
+  .arch { margin-top: .3rem; }
+  .arch-kicker { font-size: .6rem; }
+  .arch-title { font-size: 1.1rem; margin-bottom: .3rem; }
+  .arch-card { padding: .3rem .65rem .4rem; }
+  .arch-card h3 { font-size: .82rem; margin-bottom: 0; }
+  .arch-card .arch-no { margin-bottom: 0; font-size: .6rem; }
+  .arch-card + .arch-card { margin-top: -.4rem; }
 }

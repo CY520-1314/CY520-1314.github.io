@@ -8,7 +8,7 @@
 }
 .portrait:hover img { transform: rotate(0deg) scale(1.03); }
 
-header { padding: 8.5rem 0 3.5rem; display: flex; align-items: flex-start; gap: 1.3rem; }
+header { padding: 7.6rem 0 2.9rem; display: flex; align-items: flex-start; gap: 1.3rem; }
 .hero-text { min-width: 0; }
 .kicker {
   font-size: 0.78rem; letter-spacing: 0.45em; color: var(--accent);
