@@ -16,10 +16,10 @@
     --ease: cubic-bezier(.22,1,.36,1);
   }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: var(--paper); }
   body {
     font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
-    background: var(--paper);
+    background: transparent;
     color: var(--ink);
     line-height: 1.85;
     letter-spacing: 0.02em;
@@ -27,6 +27,31 @@
   a { color: inherit; text-decoration: none; outline: none; }
 
   .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.6rem; }
+
+  /* ── 背景：暖色光晕 + 纸纹，不单调 ── */
+  .bg {
+    position: fixed; inset: -2%; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(55rem 42rem at 88% -5%, rgba(214,150,120,.26), transparent 62%),
+      radial-gradient(42rem 36rem at -12% 30%, rgba(150,168,110,.22), transparent 66%),
+      radial-gradient(50rem 44rem at 75% 100%, rgba(201,172,112,.18), transparent 62%);
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .bg::after {
+    content: ""; position: absolute; inset: 0; opacity: .45;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  }
+  @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(0,-16px,0) scale(1.04); } }
+
+  /* ── 头像 ── */
+  .portrait { margin: 0; flex: 0 0 auto; width: 112px; height: 112px; animation: rise .8s .05s ease-out backwards; }
+  .portrait img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    border-radius: 10px; transform: rotate(-2.5deg);
+    box-shadow: 0 18px 36px -22px rgba(90,55,30,.55);
+    transition: transform .55s var(--ease);
+  }
+  .portrait:hover img { transform: rotate(0deg) scale(1.03); }
 
   /* ── 通用毛玻璃：无边缘线 ── */
   .glass {
@@ -84,8 +109,9 @@
   .navmask { position: fixed; inset: 0; z-index: 8; display: none; }
   .nav.open ~ .navmask { display: block; }
 
-  /* ── 首屏：名字与一句话 ── */
-  header { padding: 8.5rem 0 3.5rem; }
+  /* ── 首屏：左边头像，右边名字与一句话 ── */
+  header { padding: 8.5rem 0 3.5rem; display: flex; align-items: flex-start; gap: 1.3rem; }
+  .hero-text { min-width: 0; }
   .kicker {
     font-size: 0.78rem; letter-spacing: 0.45em; color: var(--accent);
     text-transform: uppercase; margin-bottom: 1.3rem;
@@ -101,6 +127,10 @@
     animation: rise .8s .4s ease-out backwards;
   }
   .intro em { font-style: normal; color: var(--accent-deep); }
+  @media (max-width: 30rem) {
+    .portrait { width: 86px; height: 86px; }
+    h1 { font-size: clamp(1.9rem, 7.4vw, 2.6rem); }
+  }
 
   /* ── 区块标题 ── */
   section { margin-bottom: 3.2rem; }
@@ -147,6 +177,7 @@
 </head>
 <body>
 <script>document.body.className='js';</script>
+<div class="bg" aria-hidden="true"></div>
 
 <nav class="nav glass" id="nav">
   <span class="brand">未命名</span>
@@ -165,9 +196,14 @@
 <div class="wrap" id="top">
 
   <header>
-    <p class="kicker">Personal Blog</p>
-    <h1>未命名</h1>
-    <p class="intro">这里暂时还什么都没有，<em>名字和内容</em>都还在路上。</p>
+    <figure class="portrait">
+      <img src="avatar.jpg" alt="我的头像" width="112" height="112">
+    </figure>
+    <div class="hero-text">
+      <p class="kicker">Personal Blog</p>
+      <h1>未命名</h1>
+      <p class="intro">这里暂时还什么都没有，<em>名字和内容</em>都还在路上。</p>
+    </div>
   </header>
 
   <section class="reveal" id="tools">
