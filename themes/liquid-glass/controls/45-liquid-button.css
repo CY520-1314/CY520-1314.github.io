@@ -1,0 +1,46 @@
+/* ── 45 · LiquidButton 直搬（LiquidButton.java 构造函数原值）──
+   shape      GlassShape(Float.MAX_VALUE)             → 胶囊 999px
+   effects    vibrancy() = saturate(1.5); blur(2dp)    → backdrop-filter: blur(2px) saturate(1.5)
+   content    padding 16dp 横; gap 8dp; text 16sp      → padding 0 16px; gap 8px; font-size 16px
+   onMeasure  高度 48dp                                → min-height 48px
+   Highlight.DEFAULT  width .5dp, blur .25dp, alpha 1, 白 50%
+   Shadow.DEFAULT     radius 24dp, offsetY 4dp, 黑 10%
+   innerShadow        null
+   InteractiveHighlight: base .08 / spot .15 / radius×1.5 / spring(.5, 300)
+   press: scale 1 → 1 + 4dp/height；translate maxOffset*tanh(.05*offset/maxOffset)
+   （inject.js: liquid-button.js 计算这些逐帧数值） */
+.lq-btn {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0; border-radius: 999px;
+  background: transparent;
+  color: #000;
+  font-family: inherit; font-size: 16px; line-height: 1.2; text-align: center;
+  cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  -webkit-backdrop-filter: blur(2px) saturate(1.5);
+  backdrop-filter: blur(2px) saturate(1.5);
+  box-shadow: 0 4px 24px rgba(0,0,0,.10),
+              inset 0 0 .5px .5px rgba(255,255,255,.5);
+  -webkit-user-select: none; user-select: none;
+  touch-action: manipulation;
+  will-change: transform;
+}
+.lq-btn::before {            /* InteractiveHighlight base: 白 0.08 × progress, PLUS */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: #fff; opacity: var(--lq-base, 0);
+  mix-blend-mode: screen; mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+.lq-btn::after {             /* InteractiveHighlight spot: 白 0.15 × progress, 半径 1.5×短边 */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  opacity: var(--lq-spot, 0);
+  background: radial-gradient(circle var(--lq-r, 150px) at var(--lq-x, 50%) var(--lq-y, 50%),
+              #fff 0%, rgba(255,255,255,0) 70%);
+  mix-blend-mode: screen; mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+.lq-btn--icon { width: 45px; height: 45px; min-height: 45px; padding: 0; }

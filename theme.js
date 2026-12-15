@@ -14,6 +14,7 @@
     var link = document.getElementById('theme-link');
     if (link) link.href = 'themes/' + t + '/theme.css';
     document.documentElement.setAttribute('data-theme', t);
+    if (window.LiquidButtons) window.LiquidButtons.init();
   }
   window.BlogTheme = { read: readTheme, set: setTheme, apply: applyTheme, KEY: KEY };
   applyTheme(readTheme());
