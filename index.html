@@ -56,5 +56,13 @@
   });
 })();
 </script>
+<script>
+/* 锁定缩放：拦掉双指手势与双击放大（老浏览器兜底） */
+(function () {
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, {passive:false});
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); }, {passive:false});
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, {passive:false});
+})();
+</script>
 </body>
 </html>
