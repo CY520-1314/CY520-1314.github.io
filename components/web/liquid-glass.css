@@ -27,12 +27,12 @@
   -webkit-user-select: none; user-select: none;
   touch-action: manipulation; will-change: transform;
 }
-.lq-btn::before {           /* InteractiveHighlight base: white .08 × progress (Plus) */
+.lq-btn::before, .lq-surface::before {           /* InteractiveHighlight base: white .08 × progress (Plus) */
   content: ""; position: absolute; inset: 0; border-radius: inherit;
   background: #fff; opacity: var(--lq-base, 0);
   mix-blend-mode: screen; mix-blend-mode: plus-lighter; pointer-events: none;
 }
-.lq-btn::after {            /* InteractiveHighlight spot: white .15 × progress, r = 1.5×short */
+.lq-btn::after, .lq-surface::after {            /* InteractiveHighlight spot: white .15 × progress, r = 1.5×short */
   content: ""; position: absolute; inset: 0; border-radius: inherit;
   opacity: var(--lq-spot, 0);
   background: radial-gradient(circle var(--lq-r, 150px) at var(--lq-x, 50%) var(--lq-y, 50%),
@@ -40,6 +40,10 @@
   mix-blend-mode: screen; mix-blend-mode: plus-lighter; pointer-events: none;
 }
 .lq-btn--icon { width: 45px; height: 45px; min-height: 45px; padding: 0; }
+.lq-btn.lq-pressing, .lq-surface.lq-pressing { transition: none !important; }
+.lq-surface::before, .lq-surface::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.lq-surface::before { background: #fff; opacity: var(--lq-base, 0); }
+.lq-surface::after { opacity: var(--lq-spot, 0); background: radial-gradient(circle var(--lq-r, 150px) at var(--lq-x, 50%) var(--lq-y, 50%), #fff 0%, rgba(255,255,255,0) 70%); }
 
 /* ── LiquidToggle ──
    LiquidToggle.java: 64×28dp；thumb 40×24dp；padding 2dp；thumb 位移 2dp→22dp

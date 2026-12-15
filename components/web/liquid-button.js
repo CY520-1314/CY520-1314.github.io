@@ -25,6 +25,7 @@
   function setup(el) {
     if (el.__lqBound) return;
     el.__lqBound = true;
+    var surfaceOnly = (el.className || '').indexOf('lq-surface') !== -1 && (el.className || '').indexOf('lq-btn') === -1;
     var p = new Spring(0);          // pressProgress
     var px = new Spring(0), py = new Spring(0);
     var startX = 0, startY = 0;
@@ -44,8 +45,11 @@
       var maxOffset = Math.min(w, h);
       var tx = maxOffset * Math.tanh(0.05 * ox / maxOffset);
       var ty = maxOffset * Math.tanh(0.05 * oy / maxOffset);
-      var scale = 1 + (4 / h) * v;
-      el.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
+      // .lq-surface（导航条等）的 CSS 已有 translateX(-50%)，不能覆盖 transform，只上高光
+      if (!surfaceOnly) {
+        var scale = 1 + (4 / h) * v;
+        el.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
+      }
     }
 
     function tick(now) {
@@ -75,6 +79,8 @@
       p.target = 1; px.value = q.x; py.value = q.y; px.target = q.x; py.target = q.y;
       px.velocity = 0; py.velocity = 0;
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      if (e.stopPropagation) e.stopPropagation();
+      el.classList.add('lq-pressing');   // CSS 过渡暂停，拖动才跟手
       kick();
       if (e.pointerType === 'mouse') e.preventDefault();
     });
@@ -84,10 +90,13 @@
       px.value = q.x; py.value = q.y;   // snapTo(pointer)
       px.target = q.x; py.target = q.y; // 关键：target 一起改，否则弹簧会往起点拉 → 抽搐
       px.velocity = 0; py.velocity = 0;  // snapTo 同时清速度
+      apply();                            // 立即重绘（否则弹簧停下后没有帧循环 → 拖了没反应）
+      kick();
     });
     function release() {
       if (!pressed) return;
       pressed = false;
+      el.classList.remove('lq-pressing');
       p.target = 0; px.target = startX; py.target = startY;
       kick();
     }
@@ -98,7 +107,7 @@
   window.LiquidButtons = { init: function () {
     if (document.documentElement.getAttribute('data-theme') !== 'liquid-glass') {
       // 切回原生主题：清掉上次按压留下的 inline 变量/transform
-      var all = document.querySelectorAll('.lq-btn');
+      var all = document.querySelectorAll('.lq-btn, .lq-surface');
       for (var j = 0; j < all.length; j++) {
         all[j].style.transform = '';
         all[j].style.removeProperty('--lq-base');
@@ -106,7 +115,7 @@
       }
       return;
     }
-    var els = document.querySelectorAll('.lq-btn');
+    var els = document.querySelectorAll('.lq-btn, .lq-surface');
     for (var i = 0; i < els.length; i++) setup(els[i]);
   } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.LiquidButtons.init);

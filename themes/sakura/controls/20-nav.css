@@ -48,3 +48,13 @@
 .menu a:active { color: var(--accent-deep); }
 .navmask { position: fixed; inset: 0; z-index: 8; display: none; }
 .nav.open ~ .navmask { display: block; }
+
+/* 导航里的头像（同主页头像，斜 -2.5°） */
+.brand-avatar { display: inline-flex; width: 34px; height: 34px; }
+.brand-avatar img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border-radius: 6px; transform: rotate(-2.5deg);
+  box-shadow: 0 8px 16px -10px var(--shadow);
+  transition: transform .55s var(--ease);
+}
+.brand-avatar:hover img, .brand-avatar:active img { transform: rotate(0deg) scale(1.04); }
