@@ -1,15 +1,25 @@
-/* ── 液态玻璃主题 · 色板（取自 LiquidGlass 控件库：高光白边、内阴影、胶囊）── */
+/* ── 液态玻璃主题 · 色板：全部取 LiquidGlass 组件库源码原值 ──
+   LiquidBottomTabs 浅色：containerColor = rgb(250,250,250) α0.40
+                          accentColor    = rgb(0,136,255)
+                          contentColor   = black
+   LiquidToggle 浅色：   accent #34C759, track rgb(120,120,120) α0.20
+   Highlight.DEFAULT:    white α0.50 (Plus), angle 45°, falloff 1
+   Shadow.DEFAULT:       radius 24dp, offset (0,4dp), black α0.10
+   InnerShadow.DEFAULT:  radius 24dp, offset (0,24dp), black α0.15
+   vibrancy saturation:  1.5
+   LiquidBottomTabs blur: 8dp → 8px   ｜  LiquidButton blur: 2dp → 2px */
 :root {
-  --ink: #221a20;
-  --ink-soft: #6a5f68;
-  --paper: #f3e9ee;
-  --accent: #a76d88;
-  --accent-deep: #7b4c60;
-  --rule: rgba(120,90,105,.18);
-  --glass-bg: rgba(255,255,255,.30);
-  --glass-bg-strong: rgba(255,255,255,.46);
-  --glass-line: rgba(255,255,255,.72);
-  --glass-shadow: rgba(75,45,65,.22);
+  --ink: #000;
+  --ink-soft: #5c5c60;
+  --paper: #f2ebef;
+  --accent: #0088ff;
+  --accent-deep: #0065c4;
+  --rule: rgba(0,0,0,.08);
+  --glass-container: rgba(250,250,250,.40);
+  --glass-stroke: rgba(255,255,255,.50);
+  --glass-shadow: rgba(0,0,0,.10);
+  --glass-blur: 8px;          /* LiquidBottomTabs 的 blur(8dp) */
+  --glass-sat: 1.5;           /* vibrancy() */
   --glow-a: rgba(226,158,186,.55);
   --glow-b: rgba(150,160,120,.40);
   --glow-c: rgba(228,214,236,.60);

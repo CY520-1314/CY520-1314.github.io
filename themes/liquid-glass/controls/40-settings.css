@@ -15,4 +15,4 @@
 .theme-opt .tsub { font-size: .8rem; color: var(--ink-soft); flex: 1; }
 .theme-opt .tick { font-size: .8rem; color: var(--accent-deep); opacity: 0; }
 .theme-opt.active .tick { opacity: 1; }
-.back { display: inline-block; margin-top: 1.8rem; font-size: .95rem; color: var(--accent-deep); }
+.back.lq-btn { margin-top: 1.8rem; font-size: 16px; text-decoration: none; }
