@@ -3,8 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>CY520-1314 · 博客</title>
-<link id="theme-link" rel="stylesheet" href="themes/sakura/theme.css">
+<link id="theme-sakura" rel="stylesheet" href="themes/sakura/theme.css" media="all">
+<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/theme.css" media="not all">
+<script>
+/* 首屏主题：两套主题样式表都已加载（用 media 开关），切换只改 media → 不会重新下载 → 不会闪纯文本 */
+(function () {
+  try {
+    var t = localStorage.getItem('blog-theme') || 'sakura';
+    document.getElementById('theme-sakura').media = (t === 'sakura') ? 'all' : 'not all';
+    document.getElementById('theme-liquid-glass').media = (t === 'liquid-glass') ? 'all' : 'not all';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <script src="theme.js"></script>
 <script src="components/web/liquid-button.js"></script>
 </head>
@@ -19,8 +32,8 @@
   </button>
 </nav>
 <div class="menu glass">
-  <a href="index.html">首页</a>
-  <a href="settings.html">设置</a>
+  <a class="lq-btn" href="index.html">首页</a>
+  <a class="lq-btn" href="settings.html">设置</a>
 </div>
 <div class="navmask" id="navmask"></div>
 

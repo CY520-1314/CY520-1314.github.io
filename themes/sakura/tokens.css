@@ -1,4 +1,4 @@
-/* ── 主题色板（sakura 樱粉）── 头发的粉是主角 */
+/* ── 主题色板（sakura 樱粉）── 头发的粉是主角 ── */
 :root {
   --ink: #33262f;
   --ink-soft: #7d6c76;
@@ -7,9 +7,25 @@
   --accent-deep: #7d4c62;
   --rule: #e9d5dd;
   --glass: rgba(251,243,246,.62);
+  --glass-blur: 34px;   /* 原生主题：模糊度调高 */
   --glow-a: rgba(196,132,158,.30);
   --glow-b: rgba(122,131,104,.22);
   --glow-c: rgba(226,207,229,.32);
   --shadow: rgba(110,60,80,.45);
   --ease: cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f2e6ed;
+    --ink-soft: #b7a1ad;
+    --paper: #1a1218;
+    --accent: #d39ab6;
+    --accent-deep: #eab8ce;
+    --rule: #3b2c35;
+    --glass: rgba(32,22,29,.62);
+    --glow-a: rgba(150,84,112,.30);
+    --glow-b: rgba(96,106,76,.20);
+    --glow-c: rgba(120,98,138,.24);
+    --shadow: rgba(0,0,0,.55);
+  }
 }

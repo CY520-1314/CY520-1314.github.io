@@ -1,13 +1,7 @@
-/* ── 液态玻璃主题 · 色板：全部取 LiquidGlass 组件库源码原值 ──
-   LiquidBottomTabs 浅色：containerColor = rgb(250,250,250) α0.40
-                          accentColor    = rgb(0,136,255)
-                          contentColor   = black
-   LiquidToggle 浅色：   accent #34C759, track rgb(120,120,120) α0.20
-   Highlight.DEFAULT:    white α0.50 (Plus), angle 45°, falloff 1
-   Shadow.DEFAULT:       radius 24dp, offset (0,4dp), black α0.10
-   InnerShadow.DEFAULT:  radius 24dp, offset (0,24dp), black α0.15
-   vibrancy saturation:  1.5
-   LiquidBottomTabs blur: 8dp → 8px   ｜  LiquidButton blur: 2dp → 2px */
+/* ── 液态玻璃主题 · 色板 ──
+   浅色原值来自 LiquidGlass: container rgb(250,250,250) α.40 / accent #0088FF /
+   content black / blur 8dp / vibrancy saturate 1.5
+   本页按要求：玻璃反射↑、透明度↑（--glass-alpha 与 --glass-sat 上调） */
 :root {
   --ink: #000;
   --ink-soft: #5c5c60;
@@ -15,13 +9,45 @@
   --accent: #0088ff;
   --accent-deep: #0065c4;
   --rule: rgba(0,0,0,.08);
-  --glass-container: rgba(250,250,250,.40);
-  --glass-stroke: rgba(255,255,255,.50);
+  --glass-container: rgba(250,250,250,.26);
+  --glass-stroke: rgba(255,255,255,.90);
   --glass-shadow: rgba(0,0,0,.10);
-  --glass-blur: 8px;          /* LiquidBottomTabs 的 blur(8dp) */
-  --glass-sat: 1.5;           /* vibrancy() */
+  --glass-blur: 14px;         /* 原 8px，这里按用户要求抬高 */
+  --glass-sat: 1.9;           /* 原 1.5，玻璃反射拉高 */
+  --glass-bright: 1.12;        /* 玻璃反射拉高：提亮 */
   --glow-a: rgba(226,158,186,.55);
   --glow-b: rgba(150,160,120,.40);
   --glow-c: rgba(228,214,236,.60);
   --ease: cubic-bezier(.22,1,.36,1);
+  /* 组件库变量（components/web/liquid-glass.css） */
+  --lq-content: #000;
+  --lq-stroke: rgba(255,255,255,.68);
+  --lq-track: rgba(120,120,120,.20);
+  --lq-toggle-accent: #34C759;
+  --lq-slider-accent: #0088ff;
+  --lq-container: rgba(250,250,250,.26);
+  --lq-btn-blur: 4px;   /* 原 2px 上调 */
+  --lq-btn-sat: 1.9;     /* 原 1.5 上调 */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0e9ef;
+    --ink-soft: #b9acb6;
+    --paper: #16121a;
+    --accent: #63b3ff;
+    --accent-deep: #9fd0ff;
+    --rule: rgba(255,255,255,.12);
+    --glass-container: rgba(40,32,44,.32);
+    --glass-stroke: rgba(255,255,255,.45);
+    --glass-shadow: rgba(0,0,0,.45);
+    --glow-a: rgba(150,84,112,.45);
+    --glow-b: rgba(96,106,76,.30);
+    --glow-c: rgba(120,98,138,.40);
+    --lq-content: #f0e9ef;
+    --lq-stroke: rgba(255,255,255,.30);
+    --lq-track: rgba(255,255,255,.16);
+    --lq-toggle-accent: #30D158;
+    --lq-slider-accent: #63b3ff;
+    --lq-container: rgba(40,32,44,.32);
+  }
 }

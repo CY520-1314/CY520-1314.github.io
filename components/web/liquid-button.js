@@ -29,6 +29,7 @@
     var px = new Spring(0), py = new Spring(0);
     var startX = 0, startY = 0;
     var raf = 0, last = 0, pressed = false;
+    var rect = null;                 // 按下时锁定，避免 transform 导致 rect 抖动
 
     function apply() {
       var w = el.offsetWidth || 1, h = el.offsetHeight || 1;
@@ -62,21 +63,27 @@
     function kick() { if (!raf && requestAnimationFrame) raf = requestAnimationFrame(tick); }
 
     function local(e) {
-      var r = el.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (!rect) rect = el.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
     }
 
     el.addEventListener('pointerdown', function (e) {
-      var q = local(e);
+      if (document.documentElement.getAttribute('data-theme') !== 'liquid-glass') return;
+      rect = el.getBoundingClientRect();     // 按下瞬间量一次，之后不再量（transform 会改 rect）
+      var q = { x: e.clientX - rect.left, y: e.clientY - rect.top };
       pressed = true; startX = q.x; startY = q.y;
       p.target = 1; px.value = q.x; py.value = q.y; px.target = q.x; py.target = q.y;
       px.velocity = 0; py.velocity = 0;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
       kick();
+      if (e.pointerType === 'mouse') e.preventDefault();
     });
     el.addEventListener('pointermove', function (e) {
       if (!pressed) return;
       var q = local(e);
       px.value = q.x; py.value = q.y;   // snapTo(pointer)
+      px.target = q.x; py.target = q.y; // 关键：target 一起改，否则弹簧会往起点拉 → 抽搐
+      px.velocity = 0; py.velocity = 0;  // snapTo 同时清速度
     });
     function release() {
       if (!pressed) return;
@@ -86,11 +93,19 @@
     }
     el.addEventListener('pointerup', release);
     el.addEventListener('pointercancel', release);
-    el.addEventListener('pointerleave', function () { if (!pressed) return; release(); });
   }
 
   window.LiquidButtons = { init: function () {
-    if (document.documentElement.getAttribute('data-theme') !== 'liquid-glass') return;
+    if (document.documentElement.getAttribute('data-theme') !== 'liquid-glass') {
+      // 切回原生主题：清掉上次按压留下的 inline 变量/transform
+      var all = document.querySelectorAll('.lq-btn');
+      for (var j = 0; j < all.length; j++) {
+        all[j].style.transform = '';
+        all[j].style.removeProperty('--lq-base');
+        all[j].style.removeProperty('--lq-spot');
+      }
+      return;
+    }
     var els = document.querySelectorAll('.lq-btn');
     for (var i = 0; i < els.length; i++) setup(els[i]);
   } };

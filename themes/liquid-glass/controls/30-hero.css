@@ -3,8 +3,8 @@
   margin: 0; flex: 0 0 auto; width: 112px; height: 112px;
   padding: 6px; border-radius: 30px;
   background: var(--glass-container);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
   box-shadow: 0 4px 24px var(--glass-shadow),
               inset 0 0 .5px .5px var(--glass-stroke);
   animation: rise .8s .05s var(--ease) backwards;
