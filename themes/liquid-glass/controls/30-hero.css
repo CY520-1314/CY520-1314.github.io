@@ -1,0 +1,42 @@
+/* ── 30 · 首屏：液态玻璃头像卡 + 标题 ── */
+.portrait {
+  margin: 0; flex: 0 0 auto; width: 112px; height: 112px;
+  padding: 6px; border-radius: 30px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7) brightness(1.06);
+  backdrop-filter: blur(26px) saturate(1.7) brightness(1.06);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.85),
+    inset 0 -1px 2px rgba(90,60,80,.16),
+    0 10px 30px -12px var(--glass-shadow);
+  animation: rise .8s .05s var(--ease) backwards;
+}
+.portrait img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border-radius: 24px;
+  transition: transform .55s var(--ease);
+}
+.portrait:hover img { transform: scale(1.04); }
+
+header { padding: 7.4rem 0 2rem; display: flex; align-items: flex-start; gap: 1.2rem; }
+.hero-text { min-width: 0; }
+.kicker {
+  font-size: .74rem; letter-spacing: .4em; color: var(--accent-deep);
+  text-transform: uppercase; margin-bottom: 1rem;
+  animation: rise .8s .1s var(--ease) backwards;
+}
+h1 {
+  font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 800;
+  line-height: 1.25; letter-spacing: .03em;
+  animation: rise .8s .25s var(--ease) backwards;
+}
+.intro {
+  margin-top: 1.3rem; max-width: 28em; color: var(--ink-soft); font-size: .97rem;
+  animation: rise .8s .4s var(--ease) backwards;
+}
+.intro em { font-style: normal; color: var(--accent-deep); }
+@media (max-width: 30rem) {
+  .portrait { width: 86px; height: 86px; padding: 5px; border-radius: 24px; }
+  .portrait img { border-radius: 19px; }
+  h1 { font-size: clamp(1.9rem, 7.4vw, 2.6rem); }
+}

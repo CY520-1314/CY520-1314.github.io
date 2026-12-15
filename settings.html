@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>设置 · CY520-1314 · 博客</title>
+<link id="theme-link" rel="stylesheet" href="themes/sakura/theme.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<script>if ('IntersectionObserver' in window) document.body.className = 'js';</script>
+<div class="bg" aria-hidden="true"></div>
+
+<nav class="nav glass" id="nav">
+  <span class="brand">设置</span>
+  <button class="burger" id="burger" aria-label="菜单" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="menu glass">
+  <a href="index.html">首页</a>
+  <a href="settings.html">设置</a>
+</div>
+<div class="navmask" id="navmask"></div>
+
+<div class="wrap settings">
+  <h1>设置</h1>
+
+  <div class="set-block">
+    <h2>主 题</h2>
+    <button class="theme-opt" type="button" data-theme-id="sakura">
+      <span class="tname">原生主题</span>
+      <span class="tsub">樱粉 · 头像取色</span>
+      <span class="tick">✓</span>
+    </button>
+    <button class="theme-opt" type="button" data-theme-id="liquid-glass">
+      <span class="tname">液态玻璃</span>
+      <span class="tsub">高光弯边 · 通透折射</span>
+      <span class="tick">✓</span>
+    </button>
+  </div>
+
+  <a class="back" href="index.html">← 返回首页</a>
+</div>
+
+<script>
+(function () {
+  var opts = document.querySelectorAll('.theme-opt');
+  var cur = window.BlogTheme ? window.BlogTheme.read() : 'sakura';
+  function paint() {
+    for (var i = 0; i < opts.length; i++) {
+      if (opts[i].getAttribute('data-theme-id') === cur) opts[i].className = 'theme-opt active';
+      else opts[i].className = 'theme-opt';
+    }
+  }
+  paint();
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].addEventListener('click', function () {
+      cur = this.getAttribute('data-theme-id');
+      window.BlogTheme.set(cur);
+      window.BlogTheme.apply(cur);
+      paint();
+    });
+  }
+
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var mask = document.getElementById('navmask');
+  function toggle(force) {
+    var open = force !== undefined ? force : !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  }
+  burger.addEventListener('click', function () { toggle(); });
+  mask.addEventListener('click', function () { toggle(false); });
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 {
   "default": "sakura",
   "themes": [
-    { "id": "sakura", "name": "樱粉（头像主题）", "entry": "themes/sakura/theme.css" }
+    { "id": "sakura", "name": "原生主题", "entry": "themes/sakura/theme.css" },
+    { "id": "liquid-glass", "name": "液态玻璃", "entry": "themes/liquid-glass/theme.css" }
   ]
 }

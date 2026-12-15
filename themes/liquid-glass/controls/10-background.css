@@ -1,0 +1,12 @@
+/* ── 10 · 背景：彩色光斑（被玻璃折射的基础） ── */
+.bg {
+  position: fixed; inset: -10%; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(26rem 22rem at 12% 10%, var(--glow-a), transparent 60%),
+    radial-gradient(24rem 22rem at 92% 20%, var(--glow-c), transparent 62%),
+    radial-gradient(30rem 26rem at 72% 96%, var(--glow-b), transparent 60%),
+    radial-gradient(20rem 18rem at 18% 80%, var(--glow-a), transparent 60%);
+  filter: blur(8px) saturate(1.15);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(0,-14px,0) scale(1.04); } }

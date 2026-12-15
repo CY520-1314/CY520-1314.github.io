@@ -1,0 +1,17 @@
+/* ── 液态玻璃主题 · 色板（取自 LiquidGlass 控件库：高光白边、内阴影、胶囊）── */
+:root {
+  --ink: #221a20;
+  --ink-soft: #6a5f68;
+  --paper: #f3e9ee;
+  --accent: #a76d88;
+  --accent-deep: #7b4c60;
+  --rule: rgba(120,90,105,.18);
+  --glass-bg: rgba(255,255,255,.30);
+  --glass-bg-strong: rgba(255,255,255,.46);
+  --glass-line: rgba(255,255,255,.72);
+  --glass-shadow: rgba(75,45,65,.22);
+  --glow-a: rgba(226,158,186,.55);
+  --glow-b: rgba(150,160,120,.40);
+  --glow-c: rgba(228,214,236,.60);
+  --ease: cubic-bezier(.22,1,.36,1);
+}

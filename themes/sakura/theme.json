@@ -1,28 +1,14 @@
 {
   "id": "sakura",
-  "name": "樱粉（头像主题）",
+  "name": "原生主题（樱粉）",
   "note": "取自主图：头发粉 #966d7f 为主体，卫衣绿 #7a8368 点缀，浅紫高光 #e2cfe5 提亮",
-  "colors": {
-    "--ink": "#33262f",
-    "--ink-soft": "#7d6c76",
-    "--paper": "#fbf3f6",
-    "--accent": "#a86a86",
-    "--accent-deep": "#7d4c62",
-    "--rule": "#e9d5dd",
-    "--glass": "rgba(251,243,246,.62)",
-    "--glow-a": "rgba(196,132,158,.30)",
-    "--glow-b": "rgba(122,131,104,.22)",
-    "--glow-c": "rgba(226,207,229,.32)",
-    "--shadow": "rgba(110,60,80,.45)"
-  },
-  "ease": "cubic-bezier(.22,1,.36,1)",
+  "entry": "themes/sakura/theme.css",
   "controls": [
     "controls/00-reset.css",
     "controls/10-background.css",
     "controls/20-nav.css",
     "controls/30-hero.css",
-    "controls/40-list.css",
-    "controls/50-about.css",
+    "controls/40-settings.css",
     "controls/60-reveal.css"
   ]
 }

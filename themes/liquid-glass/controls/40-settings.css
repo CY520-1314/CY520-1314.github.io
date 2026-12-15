@@ -1,0 +1,20 @@
+/* ── 40 · 设置页（液态玻璃版） ── */
+.settings { padding-top: 7.2rem; }
+.settings h1 { font-size: clamp(1.8rem, 6.8vw, 2.4rem); }
+.set-block { margin-top: 1.8rem; }
+.set-block h2 {
+  font-size: .8rem; letter-spacing: .3em; color: var(--ink-soft);
+  font-weight: 500; margin-bottom: .9rem;
+}
+.theme-opt {
+  display: flex; align-items: center; gap: .9rem; width: 100%;
+  text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  border: none; border-radius: 20px; padding: .95rem 1rem; margin-bottom: .7rem;
+  transition: transform .35s var(--ease), background .3s;
+}
+.theme-opt:active { transform: scale(.985); }
+.theme-opt .tname { font-size: 1.05rem; font-weight: 700; }
+.theme-opt .tsub { font-size: .8rem; color: var(--ink-soft); flex: 1; }
+.theme-opt .tick { font-size: .8rem; color: var(--accent-deep); opacity: 0; }
+.theme-opt.active .tick { opacity: 1; }
+.back { display: inline-block; margin-top: 1.8rem; font-size: .95rem; color: var(--accent-deep); }

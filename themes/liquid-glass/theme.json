@@ -1,0 +1,14 @@
+{
+  "id": "liquid-glass",
+  "name": "液态玻璃",
+  "note": "取自 LiquidGlass 控件库：高斯模糊 + 高光内边 + 胶囊圆角",
+  "entry": "themes/liquid-glass/theme.css",
+  "controls": [
+    "controls/00-reset.css",
+    "controls/10-background.css",
+    "controls/20-nav.css",
+    "controls/30-hero.css",
+    "controls/40-settings.css",
+    "controls/60-reveal.css"
+  ]
+}
