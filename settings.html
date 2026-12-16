@@ -139,6 +139,18 @@ html[data-theme="sakura"] .arch{margin-top:.35rem}html[data-theme="sakura"] .arc
 html[data-theme="liquid-glass"] header{padding-top:4.9rem;padding-bottom:.4rem;gap:.8rem}html[data-theme="liquid-glass"] .portrait{width:64px;height:64px}html[data-theme="liquid-glass"] .kicker{font-size:.64rem;letter-spacing:.3em;margin-bottom:.35rem}html[data-theme="liquid-glass"] h1{font-size:1.7rem}html[data-theme="liquid-glass"] .intro{font-size:.82rem;margin-top:.35rem}
 html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-glass"] .arch-kicker{font-size:.6rem}html[data-theme="liquid-glass"] .arch-title{font-size:1.1rem;margin-bottom:.3rem}html[data-theme="liquid-glass"] .arch-card{padding:.3rem .65rem .4rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.82rem;margin-bottom:0}html[data-theme="liquid-glass"] .arch-card .arch-no{margin-bottom:0;font-size:.6rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.68rem;line-height:1.4}html[data-theme="liquid-glass"] .glass-tag{font-size:.56rem;padding:0 .4rem}html[data-theme="liquid-glass"] .arch-card+.arch-card{margin-top:-.4rem}
 }
+/* 首屏加载遮罩：红蓝杠杆一上一下，周围毛玻璃模糊；资源就绪后淡出，不刷新 */
+.loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(251,243,246,.58);-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s linear .45s}
+.loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-panel{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1.6rem 2rem;border-radius:14px;background:rgba(255,255,255,.40);border:1px solid rgba(255,255,255,.72);box-shadow:0 18px 50px rgba(125,76,98,.12)}
+.loader-bars{position:relative;width:58px;height:64px}
+.loader-bars i{position:absolute;top:0;display:block;width:20px;height:34px;border-radius:5px}
+.loader-bars .lb-red{left:3px;background:#e2556f;animation:lb-down 1.05s cubic-bezier(.45,0,.2,1) infinite alternate}
+.loader-bars .lb-blue{right:3px;background:#3f7fd6;animation:lb-up 1.05s cubic-bezier(.45,0,.2,1) infinite alternate}
+@keyframes lb-up{0%{transform:translateY(28px)}100%{transform:translateY(0)}}
+@keyframes lb-down{0%{transform:translateY(0)}100%{transform:translateY(28px)}}
+.loader-text{font-size:.78rem;letter-spacing:.22em;text-indent:.22em;color:#7d4c62;line-height:1.4}
+@media (prefers-reduced-motion: reduce){.loader-bars i{animation:none}.loader-bars .lb-red{transform:translateY(0)}.loader-bars .lb-blue{transform:translateY(28px)}}
 
 </style>
 <link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=10" media="all">
@@ -153,12 +165,44 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
     if (b) b.media = 'not all';
     document.documentElement.setAttribute('data-theme', 'sakura');
     try { localStorage.setItem('blog-theme', 'sakura'); } catch (e2) {}
+    window.__PAGE_T0 = Date.now();
   } catch (e) {}
 })();
 </script>
 </head>
 <body data-page="settings">
 <div class="bg" aria-hidden="true"></div>
+<div class="loader" id="loader" role="status" aria-label="页面加载中">
+  <div class="loader-panel">
+    <div class="loader-bars" aria-hidden="true"><i class="lb-red"></i><i class="lb-blue"></i></div>
+    <p class="loader-text">正在加载…</p>
+  </div>
+</div>
+<script>
+/* 加载提示：等页面全部资源就绪后再淡出，不刷新页面；超时兜底 */
+(function () {
+  var loader = document.getElementById('loader');
+  if (!loader) return;
+  var done = false;
+  var MIN = 350;
+  var start = (typeof window.__PAGE_T0 === 'number') ? window.__PAGE_T0 : Date.now();
+  function hide() {
+    if (done) return;
+    done = true;
+    var wait = Math.max(0, MIN - (Date.now() - start));
+    setTimeout(function () {
+      loader.className = (loader.className ? loader.className + ' ' : '') + 'is-done';
+      loader.setAttribute('aria-hidden', 'true');
+      setTimeout(function () {
+        if (loader.parentNode) loader.parentNode.removeChild(loader);
+      }, 700);
+    }, wait);
+  }
+  if (document.readyState === 'complete') hide();
+  else window.addEventListener('load', hide);
+  setTimeout(hide, 8000);
+})();
+</script>
 <div id="root">
   <div class="nav-wrap">
     <nav class="nav glass lq-surface" id="nav" role="navigation" aria-label="主导航">
