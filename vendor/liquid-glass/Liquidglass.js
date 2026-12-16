@@ -3859,6 +3859,11 @@ ${sampleCode}}
       const gl = this.gl;
       this.gooseBindFBO(this.fboA);
       gl.disable(gl.BLEND);
+      if (this.transparent) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        return;
+      }
       if (this.backgroundColor) {
         const [r, g, b] = this.backgroundColor;
         this.gooseFill(r, g, b, 1);
@@ -4025,9 +4030,9 @@ ${sampleCode}}
           gl.enableVertexAttribArray(this.aPosLocTn);
           gl.vertexAttribPointer(this.aPosLocTn, 2, gl.FLOAT, false, 0, 0);
           if (pressTint) {
-            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
           } else {
-            gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+            gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ZERO, gl.ONE);
           }
           gl.uniform2f(this.uTn["uCanvasSize"], this.canvas.width, this.canvas.height);
           gl.uniform2f(this.uTn["uOffset"], drawRect.x * this.dpr, drawRect.y * this.dpr);
@@ -4249,7 +4254,7 @@ ${sampleCode}}
         elementRotation: (_d = el.elementRotation) != null ? _d : 0
       };
       this.gooseGlassShadow(state);
-      if (el.useSeparableBlur && el.blurRadius >= 0.5) {
+      if (!this.transparent && el.useSeparableBlur && el.blurRadius >= 0.5) {
         const blurRadiusPx = el.blurRadius * state.layerScale * this.dpr;
         const backdropSrc = el.backdropFbo && this.dialogBackdropTex ? this.dialogBackdropTex : curTex;
         const blurredBackdrop = this.gooseBlur(backdropSrc, blurRadiusPx);
@@ -4284,7 +4289,7 @@ ${sampleCode}}
       gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuffer);
       gl.enableVertexAttribArray(this.aPosLocSh);
       gl.vertexAttribPointer(this.aPosLocSh, 2, gl.FLOAT, false, 0, 0);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.uniform2f(this.uSh["uCanvasSize"], this.canvas.width, this.canvas.height);
       gl.uniform2f(this.uSh["uElementOffset"], sx * this.dpr, sy * this.dpr);
       gl.uniform2f(this.uSh["uElementSize"], sw * this.dpr, sh * this.dpr);
@@ -4331,7 +4336,7 @@ ${sampleCode}}
       gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuffer);
       gl.enableVertexAttribArray(this.aPosLocEl);
       gl.vertexAttribPointer(this.aPosLocEl, 2, gl.FLOAT, false, 0, 0);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, curTex);
       gl.uniform1i(this.uEl["uBackdrop"], 0);
@@ -4342,6 +4347,8 @@ ${sampleCode}}
       }
       gl.uniform2f(this.uEl["uCanvasSize"], this.canvas.width, this.canvas.height);
       gl.uniform2f(this.uEl["uWallpaperSize"], this.wallpaperSize[0], this.wallpaperSize[1]);
+      gl.uniform1f(this.uEl["uSampleWallpaper"], this.transparent ? 1 : 0);
+      gl.uniform4f(this.uEl["uScrimColor"], 0, 0, 0, 0);
       gl.uniform2f(this.uEl["uElementOffset"], sx * this.dpr, sy * this.dpr);
       gl.uniform2f(this.uEl["uElementSize"], sw * this.dpr, sh * this.dpr);
       gl.uniform4f(
@@ -4530,7 +4537,7 @@ ${sampleCode}}
       gl.uniform1f(this.uEl["uRefractionAmount"], elRefractionAmount * this.dpr);
       gl.uniform1f(this.uEl["uDepthEffect"], el.depthEffect ? 1 : 0);
       gl.uniform1f(this.uEl["uChromaticAberration"], el.chromaticAberration ? 1 : 0);
-      const inlineBlurRadius = el.useSeparableBlur && el.blurRadius >= 0.5 ? 0 : elBlurRadius;
+      const inlineBlurRadius = !this.transparent && el.useSeparableBlur && el.blurRadius >= 0.5 ? 0 : elBlurRadius;
       gl.uniform1f(this.uEl["uBlurRadius"], inlineBlurRadius * layerScale * this.dpr);
       gl.uniform1f(this.uEl["uSaturation"], el.saturation);
       gl.uniform1f(this.uEl["uBrightness"], el.brightness);
@@ -4599,7 +4606,7 @@ ${sampleCode}}
       } else {
         gl.uniform1f(this.uEl["uUseMagnifier"], 0);
       }
-      gl.uniform1f(this.uEl["uSkipColorControls"], el.backdropFbo && el.useSeparableBlur && el.blurRadius >= 0.5 ? 1 : 0);
+      gl.uniform1f(this.uEl["uSkipColorControls"], !this.transparent && el.backdropFbo && el.useSeparableBlur && el.blurRadius >= 0.5 ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       state.elHighlightAlpha = elHighlightAlpha;
     }
@@ -4626,7 +4633,7 @@ ${sampleCode}}
         gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuffer);
         gl.enableVertexAttribArray(this.aPosLocTn);
         gl.vertexAttribPointer(this.aPosLocTn, 2, gl.FLOAT, false, 0, 0);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ZERO, gl.ONE);
         gl.uniform2f(this.uTn["uCanvasSize"], this.canvas.width, this.canvas.height);
         gl.uniform2f(this.uTn["uOffset"], sx * this.dpr, sy * this.dpr);
         gl.uniform2f(this.uTn["uSize"], sw * this.dpr, sh * this.dpr);
@@ -4648,7 +4655,7 @@ ${sampleCode}}
         gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuffer);
         gl.enableVertexAttribArray(this.aPosLocHl);
         gl.vertexAttribPointer(this.aPosLocHl, 2, gl.FLOAT, false, 0, 0);
-        gl.blendFunc(gl.ONE, gl.ONE);
+        gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
         gl.uniform2f(this.uHl["uCanvasSize"], this.canvas.width, this.canvas.height);
         gl.uniform2f(this.uHl["uOffset"], sx * this.dpr, sy * this.dpr);
         gl.uniform2f(this.uHl["uSize"], sw * this.dpr, sh * this.dpr);
@@ -4691,7 +4698,7 @@ ${sampleCode}}
         gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuffer);
         gl.enableVertexAttribArray(this.aPosLocTn);
         gl.vertexAttribPointer(this.aPosLocTn, 2, gl.FLOAT, false, 0, 0);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.uniform2f(this.uTn["uCanvasSize"], this.canvas.width, this.canvas.height);
         gl.uniform2f(this.uTn["uOffset"], sx * this.dpr, sy * this.dpr);
         gl.uniform2f(this.uTn["uSize"], sw * this.dpr, sh * this.dpr);
@@ -4717,7 +4724,7 @@ ${sampleCode}}
         gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuffer);
         gl.enableVertexAttribArray(this.aPosLocTn);
         gl.vertexAttribPointer(this.aPosLocTn, 2, gl.FLOAT, false, 0, 0);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.uniform2f(this.uTn["uCanvasSize"], this.canvas.width, this.canvas.height);
         gl.uniform2f(this.uTn["uOffset"], sx * this.dpr, sy * this.dpr);
         gl.uniform2f(this.uTn["uSize"], sw * this.dpr, sh * this.dpr);
@@ -4860,9 +4867,9 @@ ${sampleCode}}
           }
           gl.enable(gl.BLEND);
           if (el.highlight.mode === 1) {
-            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
           } else {
-            gl.blendFunc(gl.ONE, gl.ONE);
+            gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
           }
           gl.useProgram(this.strokeMaskCompositeProgram);
           gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuffer);
@@ -4934,6 +4941,7 @@ ${sampleCode}}
       __publicField(this, "cssHeight", 0);
       __publicField(this, "wheelTarget", null);
       __publicField(this, "backgroundColor", null);
+      __publicField(this, "transparent", false);
       /** PERFORMANCE: Dirty flag — set by any state change that requires a redraw.
        *  gooseRender() checks this and early-exits if false, avoiding redundant
        *  full-scene re-gooseRender when requestAnimationFrame fires but nothing changed. */
@@ -5068,7 +5076,7 @@ ${sampleCode}}
       this.canvas = canvas;
       const gl = canvas.getContext("webgl", {
         premultipliedAlpha: false,
-        alpha: false,
+        alpha: true,
         antialias: true,
         preserveDrawingBuffer: false
       });
@@ -5195,6 +5203,8 @@ ${sampleCode}}
         "uSdfLightAngle",
         "uEnterAlpha",
         "uCornerStyle",
+        "uSampleWallpaper",
+        "uScrimColor",
         "uSkipColorControls",
         "uUseMagnifier",
         "uMagnifierZoom",
@@ -8028,7 +8038,7 @@ ${sampleCode}}
       shadow.appendChild(this._canvas);
     }
     static get observedAttributes() {
-      return ["mode", "dark", "wallpaper", "clock-sdf", "dpr", "corner-style", "blur-tap-cap", "overlay-buttons", "theme-button", "tabs", "buttons", "dialog", "scroll"];
+      return ["mode", "dark", "wallpaper", "clock-sdf", "dpr", "corner-style", "blur-tap-cap", "overlay-buttons", "theme-button", "tabs", "buttons", "dialog", "scroll", "transparent"];
     }
     connectedCallback() {
       if (this._renderer) return;
@@ -8040,6 +8050,7 @@ ${sampleCode}}
       this._state = { ...gooseDefState, hideOverlayButtons: !overlayButtons };
       const renderer = new LiquidGlassRenderer(this._canvas);
       this._renderer = renderer;
+      renderer.transparent = this.hasAttribute("transparent");
       const dprAttr = this.getAttribute("dpr");
       if (dprAttr != null) {
         const dv = parseFloat(dprAttr);
@@ -8190,6 +8201,9 @@ ${sampleCode}}
           this._scrollConfig = null;
         }
         this._rebuild();
+      } else if (name === "transparent") {
+        r.transparent = this.hasAttribute("transparent");
+        r.gooseReqRender();
       }
     }
     _mode() {

@@ -264,6 +264,7 @@
       var el = document.createElement('liquid-glass');
       var mode = this.props.mode || 'glass-surface';
       el.setAttribute('mode', mode);
+      el.setAttribute('transparent', '');
       el.setAttribute('dpr', '2');
       el.setAttribute('blur-tap-cap', '9');
       el.style.display = 'block';

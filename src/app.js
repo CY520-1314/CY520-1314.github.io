@@ -63,16 +63,38 @@
     },
     render: function () {
       var p = this.props, open = this.state.open;
+      var brand = (p.page === 'settings')
+        ? h('span', { className: 'brand brand-avatar' },
+            h('img', { src: 'avatar.jpg', alt: '我的头像', width: 38, height: 38 }))
+        : h('span', { className: 'brand' }, '未命名');
+      var burger = h('button', {
+        className: 'burger' + (p.liquid ? ' lq-btn lq-btn--icon' : ''), id: 'burger', type: 'button',
+        'aria-label': '菜单', 'aria-expanded': open ? 'true' : 'false',
+        onClick: this.handleBurger
+      }, h('span', null), h('span', null), h('span', null));
+      if (!p.liquid) {
+        return h('div', { className: 'nav-wrap' },
+          h('nav', { className: 'nav glass lq-surface' + (open ? ' open' : ''), id: 'nav', role: 'navigation', 'aria-label': '主导航' },
+            brand,
+            burger
+          ),
+          h('div', { className: 'menu glass lq-surface', id: 'menu' },
+            NAV_ITEMS.map(function (it) {
+              return h('a', {
+                key: it.id, className: 'lq-btn', href: NAV_MAP[it.id], draggable: false,
+                onClick: function () { this.toggle(false); }.bind(this)
+              }, it.label);
+            }, this)
+          ),
+          h('div', { className: 'navmask', id: 'navmask', onClick: this.handleMask })
+        );
+      }
       var items = NAV_ITEMS.map(function (it) {
         return {
           id: it.id, label: it.label, fullWidth: true,
           style: (p.page === 'index' && it.id === 'nav-home') ? btnActive(p.dark) : btnIdle(p.dark)
         };
       });
-      var brand = (p.page === 'settings')
-        ? h('span', { className: 'brand brand-avatar' },
-            h('img', { src: 'avatar.jpg', alt: '我的头像', width: 38, height: 38 }))
-        : h('span', { className: 'brand' }, '未命名');
       var fallback = open ? NAV_ITEMS.map(function (it) {
         return h('a', {
           key: it.id, className: 'menu-fb lq-btn', href: NAV_MAP[it.id], draggable: false,
@@ -82,11 +104,7 @@
       return h('div', { className: 'nav-wrap' },
         h('nav', { className: 'nav glass lq-surface' + (open ? ' open' : ''), id: 'nav', role: 'navigation', 'aria-label': '主导航' },
           brand,
-          h('button', {
-            className: 'burger lq-btn lq-btn--icon', id: 'burger', type: 'button',
-            'aria-label': '菜单', 'aria-expanded': open ? 'true' : 'false',
-            onClick: this.handleBurger
-          }, h('span', null), h('span', null), h('span', null))
+          burger
         ),
         h('div', { className: 'menu glass lq-surface', id: 'menu' },
           h('div', { className: 'menu-body' },
@@ -196,22 +214,47 @@
     }
   });
 
+  var ARCH_NATIVE = [
+    { no: '01', title: '页面', desc: '首页、文章、工具、设置，共用同一套导航与主题。' },
+    { no: '02', title: '主题', desc: '原生主题与液态玻璃，颜色、控件各自分层。' },
+    { no: '03', title: '组件', desc: '胶囊导航、玻璃按钮、开关与滑块，数值取自组件库。' }
+  ];
+
   var HomePage = R.createClass({
     displayName: 'HomePage',
     render: function () {
       var p = this.props;
-      return h('div', { className: 'wrap', id: 'top' },
-        h('header', null,
-          h('figure', { className: 'portrait enter' },
-            h('img', { src: 'avatar.jpg', alt: '我的头像', width: 112, height: 112 })
-          ),
-          h('div', { className: 'hero-text' },
-            h('p', { className: 'kicker enter' }, 'Personal Blog'),
-            h('h1', { className: 'enter' }, '未命名'),
-            h('p', { className: 'intro enter' },
-              '这里暂时还什么都没有，', h('em', null, '名字和内容'), '都还在路上。')
-          )
+      var header = h('header', null,
+        h('figure', { className: 'portrait enter' },
+          h('img', { src: 'avatar.jpg', alt: '我的头像', width: 112, height: 112 })
         ),
+        h('div', { className: 'hero-text' },
+          h('p', { className: 'kicker enter' }, 'Personal Blog'),
+          h('h1', { className: 'enter' }, '未命名'),
+          h('p', { className: 'intro enter' },
+            '这里暂时还什么都没有，', h('em', null, '名字和内容'), '都还在路上。')
+        )
+      );
+      if (!p.liquid) {
+        return h('div', { className: 'wrap', id: 'top' },
+          header,
+          h('section', { className: 'arch', 'aria-labelledby': 'arch-title' },
+            h('p', { className: 'arch-kicker enter' }, 'Site Map'),
+            h('h2', { className: 'arch-title enter', id: 'arch-title' }, '博客架构'),
+            h('div', { className: 'arch-deck' },
+              ARCH_NATIVE.map(function (c) {
+                return h('article', { key: c.no, className: 'arch-card enter' },
+                  h('span', { className: 'arch-no' }, c.no),
+                  h('h3', null, c.title),
+                  h('p', null, c.desc)
+                );
+              })
+            )
+          )
+        );
+      }
+      return h('div', { className: 'wrap', id: 'top' },
+        header,
         h('section', { className: 'arch', 'aria-labelledby': 'arch-title' },
           h('p', { className: 'arch-kicker enter' }, 'Site Map'),
           h('h2', { className: 'arch-title enter', id: 'arch-title' }, '博客架构'),
@@ -245,6 +288,29 @@
     render: function () {
       var p = this.props;
       var activeId = p.theme === 'liquid-glass' ? 'liquid-glass' : 'sakura';
+      if (!p.liquid) {
+        var nativeOpt = function (id, name, sub) {
+          return h('button', {
+            key: id, type: 'button',
+            className: 'theme-opt lq-btn' + (activeId === id ? ' active' : ''),
+            'data-theme-id': id,
+            onClick: function () { this.pick(id); }.bind(this)
+          },
+            h('span', { className: 'tname' }, name),
+            h('span', { className: 'tsub' }, sub),
+            h('span', { className: 'tick' }, '✓')
+          );
+        };
+        return h('div', { className: 'wrap settings' },
+          h('h1', null, '设置'),
+          h('div', { className: 'set-block' },
+            h('h2', null, '主 题'),
+            nativeOpt.call(this, 'sakura', '原生主题', '樱粉 · 头像取色'),
+            nativeOpt.call(this, 'liquid-glass', '液态玻璃', '高光弯边 · 通透折射')
+          ),
+          h('a', { className: 'back lq-btn', href: 'index.html', draggable: false }, '← 返回首页')
+        );
+      }
       var buttons = [
         { id: 'sakura', label: '原生主题', fullWidth: true, style: activeId === 'sakura' ? btnActive(p.dark) : btnIdle(p.dark) },
         { id: 'liquid-glass', label: '液态玻璃', fullWidth: true, style: activeId === 'liquid-glass' ? btnActive(p.dark) : btnIdle(p.dark) }
@@ -264,12 +330,12 @@
             },
               h('div', { className: 'theme-fb' },
                 h('button', {
-                  type: 'button', className: 'theme-opt' + (activeId === 'sakura' ? ' active' : ''),
+                  type: 'button', className: 'theme-opt lq-btn' + (activeId === 'sakura' ? ' active' : ''),
                   'data-theme-id': 'sakura',
                   onClick: function () { this.pick('sakura'); }.bind(this)
                 }, '原生主题'),
                 h('button', {
-                  type: 'button', className: 'theme-opt' + (activeId === 'liquid-glass' ? ' active' : ''),
+                  type: 'button', className: 'theme-opt lq-btn' + (activeId === 'liquid-glass' ? ' active' : ''),
                   'data-theme-id': 'liquid-glass',
                   onClick: function () { this.pick('liquid-glass'); }.bind(this)
                 }, '液态玻璃')
@@ -295,6 +361,12 @@
     displayName: 'ListPage',
     render: function () {
       var p = this.props;
+      if (!p.liquid) {
+        return h('div', { className: 'wrap settings' },
+          h('h1', null, p.title),
+          h('p', { className: 'page-desc' }, p.desc)
+        );
+      }
       var items = p.items || [];
       var fallback = h('ul', { className: 'page-list' }, items.map(function (it, i) {
         return h('li', { key: i }, it.title);
@@ -328,6 +400,7 @@
       this._onTheme = function () {
         var t = readTheme();
         if (t !== self.state.theme) self.setState({ theme: t });
+        if (t === 'liquid-glass') { try { Runtime.begin(); } catch (e) {} }
         if (window.LiquidButtons) window.LiquidButtons.init();
       };
       this._onMedia = function () {
@@ -345,7 +418,7 @@
       }
       randomizeEnter();
       if (window.LiquidButtons) window.LiquidButtons.init();
-      try { Runtime.begin(); } catch (e) {}
+      if (this.state.theme === 'liquid-glass') { try { Runtime.begin(); } catch (e) {} }
     },
     componentWillUnmount: function () {
       if (this._onTheme) window.removeEventListener('blogthemechange', this._onTheme);
@@ -363,22 +436,25 @@
     render: function () {
       var s = this.state;
       var pageEl;
+      var liquid = s.theme === 'liquid-glass';
+      var desc = s.page === 'tools' ? '这里暂时还没有工具，等你来放。' : '文章还没有写，名字和内容都还在路上。';
       if (s.page === 'settings') {
         pageEl = h(SettingsPage, {
-          theme: s.theme, dark: s.dark,
+          theme: s.theme, dark: s.dark, liquid: liquid,
           onThemeChange: function (t) { this.setState({ theme: t }); }.bind(this)
         });
       } else if (s.page === 'tools' || s.page === 'articles') {
         pageEl = h(ListPage, {
           title: s.page === 'tools' ? '工具' : '文章',
+          desc: desc,
           items: LIST_DATA[s.page],
-          theme: s.theme, dark: s.dark
+          theme: s.theme, dark: s.dark, liquid: liquid
         });
       } else {
-        pageEl = h(HomePage, { theme: s.theme, dark: s.dark });
+        pageEl = h(HomePage, { theme: s.theme, dark: s.dark, liquid: liquid });
       }
       return h('div', { className: 'app' },
-        h(Nav, { theme: s.theme, dark: s.dark, page: s.page }),
+        h(Nav, { theme: s.theme, dark: s.dark, page: s.page, liquid: liquid }),
         pageEl
       );
     }

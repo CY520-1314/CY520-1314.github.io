@@ -12,5 +12,8 @@
 }
 .theme-opt:hover, .theme-opt:active { padding-left: .6rem; }
 .theme-opt .tname { font-size: 1.1rem; font-weight: 600; }
+.theme-opt .tsub { font-size: .85rem; color: var(--ink-soft); flex: 1; }
+.theme-opt .tick { font-size: .8rem; color: var(--accent-deep); opacity: 0; }
+.theme-opt.active .tick { opacity: 1; }
 .nav-back { font-size: .95rem; color: var(--ink-soft); }
 .back { display: inline-block; margin-top: 2.4rem; font-size: .95rem; color: var(--accent-deep); }
