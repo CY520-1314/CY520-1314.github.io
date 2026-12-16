@@ -10,10 +10,16 @@ body {
   color: var(--ink);
   line-height: 1.85;
   letter-spacing: 0.02em;
-  touch-action: none;
+  touch-action: pan-y;
   -webkit-text-size-adjust: 100%;
 }
 a { color: inherit; text-decoration: none; outline: none; }
 #root, .app { height: 100%; }
-.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.6rem; height:100%; overflow:hidden; }
+.wrap {
+  max-width: 46rem; margin: 0 auto; padding: 0 1.6rem 1.4rem; height:100%;
+  overflow-y:auto; overflow-x:hidden;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
 .wrap::-webkit-scrollbar { display:none; }

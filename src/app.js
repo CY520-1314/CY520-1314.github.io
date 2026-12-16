@@ -13,10 +13,6 @@
 
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'index';
 
-  var ICON_HOME = 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z';
-  var ICON_DISCOVER = 'M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z';
-  var ICON_SET = 'M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z';
-
   function readTheme() {
     try { if (window.BlogTheme && window.BlogTheme.read) return window.BlogTheme.read(); } catch (e) {}
     return document.documentElement.getAttribute('data-theme') || 'sakura';
@@ -72,10 +68,10 @@
             brand,
             burger
           ),
-          h('div', { className: 'menu glass lq-surface', id: 'menu' },
+          h('div', { className: 'menu glass', id: 'menu' },
             NAV_ITEMS.map(function (it) {
               return h('a', {
-                key: it.id, className: 'lq-btn', href: NAV_MAP[it.id], draggable: false,
+                key: it.id, href: NAV_MAP[it.id], draggable: false,
                 onClick: function () { this.toggle(false); }.bind(this)
               }, it.label);
             }, this)
@@ -102,103 +98,16 @@
   });
 
   /* ── 首页 ── */
-  function cached(fn) {
-    var store = {};
-    return function (dark) {
-      var k = dark ? 'd' : 'l';
-      if (!store[k]) store[k] = fn(dark);
-      return store[k];
-    };
-  }
-
-  var TABS_HOME = cached(function () {
-    return { tabs: [[
-      { icon: ICON_HOME, label: '首页', viewport: 24 },
-      { icon: ICON_DISCOVER, label: '文章', viewport: 24 },
-      { icon: ICON_SET, label: '设置', viewport: 24 }
-    ]] };
-  });
-  var TABS_THEME = cached(function () {
-    return { tabs: [[
-      { icon: ICON_DISCOVER, label: '原生', viewport: 24 },
-      { icon: ICON_SET, label: '液态', viewport: 24 }
-    ]] };
-  });
-  var LIQ_PAGE = cached(function (dark) {
-    return { liquid: { label: '页面', style: dark
-      ? { tintColor: [0, 0, 0, 0], surfaceColor: [1, 1, 1, 0.14], labelColor: [1, 1, 1, 0.92] }
-      : 'pinkSurface' } };
-  });
-  var LIQ_COMP = cached(function (dark) {
-    return { liquid: { label: '组件', style: dark
-      ? { tintColor: [0, 0, 0, 0], surfaceColor: [1, 1, 1, 0.14], labelColor: [1, 1, 1, 0.92] }
-      : 'pinkSurface' } };
-  });
-  var BTN_COMP = cached(function (dark) {
-    return { buttons: { items: [{ id: 'arch-btn', label: '组件按钮', fullWidth: true, style: btnActive(dark) }], btnH: 48, gap: 16 } };
-  });
-  var STATE_ON = cached(function () { return { state: { toggleOn: true, sliderValue: 68, ratingValue: 3 } }; });
-
-  var ARCH_MODULES = {
-    pages: [
-      { mode: 'single-bottom-tabs', name: '底部标签栏', config: TABS_HOME },
-      { mode: 'liquid-button', name: '液态按钮', config: LIQ_PAGE },
-      { mode: 'single-slider', name: '滑块', config: STATE_ON }
-    ],
-    theme: [
-      { mode: 'single-toggle', name: '开关', config: STATE_ON },
-      { mode: 'single-bottom-tabs', name: '底部标签栏', config: TABS_THEME },
-      { mode: 'single-slider', name: '滑块', config: STATE_ON }
-    ],
-    comps: [
-      { mode: 'buttons', name: '按钮组', config: BTN_COMP },
-      { mode: 'rating', name: '评分', config: STATE_ON },
-      { mode: 'liquid-button', name: '液态按钮', config: LIQ_COMP }
-    ]
-  };
-
-  var ArchCard = R.createClass({
-    displayName: 'ArchCard',
-    getInitialState: function () { return { idx: 0 }; },
-    next: function () {
-      var n = this.props.modules.length;
-      this.setState({ idx: (this.state.idx + 1) % n });
-    },
-    onKey: function (e) {
-      var k = e.key || '', c = e.keyCode;
-      if (k === 'Enter' || k === ' ' || c === 13 || c === 32) {
-        e.preventDefault();
-        this.next();
-      }
-    },
-    render: function () {
-      var p = this.props;
-      var idx = this.state.idx % p.modules.length;
-      var mod = p.modules[idx];
-      var cfg = mod.config ? mod.config(p.dark) : null;
-      return h('article', {
-        className: 'arch-card enter', role: 'button', tabIndex: 0,
-        'aria-label': p.title + '，点击切换液态玻璃模块',
-        onClick: this.next, onKeyDown: this.onKey
-      },
-        h('div', { className: 'arch-head' },
-          h('span', { className: 'arch-no' }, p.no),
-          h('h3', null, p.title)
-        ),
-        h('div', { className: 'arch-mod' },
-          h(Glass, {
-            mode: mod.mode, theme: p.theme, dark: p.dark,
-            config: cfg, width: '100%', height: '100%'
-          }, h('span', { className: 'arch-mod-fb' }, mod.name))
-        )
-      );
-    }
-  });
-
   var ARCH_NATIVE = [
-    { no: '01', title: '页面', desc: '首页、文章、工具、设置，共用同一套导航与主题。' },
-    { no: '02', title: '主题', desc: '原生主题与液态玻璃，颜色、控件各自分层。' },
-    { no: '03', title: '组件', desc: '胶囊导航、玻璃按钮、开关与滑块，数值取自组件库。' }
+    { no: '01', title: '前端与渲染', desc: '由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。' },
+    { no: '02', title: '后端与托管', desc: '没有后端与数据库；GitHub Pages 托管纯静态文件，内容直接写在前端源码里。' },
+    { no: '03', title: '主题与构建', desc: 'theme.js 切换原生与液态玻璃两套主题；Node 脚本打包 CSS、生成四个页面与首屏关键样式。' }
+  ];
+
+  var ARCH_LIQUID = [
+    { no: '01', title: '前端与渲染', glass: true, desc: '同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。' },
+    { no: '02', title: '后端与托管', glass: false, desc: '无后端、无数据库；GitHub Pages 托管静态文件；玻璃效果只作用于前端界面。' },
+    { no: '03', title: '主题与构建', glass: true, desc: 'theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置页的主题按钮、返回按钮与列表滚动容器由 Glass 组件渲染，组件不可用时回退普通 DOM。' }
   ];
 
   var HomePage = R.createClass({
@@ -216,13 +125,23 @@
             '这里暂时还什么都没有，', h('em', null, '名字和内容'), '都还在路上。')
         )
       );
-      if (!p.liquid) {
-        return h('div', { className: 'wrap', id: 'top' },
-          header,
-          h('section', { className: 'arch', 'aria-labelledby': 'arch-title' },
-            h('p', { className: 'arch-kicker enter' }, 'Site Map'),
-            h('h2', { className: 'arch-title enter', id: 'arch-title' }, '博客架构'),
-            h('div', { className: 'arch-deck' },
+      var archSection = h('section', { className: 'arch', 'aria-labelledby': 'arch-title' },
+        h('p', { className: 'arch-kicker enter' }, 'Site Map'),
+        h('h2', { className: 'arch-title enter', id: 'arch-title' }, '博客架构'),
+        p.liquid
+          ? h('div', { className: 'arch-deck', 'data-for': 'liquid' },
+              ARCH_LIQUID.map(function (c) {
+                return h('article', { key: c.no, className: 'arch-card enter' },
+                  h('div', { className: 'arch-head' },
+                    h('span', { className: 'arch-no' }, c.no),
+                    h('h3', null, c.title),
+                    c.glass ? h('span', { className: 'glass-tag' }, '玻璃UI') : null
+                  ),
+                  h('p', null, c.desc)
+                );
+              })
+            )
+          : h('div', { className: 'arch-deck', 'data-for': 'sakura' },
               ARCH_NATIVE.map(function (c) {
                 return h('article', { key: c.no, className: 'arch-card enter' },
                   h('span', { className: 'arch-no' }, c.no),
@@ -231,20 +150,13 @@
                 );
               })
             )
-          )
-        );
+      );
+      if (!p.liquid) {
+        return h('div', { className: 'wrap', id: 'top' }, header, archSection);
       }
       return h('div', { className: 'wrap', id: 'top' },
         header,
-        h('section', { className: 'arch', 'aria-labelledby': 'arch-title' },
-          h('p', { className: 'arch-kicker enter' }, 'Site Map'),
-          h('h2', { className: 'arch-title enter', id: 'arch-title' }, '博客架构'),
-          h('div', { className: 'arch-deck' },
-            h(ArchCard, { no: '01', title: '页面', modules: ARCH_MODULES.pages, theme: p.theme, dark: p.dark }),
-            h(ArchCard, { no: '02', title: '主题', modules: ARCH_MODULES.theme, theme: p.theme, dark: p.dark }),
-            h(ArchCard, { no: '03', title: '组件', modules: ARCH_MODULES.comps, theme: p.theme, dark: p.dark })
-          )
-        ),
+        archSection,
         h('div', { className: 'credit enter' },
           h('h2', null, '制作信息'),
           h('p', null, 'React · Liquid Glass 组件库 · HTML/CSS/JavaScript')

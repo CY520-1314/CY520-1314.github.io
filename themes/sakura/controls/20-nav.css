@@ -1,8 +1,8 @@
 /* ── 20 · 导航、汉堡按钮、展开菜单 ── */
 .glass {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
   border: none; outline: none;
 }
 .nav {
@@ -29,9 +29,14 @@
   position: fixed; top: 0; left: 0; right: 0; z-index: 9;
   padding: 4.8rem 1.6rem 1.8rem;
   clip-path: inset(0 0 100% 0);
-  transition: clip-path .55s var(--ease);
+  visibility: hidden; pointer-events: none;
+  transition: clip-path .55s var(--ease), visibility 0s linear .55s;
 }
-.nav.open ~ .menu { clip-path: inset(0 0 0% 0); }
+.nav.open ~ .menu {
+  clip-path: inset(0 0 0% 0);
+  visibility: visible; pointer-events: auto;
+  transition: clip-path .55s var(--ease), visibility 0s;
+}
 .menu a {
   display: flex; align-items: baseline; gap: .9rem;
   padding: .85rem 0;
@@ -46,8 +51,15 @@
 .nav.open ~ .menu a:nth-child(3) { transition-delay: .22s; }
 .nav.open ~ .menu a:nth-child(4) { transition-delay: .28s; }
 .menu a:active { color: var(--accent-deep); }
-.navmask { position: fixed; inset: 0; z-index: 8; display: none; }
-.nav.open ~ .navmask { display: block; }
+.navmask {
+  position: fixed; inset: 0; z-index: 8;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .4s var(--ease), visibility 0s linear .4s;
+}
+.nav.open ~ .navmask {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity .4s var(--ease), visibility 0s;
+}
 
 /* 导航里的头像（同主页头像，斜 -2.5°） */
 .brand-avatar { display: inline-flex; width: 34px; height: 34px; }

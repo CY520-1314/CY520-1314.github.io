@@ -27,12 +27,25 @@
   color: var(--accent-deep); font-variant-numeric: tabular-nums; margin-bottom: .25rem;
 }
 .arch-card h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: .04em; margin-bottom: .2rem; }
+.arch-card p { font-size: .86rem; line-height: 1.7; color: var(--ink-soft); }
+.arch-head { display: flex; align-items: baseline; gap: .7rem; }
+.arch-head h3 { margin-bottom: .2rem; }
+.glass-tag {
+  display: inline-block; flex: 0 0 auto;
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  font-size: .66rem; font-weight: 700; letter-spacing: .08em; line-height: 1.6;
+  color: var(--accent-deep);
+  background: rgba(255,255,255,.42);
+  box-shadow: inset 0 0 0 1px var(--glass-stroke);
+}
 
 @media (max-height: 880px) {
   .arch { margin-top: .9rem; }
   .arch-title { margin-bottom: .7rem; }
   .arch-card { padding-top: .55rem; padding-bottom: .65rem; }
   .arch-card h3 { font-size: .98rem; }
+  .arch-card p { font-size: .8rem; line-height: 1.55; }
   .arch-card + .arch-card { margin-top: -.45rem; }
 }
 
@@ -42,6 +55,8 @@
   .arch-title { font-size: 1.3rem; margin-bottom: .5rem; }
   .arch-card { padding: .45rem .8rem .6rem; }
   .arch-card h3 { font-size: .9rem; }
+  .arch-card p { font-size: .74rem; line-height: 1.45; }
+  .glass-tag { font-size: .6rem; padding: .05rem .45rem; }
   .arch-card + .arch-card { margin-top: -.35rem; }
 }
 
@@ -52,5 +67,7 @@
   .arch-card { padding: .3rem .65rem .4rem; }
   .arch-card h3 { font-size: .82rem; margin-bottom: 0; }
   .arch-card .arch-no { margin-bottom: 0; font-size: .6rem; }
+  .arch-card p { font-size: .68rem; line-height: 1.4; }
+  .glass-tag { font-size: .56rem; padding: 0 .4rem; }
   .arch-card + .arch-card { margin-top: -.4rem; }
 }

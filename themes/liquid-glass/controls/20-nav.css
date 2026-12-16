@@ -44,10 +44,15 @@
   padding: 56px 1.2rem 1.2rem;  /* 顶边与导航同一 top；首项上沿收进胶囊 8px，视觉上贴紧导航 */
   border-radius: 32px;                     /* 与导航胶囊 64px/2 对齐，避免边缘错位 */
   clip-path: inset(0 0 100% 0 round 32px);
-  transition: clip-path .55s var(--ease);
+  visibility: hidden; pointer-events: none;
+  transition: clip-path .55s var(--ease), visibility 0s linear .55s;
   display: flex; flex-direction: column; gap: 1rem;   /* 按钮不重叠 */
 }
-.nav.open ~ .menu { clip-path: inset(0 0 0% 0 round 32px); }
+.nav.open ~ .menu {
+  clip-path: inset(0 0 0% 0 round 32px);
+  visibility: visible; pointer-events: auto;
+  transition: clip-path .55s var(--ease), visibility 0s;
+}
 .menu a {
   display: flex; align-items: center; padding: .85rem 1rem;
   font-size: 1.1rem; font-weight: 600;
@@ -59,8 +64,15 @@
 .nav.open ~ .menu a:nth-child(2) { transition-delay: .08s; }
 .nav.open ~ .menu a:nth-child(3) { transition-delay: .12s; }
 .nav.open ~ .menu a:nth-child(4) { transition-delay: .16s; }
-.navmask { position: fixed; inset: 0; z-index: 8; display: none; }
-.nav.open ~ .navmask { display: block; }
+.navmask {
+  position: fixed; inset: 0; z-index: 8;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .4s var(--ease), visibility 0s linear .4s;
+}
+.nav.open ~ .navmask {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity .4s var(--ease), visibility 0s;
+}
 
 /* nav 玻璃条本身也是可拖拽的 LiquidButton 表面（.lq-surface）；菜单面板只做玻璃背景，不接管指针 */
 .nav.lq-surface { isolation: isolate; }
@@ -76,8 +88,6 @@
 
 .menu a { -webkit-user-drag: none; user-select: none; }
 .nav .brand, .nav .burger { position: relative; z-index: 1; }
-.menu { visibility: hidden; transition: clip-path .55s var(--ease), visibility .55s; }
-.nav.open ~ .menu { visibility: visible; }
 .nav { overflow: visible; }
 .nav-glass {
   position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;

@@ -9,8 +9,10 @@
   --accent: #a86a86;
   --accent-deep: #7d4c62;
   --rule: #e9d5dd;
-  --glass: rgba(251,243,246,.62);
-  --glass-blur: 34px;   /* 原生主题：模糊度调高 */
+  --glass: rgba(251,243,246,.52);
+  --glass-blur: 40px;   /* 原生主题：模糊度调高 */
+  --glass-sat: 1.6;
+  --glass-bright: 1.06;
   --glow-a: rgba(196,132,158,.30);
   --glow-b: rgba(122,131,104,.22);
   --glow-c: rgba(226,207,229,.32);
@@ -25,7 +27,7 @@
     --accent: #d39ab6;
     --accent-deep: #eab8ce;
     --rule: #3b2c35;
-    --glass: rgba(32,22,29,.62);
+    --glass: rgba(32,22,29,.50);
     --glow-a: rgba(150,84,112,.30);
     --glow-b: rgba(96,106,76,.20);
     --glow-c: rgba(120,98,138,.24);
@@ -47,12 +49,18 @@ body {
   color: var(--ink);
   line-height: 1.85;
   letter-spacing: 0.02em;
-  touch-action: none;
+  touch-action: pan-y;
   -webkit-text-size-adjust: 100%;
 }
 a { color: inherit; text-decoration: none; outline: none; }
 #root, .app { height: 100%; }
-.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.6rem; height:100%; overflow:hidden; }
+.wrap {
+  max-width: 46rem; margin: 0 auto; padding: 0 1.6rem 1.4rem; height:100%;
+  overflow-y:auto; overflow-x:hidden;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
 .wrap::-webkit-scrollbar { display:none; }
 
 
@@ -77,8 +85,8 @@ a { color: inherit; text-decoration: none; outline: none; }
 /* ── 20 · 导航、汉堡按钮、展开菜单 ── */
 .glass {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
   border: none; outline: none;
 }
 .nav {
@@ -105,9 +113,14 @@ a { color: inherit; text-decoration: none; outline: none; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 9;
   padding: 4.8rem 1.6rem 1.8rem;
   clip-path: inset(0 0 100% 0);
-  transition: clip-path .55s var(--ease);
+  visibility: hidden; pointer-events: none;
+  transition: clip-path .55s var(--ease), visibility 0s linear .55s;
 }
-.nav.open ~ .menu { clip-path: inset(0 0 0% 0); }
+.nav.open ~ .menu {
+  clip-path: inset(0 0 0% 0);
+  visibility: visible; pointer-events: auto;
+  transition: clip-path .55s var(--ease), visibility 0s;
+}
 .menu a {
   display: flex; align-items: baseline; gap: .9rem;
   padding: .85rem 0;
@@ -122,8 +135,15 @@ a { color: inherit; text-decoration: none; outline: none; }
 .nav.open ~ .menu a:nth-child(3) { transition-delay: .22s; }
 .nav.open ~ .menu a:nth-child(4) { transition-delay: .28s; }
 .menu a:active { color: var(--accent-deep); }
-.navmask { position: fixed; inset: 0; z-index: 8; display: none; }
-.nav.open ~ .navmask { display: block; }
+.navmask {
+  position: fixed; inset: 0; z-index: 8;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .4s var(--ease), visibility 0s linear .4s;
+}
+.nav.open ~ .navmask {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity .4s var(--ease), visibility 0s;
+}
 
 /* 导航里的头像（同主页头像，斜 -2.5°） */
 .brand-avatar { display: inline-flex; width: 34px; height: 34px; }
@@ -201,6 +221,8 @@ h1 {
 .arch-card {
   position: relative; padding: .9rem 1rem 1.75rem;
   background: var(--glass); border: 1px solid var(--rule);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
   border-radius: 4px;
   box-shadow: 0 10px 22px -18px var(--shadow);
   transform: rotate(-1.1deg);
