@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '10';
-var JS_V = '12';
+var CSS_V = '11';
+var JS_V = '13';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -40,10 +40,7 @@ html[data-theme="sakura"] .intro{margin-top:1.5rem;max-width:28em;color:#7d6c76;
 html[data-theme="sakura"] .arch{margin-top:1.6rem}
 html[data-theme="sakura"] .arch-kicker{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:#7d4c62;margin-bottom:.5rem}
 html[data-theme="sakura"] .arch-title{font-size:clamp(1.5rem,5.8vw,2rem);font-weight:700;letter-spacing:.04em;line-height:1.3;margin-bottom:1.1rem}
-html[data-theme="sakura"] .arch-card{position:relative;padding:.9rem 1rem 1.75rem;background:rgba(251,243,246,.52);-webkit-backdrop-filter:blur(40px) saturate(1.6) brightness(1.06);backdrop-filter:blur(40px) saturate(1.6) brightness(1.06);border:1px solid #e9d5dd;border-radius:4px;transform:rotate(-1.1deg)}
-html[data-theme="sakura"] .arch-card+.arch-card{margin-top:-.55rem}
-html[data-theme="sakura"] .arch-card:nth-child(2){transform:rotate(.8deg)}
-html[data-theme="sakura"] .arch-card:nth-child(3){transform:rotate(-.35deg)}
+html[data-theme="sakura"] .arch-card{position:relative;padding:.9rem 1rem 1.75rem;background:rgba(251,243,246,.52);-webkit-backdrop-filter:blur(40px) saturate(1.6) brightness(1.06);backdrop-filter:blur(40px) saturate(1.6) brightness(1.06);border:1px solid #e9d5dd;border-radius:4px}
 html[data-theme="sakura"] .arch-card .arch-no{display:block;font-size:.68rem;letter-spacing:.2em;color:#a86a86;margin-bottom:.25rem}
 html[data-theme="sakura"] .arch-card h3{font-size:1.05rem;font-weight:700;letter-spacing:.04em;margin-bottom:.2rem}
 html[data-theme="sakura"] .arch-card p{font-size:.86rem;line-height:1.7;color:#7d6c76}
@@ -83,10 +80,7 @@ html[data-theme="liquid-glass"] .intro{margin-top:1.3rem;max-width:28em;color:#5
 html[data-theme="liquid-glass"] .arch{margin-top:1.2rem}
 html[data-theme="liquid-glass"] .arch-kicker{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:#7d4c62;margin-bottom:.5rem}
 html[data-theme="liquid-glass"] .arch-title{font-size:clamp(1.5rem,5.8vw,2rem);font-weight:800;letter-spacing:.04em;line-height:1.3;margin-bottom:1.1rem}
-html[data-theme="liquid-glass"] .arch-card{position:relative;padding:.8rem 1rem .85rem;background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90);transform:rotate(-1.1deg)}
-html[data-theme="liquid-glass"] .arch-card+.arch-card{margin-top:-.55rem}
-html[data-theme="liquid-glass"] .arch-card:nth-child(2){transform:rotate(.8deg)}
-html[data-theme="liquid-glass"] .arch-card:nth-child(3){transform:rotate(-.35deg)}
+html[data-theme="liquid-glass"] .arch-card{position:relative;padding:.8rem 1rem .85rem;background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90)}
 html[data-theme="liquid-glass"] .arch-card .arch-no{display:block;font-size:.68rem;letter-spacing:.2em;color:#7d4c62;margin-bottom:.25rem}
 html[data-theme="liquid-glass"] .arch-card h3{font-size:1.05rem;font-weight:800;letter-spacing:.04em;margin-bottom:.2rem}
 html[data-theme="liquid-glass"] .arch-card p{font-size:.86rem;line-height:1.7;color:#5c5c60}
@@ -95,6 +89,12 @@ html[data-theme="liquid-glass"] .glass-tag{display:inline-block;flex:0 0 auto;pa
 .arch-deck[data-for="liquid"]{display:none}
 html[data-theme="liquid-glass"] .arch-deck[data-for="sakura"]{display:none}
 html[data-theme="liquid-glass"] .arch-deck[data-for="liquid"]{display:block}
+.arch-deck:not(.is-ready) .arch-card:not(:first-child){display:none}
+.arch-dots,.arch-hint{display:none}
+html[data-theme="sakura"] .arch-dots[data-for="sakura"].is-ready{display:flex}
+html[data-theme="sakura"] .arch-hint[data-for="sakura"].is-ready{display:block}
+html[data-theme="liquid-glass"] .arch-dots[data-for="liquid"].is-ready{display:flex}
+html[data-theme="liquid-glass"] .arch-hint[data-for="liquid"].is-ready{display:block}
 html[data-theme="liquid-glass"] .credit{margin-top:.85rem}
 html[data-theme="liquid-glass"] .credit h2{font-size:.95rem;font-weight:700;letter-spacing:.08em;margin-bottom:.3rem}
 html[data-theme="liquid-glass"] .credit p{font-size:.86rem;line-height:1.7;color:#5c5c60}
@@ -130,18 +130,18 @@ html[data-theme="liquid-glass"] .burger span{background:#f0e9ef}
 html[data-theme="liquid-glass"] .theme-opt{color:#f0e9ef;background:rgba(255,255,255,.14)}html[data-theme="liquid-glass"] .theme-opt.active{background:#d39ab6;color:#1a1218}html[data-theme="liquid-glass"] .kicker{color:#eab8ce}html[data-theme="liquid-glass"] .intro{color:#b9acb6}html[data-theme="liquid-glass"] .arch-kicker{color:#eab8ce}html[data-theme="liquid-glass"] .arch-card p{color:#b9acb6}html[data-theme="liquid-glass"] .glass-tag{color:#eab8ce;background:rgba(255,255,255,.14)}html[data-theme="liquid-glass"] .credit p{color:#b9acb6}html[data-theme="liquid-glass"] .set-block h2{color:#b9acb6}html[data-theme="liquid-glass"] .page-desc{color:#b9acb6}
 }
 @media (max-height: 880px){
-html[data-theme="sakura"] .arch{margin-top:.9rem}html[data-theme="sakura"] .arch-title{margin-bottom:.7rem}html[data-theme="sakura"] .arch-card{padding-top:.6rem;padding-bottom:1.2rem}html[data-theme="sakura"] .arch-card h3{font-size:.98rem}html[data-theme="sakura"] .arch-card+.arch-card{margin-top:-.45rem}
-html[data-theme="liquid-glass"] .arch{margin-top:.9rem}html[data-theme="liquid-glass"] .arch-title{margin-bottom:.7rem}html[data-theme="liquid-glass"] .arch-card{padding-top:.55rem;padding-bottom:.65rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.98rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.8rem;line-height:1.55}html[data-theme="liquid-glass"] .arch-card+.arch-card{margin-top:-.45rem}
+html[data-theme="sakura"] .arch{margin-top:.9rem}html[data-theme="sakura"] .arch-title{margin-bottom:.7rem}html[data-theme="sakura"] .arch-card{padding-top:.6rem;padding-bottom:1.2rem}html[data-theme="sakura"] .arch-card h3{font-size:.98rem}
+html[data-theme="liquid-glass"] .arch{margin-top:.9rem}html[data-theme="liquid-glass"] .arch-title{margin-bottom:.7rem}html[data-theme="liquid-glass"] .arch-card{padding-top:.55rem;padding-bottom:.65rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.98rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.8rem;line-height:1.55}
 }
 @media (max-height: 700px){
-html[data-theme="sakura"] .arch{margin-top:.5rem}html[data-theme="sakura"] .arch-title{margin-bottom:.5rem}html[data-theme="sakura"] .arch-card{padding:.45rem .8rem .9rem}html[data-theme="sakura"] .arch-card h3{font-size:.9rem}html[data-theme="sakura"] .arch-card+.arch-card{margin-top:-.35rem}
-html[data-theme="liquid-glass"] .arch{margin-top:.5rem}html[data-theme="liquid-glass"] .arch-kicker{margin-bottom:.2rem}html[data-theme="liquid-glass"] .arch-title{font-size:1.3rem;margin-bottom:.5rem}html[data-theme="liquid-glass"] .arch-card{padding:.45rem .8rem .6rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.9rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.74rem;line-height:1.45}html[data-theme="liquid-glass"] .glass-tag{font-size:.6rem;padding:.05rem .45rem}html[data-theme="liquid-glass"] .arch-card+.arch-card{margin-top:-.35rem}html[data-theme="liquid-glass"] .credit{margin-top:.6rem}html[data-theme="liquid-glass"] .credit p{font-size:.78rem;line-height:1.55}
+html[data-theme="sakura"] .arch{margin-top:.5rem}html[data-theme="sakura"] .arch-title{margin-bottom:.5rem}html[data-theme="sakura"] .arch-card{padding:.45rem .8rem .9rem}html[data-theme="sakura"] .arch-card h3{font-size:.9rem}
+html[data-theme="liquid-glass"] .arch{margin-top:.5rem}html[data-theme="liquid-glass"] .arch-kicker{margin-bottom:.2rem}html[data-theme="liquid-glass"] .arch-title{font-size:1.3rem;margin-bottom:.5rem}html[data-theme="liquid-glass"] .arch-card{padding:.45rem .8rem .6rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.9rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.74rem;line-height:1.45}html[data-theme="liquid-glass"] .glass-tag{font-size:.6rem;padding:.05rem .45rem}html[data-theme="liquid-glass"] .credit{margin-top:.6rem}html[data-theme="liquid-glass"] .credit p{font-size:.78rem;line-height:1.55}
 }
 @media (max-height: 640px){
 html[data-theme="sakura"] header{padding-top:4.9rem;padding-bottom:.4rem;gap:.8rem}html[data-theme="sakura"] .portrait{width:64px;height:64px}html[data-theme="sakura"] .kicker{font-size:.64rem;letter-spacing:.3em;margin-bottom:.35rem}html[data-theme="sakura"] h1{font-size:1.7rem}html[data-theme="sakura"] .intro{font-size:.82rem;margin-top:.35rem}
 html[data-theme="sakura"] .arch{margin-top:.35rem}html[data-theme="sakura"] .arch-title{font-size:1.15rem;margin-bottom:.35rem}html[data-theme="sakura"] .arch-card{padding:.35rem .7rem .7rem}html[data-theme="sakura"] .arch-card h3{font-size:.84rem}html[data-theme="sakura"] .arch-card p{font-size:.68rem;line-height:1.4}html[data-theme="sakura"] .arch-card .arch-no{margin-bottom:.1rem;font-size:.62rem}
 html[data-theme="liquid-glass"] header{padding-top:4.9rem;padding-bottom:.4rem;gap:.8rem}html[data-theme="liquid-glass"] .portrait{width:64px;height:64px}html[data-theme="liquid-glass"] .kicker{font-size:.64rem;letter-spacing:.3em;margin-bottom:.35rem}html[data-theme="liquid-glass"] h1{font-size:1.7rem}html[data-theme="liquid-glass"] .intro{font-size:.82rem;margin-top:.35rem}
-html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-glass"] .arch-kicker{font-size:.6rem}html[data-theme="liquid-glass"] .arch-title{font-size:1.1rem;margin-bottom:.3rem}html[data-theme="liquid-glass"] .arch-card{padding:.3rem .65rem .4rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.82rem;margin-bottom:0}html[data-theme="liquid-glass"] .arch-card .arch-no{margin-bottom:0;font-size:.6rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.68rem;line-height:1.4}html[data-theme="liquid-glass"] .glass-tag{font-size:.56rem;padding:0 .4rem}html[data-theme="liquid-glass"] .arch-card+.arch-card{margin-top:-.4rem}
+html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-glass"] .arch-kicker{font-size:.6rem}html[data-theme="liquid-glass"] .arch-title{font-size:1.1rem;margin-bottom:.3rem}html[data-theme="liquid-glass"] .arch-card{padding:.3rem .65rem .4rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.82rem;margin-bottom:0}html[data-theme="liquid-glass"] .arch-card .arch-no{margin-bottom:0;font-size:.6rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.68rem;line-height:1.4}html[data-theme="liquid-glass"] .glass-tag{font-size:.56rem;padding:0 .4rem}
 }
 /* 首屏加载遮罩：红蓝 K 线柱一上一下，四周毛玻璃模糊；资源就绪后淡出，不刷新 */
 .loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:transparent;-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s linear .45s}
@@ -192,16 +192,28 @@ function homeBody() {
     <section class="arch" aria-labelledby="arch-title">
       <p class="arch-kicker enter">Site Map</p>
       <h2 class="arch-title enter" id="arch-title">博客架构</h2>
-      <div class="arch-deck" data-for="sakura">
-        <article class="arch-card enter"><span class="arch-no">01</span><h3>前端与渲染</h3><p>由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。</p></article>
-        <article class="arch-card enter"><span class="arch-no">02</span><h3>后端与托管</h3><p>没有后端与数据库；GitHub Pages 托管纯静态文件，内容直接写在前端源码里。</p></article>
-        <article class="arch-card enter"><span class="arch-no">03</span><h3>主题与构建</h3><p>theme.js 负责主题样式开关；Node 脚本打包 CSS、生成四个页面与首屏关键样式。</p></article>
+      <div class="arch-deck enter" data-for="sakura" tabindex="0" role="group" aria-label="博客架构">
+        <article class="arch-card" aria-hidden="false"><span class="arch-no">01</span><h3>前端与渲染</h3><p>由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。</p></article>
+        <article class="arch-card" aria-hidden="true"><span class="arch-no">02</span><h3>后端与托管</h3><p>没有后端与数据库；GitHub Pages 托管纯静态文件，内容直接写在前端源码里。</p></article>
+        <article class="arch-card" aria-hidden="true"><span class="arch-no">03</span><h3>主题与构建</h3><p>theme.js 负责主题样式开关；Node 脚本打包 CSS、生成四个页面与首屏关键样式。</p></article>
       </div>
-      <div class="arch-deck" data-for="liquid">
-        <article class="arch-card enter"><div class="arch-head"><span class="arch-no">01</span><h3>前端与渲染</h3><span class="glass-tag">玻璃UI</span></div><p>同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。</p></article>
-        <article class="arch-card enter"><div class="arch-head"><span class="arch-no">02</span><h3>后端与托管</h3></div><p>无后端、无数据库；GitHub Pages 托管静态文件；玻璃效果只作用于前端界面。</p></article>
-        <article class="arch-card enter"><div class="arch-head"><span class="arch-no">03</span><h3>主题与构建</h3><span class="glass-tag">玻璃UI</span></div><p>theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置页的主题按钮、返回按钮与列表滚动容器由 Glass 组件渲染，组件不可用时回退普通 DOM。</p></article>
+      <div class="arch-dots enter" data-for="sakura" data-arch-dots>
+        <button class="arch-dot" type="button" data-arch-to="0" aria-current="true" aria-label="第 1 张：前端与渲染"></button>
+        <button class="arch-dot" type="button" data-arch-to="1" aria-label="第 2 张：后端与托管"></button>
+        <button class="arch-dot" type="button" data-arch-to="2" aria-label="第 3 张：主题与构建"></button>
       </div>
+      <p class="arch-hint enter" data-for="sakura">上滑或下滑切换</p>
+      <div class="arch-deck enter" data-for="liquid" tabindex="0" role="group" aria-label="博客架构">
+        <article class="arch-card" aria-hidden="false"><div class="arch-head"><span class="arch-no">01</span><h3>前端与渲染</h3><span class="glass-tag">玻璃UI</span></div><p>同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。</p></article>
+        <article class="arch-card" aria-hidden="true"><div class="arch-head"><span class="arch-no">02</span><h3>后端与托管</h3></div><p>无后端、无数据库；GitHub Pages 托管静态文件；玻璃效果只作用于前端界面。</p></article>
+        <article class="arch-card" aria-hidden="true"><div class="arch-head"><span class="arch-no">03</span><h3>主题与构建</h3><span class="glass-tag">玻璃UI</span></div><p>theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置页的主题按钮、返回按钮与列表滚动容器由 Glass 组件渲染，组件不可用时回退普通 DOM。</p></article>
+      </div>
+      <div class="arch-dots enter" data-for="liquid" data-arch-dots>
+        <button class="arch-dot" type="button" data-arch-to="0" aria-current="true" aria-label="第 1 张：前端与渲染"></button>
+        <button class="arch-dot" type="button" data-arch-to="1" aria-label="第 2 张：后端与托管"></button>
+        <button class="arch-dot" type="button" data-arch-to="2" aria-label="第 3 张：主题与构建"></button>
+      </div>
+      <p class="arch-hint enter" data-for="liquid">上滑或下滑切换</p>
     </section>
   </div>`;
 }
@@ -238,6 +250,7 @@ var SCRIPTS = `
 <script src="src/glass.js?v=${JS_V}"></script>
 <script src="components/web/liquid-button.js?v=${JS_V}"></script>
 <script src="src/app.js?v=${JS_V}"></script>
+<script src="src/deck.js?v=${JS_V}"></script>
 <script>
 /* 锁定缩放：拦掉双指手势与双击放大（老浏览器兜底） */
 (function () {

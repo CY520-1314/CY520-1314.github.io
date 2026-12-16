@@ -2,7 +2,7 @@
    - 由 body[data-page] 决定渲染哪一页：index / settings / tools / articles
    - 液态玻璃模块统一通过 src/glass.js 的 <Glass> 组件挂载
    - 引擎不可用（无 WebGL / customElements / ResizeObserver）时保留纯 DOM 回退
-   脚本顺序：react → react-dom → glass.js → 本文件 */
+   脚本顺序：react → react-dom → glass.js → 本文件 → deck.js */
 (function () {
   'use strict';
   var R = window.React, D = window.ReactDOM, LGR = window.LiquidGlassReact;
@@ -124,31 +124,37 @@
             '这里暂时还什么都没有，', h('em', null, '名字和内容'), '都还在路上。')
         )
       );
+      var archFor = p.liquid ? 'liquid' : 'sakura';
+      var archData = p.liquid ? ARCH_LIQUID : ARCH_NATIVE;
       var archSection = h('section', { className: 'arch', 'aria-labelledby': 'arch-title' },
         h('p', { className: 'arch-kicker enter' }, 'Site Map'),
         h('h2', { className: 'arch-title enter', id: 'arch-title' }, '博客架构'),
-        p.liquid
-          ? h('div', { className: 'arch-deck', 'data-for': 'liquid' },
-              ARCH_LIQUID.map(function (c) {
-                return h('article', { key: c.no, className: 'arch-card enter' },
-                  h('div', { className: 'arch-head' },
+        h('div', { className: 'arch-deck enter', 'data-for': archFor, tabIndex: 0, role: 'group', 'aria-label': '博客架构' },
+          archData.map(function (c, i) {
+            return h('article', { key: c.no, className: 'arch-card', 'aria-hidden': i === 0 ? 'false' : 'true' },
+              p.liquid
+                ? h('div', { className: 'arch-head' },
                     h('span', { className: 'arch-no' }, c.no),
                     h('h3', null, c.title),
                     c.glass ? h('span', { className: 'glass-tag' }, '玻璃UI') : null
-                  ),
-                  h('p', null, c.desc)
-                );
-              })
-            )
-          : h('div', { className: 'arch-deck', 'data-for': 'sakura' },
-              ARCH_NATIVE.map(function (c) {
-                return h('article', { key: c.no, className: 'arch-card enter' },
-                  h('span', { className: 'arch-no' }, c.no),
-                  h('h3', null, c.title),
-                  h('p', null, c.desc)
-                );
-              })
-            )
+                  )
+                : h('span', { className: 'arch-no' }, c.no),
+              p.liquid ? null : h('h3', null, c.title),
+              h('p', null, c.desc)
+            );
+          })
+        ),
+        h('div', { className: 'arch-dots enter', 'data-for': archFor, 'data-arch-dots': true },
+          archData.map(function (c, i) {
+            return h('button', {
+              key: c.no, type: 'button', className: 'arch-dot',
+              'data-arch-to': String(i),
+              'aria-current': i === 0 ? 'true' : undefined,
+              'aria-label': '第 ' + (i + 1) + ' 张：' + c.title
+            });
+          })
+        ),
+        h('p', { className: 'arch-hint enter', 'data-for': archFor }, '上滑或下滑切换')
       );
       if (!p.liquid) {
         return h('div', { className: 'wrap', id: 'top' }, header, archSection);
