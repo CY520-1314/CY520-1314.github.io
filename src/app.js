@@ -14,8 +14,7 @@
   var PAGE = (document.body && document.body.getAttribute('data-page')) || 'index';
 
   function readTheme() {
-    try { if (window.BlogTheme && window.BlogTheme.read) return window.BlogTheme.read(); } catch (e) {}
-    return document.documentElement.getAttribute('data-theme') || 'sakura';
+    return 'sakura';
   }
   function readDark() {
     try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
@@ -101,7 +100,7 @@
   var ARCH_NATIVE = [
     { no: '01', title: '前端与渲染', desc: '由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。' },
     { no: '02', title: '后端与托管', desc: '没有后端与数据库；GitHub Pages 托管纯静态文件，内容直接写在前端源码里。' },
-    { no: '03', title: '主题与构建', desc: 'theme.js 切换原生与液态玻璃两套主题；Node 脚本打包 CSS、生成四个页面与首屏关键样式。' }
+    { no: '03', title: '主题与构建', desc: 'theme.js 负责主题样式开关；Node 脚本打包 CSS、生成四个页面与首屏关键样式。' }
   ];
 
   var ARCH_LIQUID = [
@@ -171,7 +170,7 @@
     handlePick: function (id) { this.pick(id); },
     handleBack: function () { window.location.href = 'index.html'; },
     pick: function (id) {
-      if (id !== 'sakura' && id !== 'liquid-glass') return;
+      if (id !== 'sakura') return;
       if (window.BlogTheme) {
         window.BlogTheme.set(id);
         window.BlogTheme.apply(id);
@@ -180,7 +179,7 @@
     },
     render: function () {
       var p = this.props;
-      var activeId = p.theme === 'liquid-glass' ? 'liquid-glass' : 'sakura';
+      var activeId = 'sakura';
       if (!p.liquid) {
         var nativeOpt = function (id, name, sub) {
           return h('button', {
@@ -198,15 +197,13 @@
           h('h1', null, '设置'),
           h('div', { className: 'set-block' },
             h('h2', null, '主 题'),
-            nativeOpt.call(this, 'sakura', '原生主题', '樱粉 · 头像取色'),
-            nativeOpt.call(this, 'liquid-glass', '液态玻璃', '高光弯边 · 通透折射')
+            nativeOpt.call(this, 'sakura', '原生主题', '樱粉 · 头像取色')
           ),
           h('a', { className: 'back lq-btn', href: 'index.html', draggable: false }, '← 返回首页')
         );
       }
       var buttons = [
-        { id: 'sakura', label: '原生主题', fullWidth: true, style: activeId === 'sakura' ? btnActive(p.dark) : btnIdle(p.dark) },
-        { id: 'liquid-glass', label: '液态玻璃', fullWidth: true, style: activeId === 'liquid-glass' ? btnActive(p.dark) : btnIdle(p.dark) }
+        { id: 'sakura', label: '原生主题', fullWidth: true, style: activeId === 'sakura' ? btnActive(p.dark) : btnIdle(p.dark) }
       ];
       var backLiquid = p.dark
         ? { label: '返回首页', fullWidth: true, style: { tintColor: [0, 0, 0, 0], surfaceColor: [1, 1, 1, 0.14], labelColor: [1, 1, 1, 0.92] } }
@@ -226,12 +223,7 @@
                   type: 'button', className: 'theme-opt lq-btn' + (activeId === 'sakura' ? ' active' : ''),
                   'data-theme-id': 'sakura',
                   onClick: function () { this.pick('sakura'); }.bind(this)
-                }, '原生主题'),
-                h('button', {
-                  type: 'button', className: 'theme-opt lq-btn' + (activeId === 'liquid-glass' ? ' active' : ''),
-                  'data-theme-id': 'liquid-glass',
-                  onClick: function () { this.pick('liquid-glass'); }.bind(this)
-                }, '液态玻璃')
+                }, '原生主题')
               )
             )
           )

@@ -7,7 +7,7 @@ var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
 var CSS_V = '10';
-var JS_V = '11';
+var JS_V = '12';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -182,7 +182,7 @@ function homeBody() {
       <div class="arch-deck" data-for="sakura">
         <article class="arch-card enter"><span class="arch-no">01</span><h3>前端与渲染</h3><p>由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。</p></article>
         <article class="arch-card enter"><span class="arch-no">02</span><h3>后端与托管</h3><p>没有后端与数据库；GitHub Pages 托管纯静态文件，内容直接写在前端源码里。</p></article>
-        <article class="arch-card enter"><span class="arch-no">03</span><h3>主题与构建</h3><p>theme.js 切换原生与液态玻璃两套主题；Node 脚本打包 CSS、生成四个页面与首屏关键样式。</p></article>
+        <article class="arch-card enter"><span class="arch-no">03</span><h3>主题与构建</h3><p>theme.js 负责主题样式开关；Node 脚本打包 CSS、生成四个页面与首屏关键样式。</p></article>
       </div>
       <div class="arch-deck" data-for="liquid">
         <article class="arch-card enter"><div class="arch-head"><span class="arch-no">01</span><h3>前端与渲染</h3><span class="glass-tag">玻璃UI</span></div><p>同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。</p></article>
@@ -199,7 +199,6 @@ function settingsBody() {
     <div class="set-block">
       <h2>主 题</h2>
       <button type="button" class="theme-opt lq-btn" data-theme-id="sakura"><span class="tname">原生主题</span><span class="tsub">樱粉 · 头像取色</span><span class="tick">✓</span></button>
-      <button type="button" class="theme-opt lq-btn" data-theme-id="liquid-glass"><span class="tname">液态玻璃</span><span class="tsub">高光弯边 · 通透折射</span><span class="tick">✓</span></button>
     </div>
     <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
   </div>`;
@@ -267,6 +266,7 @@ var SCRIPTS = `
     var opt = findClassUp(e.target, 'theme-opt');
     if (opt && opt.getAttribute && opt.getAttribute('data-theme-id') && window.BlogTheme) {
       var t = opt.getAttribute('data-theme-id');
+      if (t !== 'sakura') return;
       window.BlogTheme.set(t);
       window.BlogTheme.apply(t);
       var all = document.querySelectorAll('.theme-opt[data-theme-id]');
@@ -292,15 +292,15 @@ PAGES.forEach(function (p) {
 <link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=${CSS_V}" media="all">
 <link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=${CSS_V}" media="not all">
 <script>
-/* 首屏主题：两套主题样式表都已加载（用 media 开关），切换只改 media → 不会重新下载 → 不会闪纯文本 */
+/* 首屏主题：液态玻璃暂时禁用，强制使用原生 sakura 主题 */
 (function () {
   try {
-    var t = localStorage.getItem('blog-theme') || 'sakura';
     var a = document.getElementById('theme-sakura');
     var b = document.getElementById('theme-liquid-glass');
-    if (a) a.media = (t === 'sakura') ? 'all' : 'not all';
-    if (b) b.media = (t === 'liquid-glass') ? 'all' : 'not all';
-    document.documentElement.setAttribute('data-theme', t);
+    if (a) a.media = 'all';
+    if (b) b.media = 'not all';
+    document.documentElement.setAttribute('data-theme', 'sakura');
+    try { localStorage.setItem('blog-theme', 'sakura'); } catch (e2) {}
   } catch (e) {}
 })();
 </script>
