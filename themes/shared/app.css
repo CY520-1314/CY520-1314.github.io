@@ -29,15 +29,6 @@
 }
 .credit p { font-size: .86rem; line-height: 1.7; color: var(--ink-soft); }
 
-/* 导航菜单面板里的按钮组槽 */
-.menu-body {
-  height: 240px;
-  margin-top: 8px;
-  border-radius: 24px;
-  overflow: hidden;
-}
-.menu-body .gslot { border-radius: inherit; }
-
 /* 设置页主题按钮组槽 */
 .theme-glass {
   height: 112px;
@@ -75,7 +66,6 @@
 @media (max-height: 700px) {
   .credit { margin-top: .6rem; }
   .credit p { font-size: .78rem; line-height: 1.55; }
-  .menu-body { height: 240px; }
 }
 
 /* 回退按钮组（无 WebGL 时） */
@@ -85,10 +75,6 @@
 .theme-opt .tsub { display: none; }
 .theme-opt .tick { opacity: 0; }
 .theme-opt.active .tick { opacity: 1; }
-
-/* 回退菜单项（无 WebGL 时） */
-.menu-fb { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-size: 1rem; color: var(--ink); background: rgba(250,250,250,.26); margin-bottom: 16px; }
-.menu-fb:last-child { margin-bottom: 0; }
 
 /* 回退返回按钮 */
 .back.back-fb { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 48px; margin-top: 0; padding: 0 20px; border-radius: 999px; font-size: .95rem; color: var(--accent-deep); background: rgba(250,250,250,.26); }

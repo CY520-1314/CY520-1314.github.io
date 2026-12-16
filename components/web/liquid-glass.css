@@ -115,6 +115,6 @@
 .lq-tab--active { background: color-mix(in srgb, var(--lq-slider-accent, #a86a86) 12%, transparent); }
 
 /* 导航胶囊：按下/拖动时整体跟手（位移与缩放来自 liquid-button.js 的 --lq-dx/--lq-dy/--lq-s） */
-.nav.lq-surface, .menu.lq-surface {
+.nav.lq-surface {
   transform: translateX(-50%) translate(var(--lq-dx, 0px), var(--lq-dy, 0px)) scale(var(--lq-s, 1));
 }

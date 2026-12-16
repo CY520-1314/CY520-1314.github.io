@@ -45,7 +45,7 @@
     { id: 'nav-articles', label: '文章' }
   ];
 
-  /* ── 顶栏胶囊 + 展开菜单（菜单四项 = 液态玻璃 buttons 模块） ── */
+  /* ── 顶栏胶囊 + 展开菜单（玻璃面板为背景，菜单项为普通文字行） ── */
   var Nav = R.createClass({
     displayName: 'Nav',
     getInitialState: function () { return { open: false }; },
@@ -55,12 +55,6 @@
     },
     handleBurger: function () { this.toggle(); },
     handleMask: function () { this.toggle(false); },
-    go: function (id) {
-      var href = NAV_MAP[id];
-      if (!href) return;
-      this.setState({ open: false });
-      window.location.href = href;
-    },
     render: function () {
       var p = this.props, open = this.state.open;
       var brand = (p.page === 'settings')
@@ -68,7 +62,7 @@
             h('img', { src: 'avatar.jpg', alt: '我的头像', width: 38, height: 38 }))
         : h('span', { className: 'brand' }, '未命名');
       var burger = h('button', {
-        className: 'burger' + (p.liquid ? ' lq-btn lq-btn--icon' : ''), id: 'burger', type: 'button',
+        className: 'burger', id: 'burger', type: 'button',
         'aria-label': '菜单', 'aria-expanded': open ? 'true' : 'false',
         onClick: this.handleBurger
       }, h('span', null), h('span', null), h('span', null));
@@ -89,31 +83,18 @@
           h('div', { className: 'navmask', id: 'navmask', onClick: this.handleMask })
         );
       }
-      var items = NAV_ITEMS.map(function (it) {
-        return {
-          id: it.id, label: it.label, fullWidth: true,
-          style: (p.page === 'index' && it.id === 'nav-home') ? btnActive(p.dark) : btnIdle(p.dark)
-        };
-      });
-      var fallback = open ? NAV_ITEMS.map(function (it) {
-        return h('a', {
-          key: it.id, className: 'menu-fb lq-btn', href: NAV_MAP[it.id], draggable: false,
-          onClick: function () { this.toggle(false); }.bind(this)
-        }, it.label);
-      }, this) : null;
       return h('div', { className: 'nav-wrap' },
         h('nav', { className: 'nav glass lq-surface' + (open ? ' open' : ''), id: 'nav', role: 'navigation', 'aria-label': '主导航' },
           brand,
           burger
         ),
-        h('div', { className: 'menu glass lq-surface', id: 'menu' },
-          h('div', { className: 'menu-body' },
-            h(Glass, {
-              mode: 'buttons', theme: p.theme, dark: p.dark,
-              config: { buttons: { items: items, btnH: 48, gap: 16 } },
-              onButtonTap: this.go
-            }, fallback)
-          )
+        h('div', { className: 'menu glass', id: 'menu' },
+          NAV_ITEMS.map(function (it) {
+            return h('a', {
+              key: it.id, href: NAV_MAP[it.id], draggable: false,
+              onClick: function () { this.toggle(false); }.bind(this)
+            }, it.label);
+          }, this)
         ),
         h('div', { className: 'navmask', id: 'navmask', onClick: this.handleMask })
       );
