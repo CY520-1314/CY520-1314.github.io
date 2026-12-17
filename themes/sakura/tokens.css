@@ -7,7 +7,8 @@
   --accent-deep: #7d4c62;
   --rule: #e9d5dd;
   --glass: rgba(251,243,246,.52);
-  --glass-blur: calc(40px * var(--set-blur, 1));   /* 原生主题：模糊度调高 */
+  --glass-card: rgba(251,243,246,.38);
+  --glass-blur: calc(2px + 38px * var(--set-blur, 1));   /* 原生主题：模糊度调高 */
   --glass-sat: 1.6;
   --glass-bright: calc(1.06 * var(--set-bright, 1));
   --glow-a: rgba(196,132,158,.30);
@@ -25,6 +26,7 @@
     --accent-deep: #eab8ce;
     --rule: #3b2c35;
     --glass: rgba(32,22,29,.50);
+    --glass-card: rgba(32,22,29,.38);
     --glow-a: rgba(150,84,112,.30);
     --glow-b: rgba(96,106,76,.20);
     --glow-c: rgba(120,98,138,.24);

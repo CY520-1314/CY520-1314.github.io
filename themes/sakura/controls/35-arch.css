@@ -20,8 +20,8 @@
 .arch-card {
   position: relative; padding: .9rem 1rem 1.75rem;
   background: var(--glass); border: 1px solid var(--rule);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
   border-radius: 4px;
   box-shadow: 0 10px 22px -18px var(--shadow);
   transition: transform .42s var(--ease), opacity .42s var(--ease);

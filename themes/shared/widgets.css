@@ -64,8 +64,8 @@
   margin-top: .4rem; padding: .5rem .2rem .2rem;
   border: 1px solid var(--rule); border-radius: 4px;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
 }
 .views-chart svg { display: block; width: 100%; height: auto; }
 .kline .k-grid { stroke: var(--rule); stroke-width: 1; }
@@ -103,8 +103,8 @@
   display: flex; flex-direction: column; padding: .55rem .6rem;
   border: 1px solid var(--rule); border-radius: 4px;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
   font-variant-numeric: tabular-nums;
 }
 .index-name { font-size: .78rem; color: var(--ink-soft); }
@@ -136,11 +136,36 @@
 .sg-name { font-weight: 600; }
 .sg-code { font-size: .74rem; color: var(--ink-soft); }
 .suggest-empty { padding: .55rem .8rem; font-size: .82rem; color: var(--ink-soft); }
+
+/* ── 工具页板块目录：编辑部杂志式行卡 ── */
+.tool-dirs { display: flex; flex-direction: column; }
+.tool-dir {
+  display: flex; align-items: baseline; gap: 1rem; width: 100%;
+  text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: none; border: none; border-bottom: 1px solid var(--rule);
+  padding: 1.1rem 0;
+  transition: padding-left .35s var(--ease);
+}
+.tool-dir:hover, .tool-dir:active { padding-left: .6rem; }
+.tool-dir .td-no {
+  font-size: .68rem; letter-spacing: .2em; color: var(--accent-deep, #a86a86);
+  font-variant-numeric: tabular-nums; flex: 0 0 auto;
+}
+.tool-dir .td-main { display: flex; flex-direction: column; gap: .18rem; flex: 1; min-width: 0; }
+.tool-dir .td-name { font-size: 1.05rem; font-weight: 600; letter-spacing: .04em; }
+.tool-dir .td-sub { font-size: .8rem; color: var(--ink-soft); }
+.tool-dir .td-go { font-size: .95rem; color: var(--ink-soft); flex: 0 0 auto; }
+.tool-back {
+  display: inline-block; margin: 1.2rem 0 .2rem; padding: 0;
+  border: none; background: none; font: inherit; font-size: .9rem;
+  color: var(--accent-deep, #7d4c62); cursor: pointer; text-align: left;
+}
+.tool-view[hidden] { display: none; }
 .tool-quote {
   border: 1px solid var(--rule); border-radius: 4px; padding: .7rem .8rem;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
   font-variant-numeric: tabular-nums;
 }
 .quote-main { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
@@ -164,8 +189,8 @@
 .tool-kline {
   border: 1px solid var(--rule); border-radius: 4px; padding: .4rem .2rem .2rem;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
 }
 .tool-kline svg { display: block; width: 100%; height: auto; }
 .tool-stock-head { margin-top: 1.6rem; }

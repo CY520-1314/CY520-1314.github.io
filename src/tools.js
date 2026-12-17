@@ -79,17 +79,34 @@
 
   /* 搜索联想 */
   var searchTimer = null;
+  var lastSearchQ = '';
   function renderSearchItems(input) {
     var list = $('#tool-suggestions');
     if (!list) return;
-    var q = (input || '').trim();
+    var q = (input || '').trim().slice(0, 24);
     if (!q) { list.innerHTML = ''; list.style.display = 'none'; return; }
+    lastSearchQ = q;
     loadJSON(api('search', { q: q, t: Date.now() }), function (d) {
+      /* 输入已变或已选中结果，丢弃过期响应 */
+      var nowInput = $('#tool-search-input');
+      var nowQ = nowInput ? nowInput.value.trim() : '';
+      if (nowQ !== q) return;
+      /* 免费主机偶发失败/空响应：自动重试一次再报空 */
       if (!d || !d.ok || !d.items || !d.items.length) {
-        list.innerHTML = '<li class="suggest-empty">没有找到匹配的股票</li>';
+        if (list.getAttribute('data-retry') !== q) {
+          list.setAttribute('data-retry', q);
+          setTimeout(function () {
+            var cur = $('#tool-search-input');
+            if (cur && cur.value.trim() === q) renderSearchItems(q);
+          }, 700);
+          return;
+        }
+        list.removeAttribute('data-retry');
+        list.innerHTML = '<li class="suggest-empty">' + (d && d.ok ? '没有找到匹配的股票' : '搜索暂时不可用，请稍后再试') + '</li>';
         list.style.display = 'block';
         return;
       }
+      list.removeAttribute('data-retry');
       var html = '';
       d.items.forEach(function (it) {
         html += '<li><button type="button" data-code="' + it.code + '" data-market="' + it.market + '">'
@@ -98,16 +115,24 @@
       });
       list.innerHTML = html;
       list.style.display = 'block';
-      all('button[data-code]', list).forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var code = btn.getAttribute('data-code');
-          var market = btn.getAttribute('data-market');
-          var name = btn.querySelector('.sg-name').textContent;
-          list.style.display = 'none';
-          $('#tool-search-input').value = name + ' ' + code;
-          pick(code, name, market);
-        });
-      });
+    });
+  }
+
+  /* 列表点击用事件委托：refresh 重跑不会重复绑定 */
+  function bindSuggestDelegation(list) {
+    if (list.getAttribute('data-delegate')) return;
+    list.setAttribute('data-delegate', '1');
+    list.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-code]') : null;
+      if (!btn) return;
+      var code = btn.getAttribute('data-code');
+      var market = btn.getAttribute('data-market');
+      var nameEl = btn.querySelector('.sg-name');
+      var name = nameEl ? nameEl.textContent : code;
+      list.style.display = 'none';
+      var input = $('#tool-search-input');
+      if (input) input.value = name + ' ' + code;
+      pick(code, name, market);
     });
   }
 
@@ -202,6 +227,68 @@
     });
   }
 
+  /* ── 板块视图切换：目录 → 子工具 → 返回；hash 记忆（#/stock） ── */
+  function showView(name) {
+    var home = $('#tool-home');
+    var views = all('.tool-view');
+    var target = null;
+    views.forEach(function (v) {
+      var match = v.id === 'tool-view-' + name;
+      v.hidden = !match;
+      if (match) target = v;
+    });
+    if (home) home.hidden = !!target;
+    if (target) {
+      /* 进入板块时滚到顶部，避免停留在目录滚动位置 */
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      if (name === 'views') renderViewsBlock();
+    }
+    try {
+      var want = target ? '#/' + name : '#';
+      if (location.hash !== want) history.replaceState(null, '', want);
+    } catch (e) {}
+  }
+
+  function currentView() {
+    var visible = all('.tool-view').filter(function (v) { return !v.hidden; });
+    if (!visible.length) return 'home';
+    return visible[0].id.replace('tool-view-', '');
+  }
+
+  function bindViewSwitch() {
+    document.addEventListener('click', function (e) {
+      var dir = e.target && e.target.closest ? e.target.closest('[data-tool-view]') : null;
+      if (dir) { showView(dir.getAttribute('data-tool-view')); return; }
+      if (e.target && e.target.closest && e.target.closest('[data-tool-back]')) { showView('home'); }
+    });
+    window.addEventListener('hashchange', function () {
+      var m = /^#\/(\w[\w-]*)$/.exec(location.hash || '');
+      if (m) showView(m[1]); else showView('home');
+    });
+    /* 初始：带 hash 直接进板块 */
+    var m = /^#\/(\w[\w-]*)$/.exec(location.hash || '');
+    if (m) showView(m[1]);
+  }
+
+  /* 浏览量板块：容器直接用 views-summary/chart/table 这些 id（tools 页上无首页容器冲突），
+     首次进入时拉数据并借用 BlogViews.render 渲染 */
+  function renderViewsBlock() {
+    var chart = document.getElementById('views-chart');
+    if (!chart || chart.getAttribute('data-rendered')) return;
+    chart.setAttribute('data-rendered', '1');
+    if (!window.BlogStats || !window.BlogStats.fetchStats || !window.BlogViews) {
+      chart.innerHTML = '<p class="k-empty">浏览量数据暂时取不到</p>';
+      return;
+    }
+    window.BlogStats.fetchStats(function (err, stats) {
+      if (err || !stats || !stats.ok) {
+        chart.innerHTML = '<p class="k-empty">浏览量数据暂时取不到</p>';
+        return;
+      }
+      window.BlogViews.render(stats);
+    });
+  }
+
   var inited = false;
   function init() {
     var page = (document.body && document.body.getAttribute('data-page')) || '';
@@ -214,45 +301,58 @@
 
     renderIndexes();
     bindKlt();
+    bindViewSwitch();
 
     var input = $('#tool-search-input');
     if (input) {
-      input.addEventListener('input', function () {
-        if (searchTimer) clearTimeout(searchTimer);
-        var val = input.value;
-        searchTimer = setTimeout(function () { renderSearchItems(val); }, 350);
-      });
-      input.addEventListener('keydown', function (e) {
-        if ((e.key === 'Enter' || e.keyCode === 13) && input.value.trim()) {
-          var m = /(\d{6}|\d{5})/.exec(input.value);
-          if (m) {
-            var raw = m[1];
-            var market = '';
-            if (/^(6|9)/.test(raw)) market = 'SH';
-            else if (/^(0|2|3)/.test(raw)) market = 'SZ';
-            else if (/^(4|8)/.test(raw)) market = 'BJ';
-            pick(raw, raw, market);
-            $('#tool-suggestions').style.display = 'none';
-            e.preventDefault();
+      if (!input.getAttribute('data-bound')) {
+        input.setAttribute('data-bound', '1');
+        /* 聚焦全选：旧值是「名称 代码」占位，直接打字即可整体替换，避免拼出垃圾查询 */
+        input.addEventListener('focus', function () {
+          try { input.select(); } catch (e) {}
+          setTimeout(function () { try { input.select(); } catch (e) {} }, 60);
+        });
+        input.addEventListener('input', function () {
+          if (searchTimer) clearTimeout(searchTimer);
+          var val = input.value;
+          searchTimer = setTimeout(function () { renderSearchItems(val); }, 350);
+        });
+        input.addEventListener('keydown', function (e) {
+          if ((e.key === 'Enter' || e.keyCode === 13) && input.value.trim()) {
+            var m = /(\d{6}|\d{5})/.exec(input.value);
+            if (m) {
+              var raw = m[1];
+              var market = '';
+              if (/^(6|9)/.test(raw)) market = 'SH';
+              else if (/^(0|2|3)/.test(raw)) market = 'SZ';
+              else if (/^(4|8)/.test(raw)) market = 'BJ';
+              pick(raw, raw, market);
+              $('#tool-suggestions').style.display = 'none';
+              e.preventDefault();
+            }
           }
-        }
-      });
+        });
+      }
+      var sug = $('#tool-suggestions');
+      if (sug) bindSuggestDelegation(sug);
     }
 
     (function () {
       var saved = null;
       try { saved = JSON.parse(localStorage.getItem('blog-stock-last') || 'null'); } catch (e) {}
+      /* 只在输入框为空时回填，避免覆盖用户正在输入的内容 */
       if (saved && saved.code) {
         pick(saved.code, saved.name, saved.market);
-        if (input) input.value = (saved.name || '') + ' ' + saved.code;
+        if (input && !input.value) input.value = (saved.name || '') + ' ' + saved.code;
       } else {
         pick('600519', '贵州茅台', 'SH');
-        if (input) input.value = '贵州茅台 600519';
+        if (input && !input.value) input.value = '贵州茅台 600519';
       }
     })();
 
     var form = $('#tool-search-form');
-    if (form) {
+    if (form && !form.getAttribute('data-bound')) {
+      form.setAttribute('data-bound', '1');
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var v = input ? input.value : '';

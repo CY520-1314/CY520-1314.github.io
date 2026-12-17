@@ -4,8 +4,8 @@
    尺寸: 64dp 面板高 / 56dp 内层 / 4dp inset / 指示器宽 (w-8dp)/tab数 */
 .glass {
   background: var(--glass-container);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
   box-shadow: 0 4px 24px var(--glass-shadow),
               inset 0 0 .5px .5px var(--glass-stroke);
   border: none; outline: none;

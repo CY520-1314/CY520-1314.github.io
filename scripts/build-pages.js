@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '13';
-var JS_V = '15';
+var CSS_V = '14';
+var JS_V = '16';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -46,7 +46,7 @@ html[data-theme="sakura"] .intro{margin-top:1.5rem;max-width:28em;color:#7d6c76;
 html[data-theme="sakura"] .arch{margin-top:1.6rem}
 html[data-theme="sakura"] .arch-kicker{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:#7d4c62;margin-bottom:.5rem}
 html[data-theme="sakura"] .arch-title{font-size:clamp(1.5rem,5.8vw,2rem);font-weight:700;letter-spacing:.04em;line-height:1.3;margin-bottom:1.1rem}
-html[data-theme="sakura"] .arch-card{position:relative;padding:.9rem 1rem 1.75rem;background:var(--glass-card,rgba(251,243,246,.88));-webkit-backdrop-filter:blur(calc(40px * var(--set-blur,1))) saturate(1.6) brightness(calc(1.06 * var(--set-bright,1)));backdrop-filter:blur(calc(40px * var(--set-blur,1))) saturate(1.6) brightness(calc(1.06 * var(--set-bright,1)));border:1px solid #e9d5dd;border-radius:4px}
+html[data-theme="sakura"] .arch-card{position:relative;padding:.9rem 1rem 1.75rem;background:var(--glass-card,rgba(251,243,246,.38));-webkit-backdrop-filter:blur(calc(2px + 38px * var(--set-blur,1))) saturate(1.6) contrast(var(--set-contrast,1)) brightness(calc(1.06 * var(--set-bright,1)));backdrop-filter:blur(calc(2px + 38px * var(--set-blur,1))) saturate(1.6) contrast(var(--set-contrast,1)) brightness(calc(1.06 * var(--set-bright,1)));border:1px solid var(--rule,#e9d5dd);border-radius:4px}
 html[data-theme="sakura"] .arch-card .arch-no{display:block;font-size:.68rem;letter-spacing:.2em;color:#a86a86;margin-bottom:.25rem}
 html[data-theme="sakura"] .arch-card h3{font-size:1.05rem;font-weight:700;letter-spacing:.04em;margin-bottom:.2rem}
 html[data-theme="sakura"] .arch-card p{font-size:.86rem;line-height:1.7;color:#7d6c76}
@@ -63,7 +63,7 @@ html[data-theme="sakura"] .page-desc{margin-top:1.2rem;max-width:28em;color:#7d6
 html[data-theme="sakura"] .back{display:inline-block;margin-top:2.4rem;font-size:.95rem;color:#7d4c62}
 html[data-theme="liquid-glass"] body{touch-action:pan-y}
 html[data-theme="liquid-glass"] .wrap{max-width:var(--set-width,46rem);margin:0 auto;padding:0 1.4rem 1.4rem;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-html[data-theme="liquid-glass"] .glass{background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90);border:none;outline:none}
+html[data-theme="liquid-glass"] .glass{background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(calc(2px + 12px * var(--set-blur,1))) saturate(1.9) contrast(var(--set-contrast,1)) brightness(calc(1.12 * var(--set-bright,1)));backdrop-filter:blur(calc(2px + 12px * var(--set-blur,1))) saturate(1.9) contrast(var(--set-contrast,1)) brightness(calc(1.12 * var(--set-bright,1)));box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90);border:none;outline:none}
 html[data-theme="liquid-glass"] .nav{position:fixed;top:.7rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 1.6rem);max-width:var(--set-width,46rem);height:64px;box-sizing:border-box;padding:4px 8px 4px 20px;border-radius:999px}
 html[data-theme="liquid-glass"] .nav .brand{font-weight:700;font-size:1.02rem;letter-spacing:.12em}
 html[data-theme="liquid-glass"] .brand-avatar{display:inline-flex;width:38px;height:38px}
@@ -234,32 +234,67 @@ function toolsBody() {
   return `  <div class="wrap settings">
     <h1>工具</h1>
     <p class="page-desc">看股价、看 K 线、搜股票。数据由服务器代理公开行情接口，仅供参考。</p>
-    <div class="tool-block">
-      <h2>指数快览</h2>
-      <div class="tool-indexes" id="tool-indexes"></div>
-    </div>
-    <div class="tool-block">
-      <h2>查股票</h2>
-      <form class="tool-search" id="tool-search-form" autocomplete="off">
-        <input id="tool-search-input" type="search" placeholder="输入股票名称或代码，例如 贵州茅台 / 600519" aria-label="搜索股票">
-        <ul class="tool-suggestions" id="tool-suggestions"></ul>
-      </form>
-    </div>
-    <div class="tool-stock-head">
-      <h2 class="tool-stock-title" id="tool-quote-title">贵州茅台</h2>
-    </div>
-    <div class="tool-block">
-      <h2>实时报价</h2>
-      <div class="tool-quote" id="tool-quote"><p class="tool-empty">正在加载报价…</p></div>
-    </div>
-    <div class="tool-block">
-      <h2>K 线</h2>
-      <div class="klt-row">
-        <button type="button" class="klt-btn active" data-klt="101">日 K</button>
-        <button type="button" class="klt-btn" data-klt="102">周 K</button>
-        <button type="button" class="klt-btn" data-klt="103">月 K</button>
+    <div id="tool-home">
+      <div class="tool-block">
+        <h2>板块</h2>
+        <nav class="tool-dirs" aria-label="工具板块">
+          <button type="button" class="tool-dir" data-tool-view="stock">
+            <span class="td-no">01</span>
+            <span class="td-main"><span class="td-name">查股票</span><span class="td-sub">指数快览 · 搜索 · 实时报价 · 日 / 周 / 月 K 线</span></span>
+            <span class="td-go" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="tool-dir" data-tool-view="views">
+            <span class="td-no">02</span>
+            <span class="td-main"><span class="td-name">浏览量</span><span class="td-sub">全站访问统计与每日走势</span></span>
+            <span class="td-go" aria-hidden="true">→</span>
+          </button>
+        </nav>
       </div>
-      <div class="tool-kline" id="tool-kline"><p class="tool-empty">正在加载 K 线…</p></div>
+    </div>
+    <div id="tool-view-stock" class="tool-view" hidden>
+      <button type="button" class="tool-back" data-tool-back>← 返回板块</button>
+      <div class="tool-block">
+        <h2>指数快览</h2>
+        <div class="tool-indexes" id="tool-indexes"></div>
+      </div>
+      <div class="tool-block">
+        <h2>查股票</h2>
+        <form class="tool-search" id="tool-search-form" autocomplete="off">
+          <input id="tool-search-input" type="search" placeholder="输入股票名称或代码，例如 贵州茅台 / 600519" aria-label="搜索股票">
+          <ul class="tool-suggestions" id="tool-suggestions"></ul>
+        </form>
+      </div>
+      <div class="tool-stock-head">
+        <h2 class="tool-stock-title" id="tool-quote-title">贵州茅台</h2>
+      </div>
+      <div class="tool-block">
+        <h2>实时报价</h2>
+        <div class="tool-quote" id="tool-quote"><p class="tool-empty">正在加载报价…</p></div>
+      </div>
+      <div class="tool-block">
+        <h2>K 线</h2>
+        <div class="klt-row">
+          <button type="button" class="klt-btn active" data-klt="101">日 K</button>
+          <button type="button" class="klt-btn" data-klt="102">周 K</button>
+          <button type="button" class="klt-btn" data-klt="103">月 K</button>
+        </div>
+        <div class="tool-kline" id="tool-kline"><p class="tool-empty">正在加载 K 线…</p></div>
+      </div>
+    </div>
+    <div id="tool-view-views" class="tool-view" hidden>
+      <button type="button" class="tool-back" data-tool-back>← 返回板块</button>
+      <div class="tool-block">
+        <h2>站点浏览量</h2>
+        <div class="views-summary" id="views-summary">
+          <div><span>累计浏览</span><b>—</b></div>
+          <div><span>今日浏览</span><b>—</b></div>
+          <div><span>今日访客</span><b>—</b></div>
+          <div><span>今日占比</span><b>—</b></div>
+        </div>
+        <div class="views-legend"><span><i class="k-up"></i>上涨日</span><span><i class="k-down"></i>下跌日</span></div>
+        <div class="views-chart kline" id="views-chart"><p class="k-empty">正在加载浏览量…</p></div>
+        <div class="views-table-wrap" id="views-table"></div>
+      </div>
     </div>
   </div>`;
 }

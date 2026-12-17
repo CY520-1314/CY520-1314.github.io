@@ -1,8 +1,8 @@
 /* ── 20 · 导航、汉堡按钮、展开菜单 ── */
 .glass {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-bright));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(var(--set-contrast,1)) brightness(var(--glass-bright));
   border: none; outline: none;
 }
 .nav {
