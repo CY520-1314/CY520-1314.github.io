@@ -144,7 +144,19 @@
             );
           })
         ),
-        null
+        h('nav', { className: 'arch-dots enter', 'data-for': archFor, 'aria-label': '卡片指示器' },
+          archData.map(function (c, i) {
+            return h('button', {
+              key: c.no,
+              type: 'button',
+              className: 'arch-dot',
+              'data-arch-to': String(i),
+              'aria-label': '第 ' + (i + 1) + ' 张卡片',
+              'aria-current': i === 0 ? 'true' : undefined
+            });
+          })
+        ),
+        h('p', { className: 'arch-hint enter', 'data-for': archFor }, '上下轻扫或按键换卡')
       );
       var viewsSection = h('section', { className: 'views', 'aria-labelledby': 'views-title' },
         h('p', { className: 'views-kicker enter' }, 'Site Views'),

@@ -1,8 +1,8 @@
 /* 博客架构堆叠卡片交互（ES5，不依赖 React）
    - 静态 HTML 回退与 React 渲染共用
-   - 上滑下一张、下滑上一张；边界停止不循环
+   - 上滑下一张、下滑上一张；首尾循环（真循环，无边界阻尼）
    - 卡片区域纵向拖动时锁定页面滚动；横向手势不切换
-   - 键盘与圆点切换；主题切换 / React 重渲染后恢复索引
+   - 支持触屏与鼠标拖拽；键盘与圆点切换；主题切换 / React 重渲染后恢复索引
    由 scripts/build-pages.js 在 app.js 之后加载。 */
 (function () {
   'use strict';
@@ -146,13 +146,21 @@
   function bindDeck(deck) {
     var state = null;
 
+    function eventPoint(e, changed) {
+      var list = changed ? e.changedTouches : e.touches;
+      if (list && list.length) return list[0];
+      if (typeof e.clientX === 'number' && typeof e.clientY === 'number') return e;
+      return null;
+    }
+
     function start(e) {
-      if (!e.touches || e.touches.length !== 1) {
+      if (e.type === 'mousedown' && e.button !== 0) return;
+      var t = eventPoint(e, false);
+      if (!t || (e.touches && e.touches.length !== 1)) {
         if (state) resetDrag(deck);
         state = null;
         return;
       }
-      var t = e.touches[0];
       state = {
         startX: t.clientX,
         startY: t.clientY,
@@ -164,12 +172,12 @@
 
     function move(e) {
       if (!state) return;
-      if (!e.touches || e.touches.length !== 1) {
+      var t = eventPoint(e, false);
+      if (!t || (e.touches && e.touches.length !== 1)) {
         resetDrag(deck);
         state = null;
         return;
       }
-      var t = e.touches[0];
       var dx = t.clientX - state.startX;
       var dy = t.clientY - state.startY;
 
@@ -185,14 +193,9 @@
       if (state.axis !== 'y') return;
 
       if (e.cancelable) e.preventDefault();
+      if (e.type === 'mousemove') deck.__archDragged = true;
 
-      var key = keyOf(deck) || 'default';
-      var idx = (typeof cache[key] === 'number') ? cache[key] : 0;
-      var cards = deck.querySelectorAll('.arch-card');
-      var eff = dy;
-      if (idx === 0 && dy > 0) eff = dy * 0.32;
-      if (idx === cards.length - 1 && dy < 0) eff = dy * 0.32;
-      setDy(deck, eff);
+      setDy(deck, dy);
       state.lastY = t.clientY;
     }
 
@@ -207,9 +210,8 @@
       }
 
       var dy = s.lastY - s.startY;
-      if (e && e.changedTouches && e.changedTouches.length) {
-        dy = e.changedTouches[0].clientY - s.startY;
-      }
+      var endPoint = eventPoint(e, true);
+      if (endPoint) dy = endPoint.clientY - s.startY;
       var dt = Math.max(1, now() - s.startTime);
       var h = deck.getBoundingClientRect ? deck.getBoundingClientRect().height : 0;
       var threshold = Math.max(42, Math.min(70, h * 0.22));
@@ -240,6 +242,19 @@
       resetDrag(deck);
     }
 
+    function onMouseMove(e) {
+      move(e);
+      if (!state) unbindMouse();
+    }
+    function onMouseUp(e) {
+      finish(e);
+      unbindMouse();
+    }
+    function unbindMouse() {
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+    }
+
     function onKey(e) {
       var k = e.key;
       var code = e.keyCode || e.which;
@@ -257,6 +272,25 @@
     deck.addEventListener('touchend', finish, false);
     deck.addEventListener('touchcancel', cancel, false);
     deck.addEventListener('keydown', onKey, false);
+
+    /* 鼠标拖拽：mousedown 在卡区，move/up 挂 document 防止拖出区域丢事件 */
+    deck.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      deck.__archDragged = false;
+      start(e);
+      if (state) {
+        document.addEventListener('mousemove', onMouseMove, supportsPassive ? { passive: false } : false);
+        document.addEventListener('mouseup', onMouseUp, false);
+      }
+    }, false);
+    deck.addEventListener('click', function (e) {
+      /* 刚完成一次纵向拖拽时吞掉 click，避免误触 */
+      if (deck.__archDragged) {
+        deck.__archDragged = false;
+        if (e.preventDefault) e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
   }
 
   function initDeck(deck) {
