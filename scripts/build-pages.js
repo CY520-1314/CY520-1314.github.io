@@ -6,19 +6,21 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '11';
-var JS_V = '13';
+var CSS_V = '12';
+var JS_V = '14';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 html,body{background:#fbf3f6}
-body{position:fixed;inset:0;font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;color:#33262f;line-height:1.85;letter-spacing:.02em;touch-action:pan-y;-webkit-text-size-adjust:100%}
+html{font-size:calc(16px * var(--set-font,1))}
+body{position:fixed;top:0;left:0;font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;color:#33262f;line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em);touch-action:pan-y;-webkit-text-size-adjust:100%;zoom:var(--set-scale,1)}
 a{color:inherit;text-decoration:none;outline:none}
 img{max-width:100%}
 #root,.app{height:100%}
+#root{filter:contrast(var(--set-contrast,1))}
 .bg{position:fixed;inset:-2%;z-index:-2;pointer-events:none;background:radial-gradient(55rem 42rem at 88% -5%,rgba(196,132,158,.30),transparent 62%),radial-gradient(42rem 36rem at -12% 30%,rgba(122,131,104,.22),transparent 66%),radial-gradient(50rem 44rem at 75% 100%,rgba(226,207,229,.32),transparent 62%)}
-html[data-theme="sakura"] .wrap{max-width:46rem;margin:0 auto;padding:0 1.6rem 1.4rem;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html[data-theme="sakura"] .wrap{max-width:var(--set-width,46rem);margin:0 auto;padding:0 1.6rem 1.4rem;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 html[data-theme="sakura"] .nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.95rem 1.4rem}
 html[data-theme="sakura"] .nav .brand{font-weight:700;font-size:1.05rem;letter-spacing:.14em}
 html[data-theme="sakura"] .brand-avatar{display:inline-flex;width:34px;height:34px}
@@ -40,7 +42,7 @@ html[data-theme="sakura"] .intro{margin-top:1.5rem;max-width:28em;color:#7d6c76;
 html[data-theme="sakura"] .arch{margin-top:1.6rem}
 html[data-theme="sakura"] .arch-kicker{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:#7d4c62;margin-bottom:.5rem}
 html[data-theme="sakura"] .arch-title{font-size:clamp(1.5rem,5.8vw,2rem);font-weight:700;letter-spacing:.04em;line-height:1.3;margin-bottom:1.1rem}
-html[data-theme="sakura"] .arch-card{position:relative;padding:.9rem 1rem 1.75rem;background:rgba(251,243,246,.52);-webkit-backdrop-filter:blur(40px) saturate(1.6) brightness(1.06);backdrop-filter:blur(40px) saturate(1.6) brightness(1.06);border:1px solid #e9d5dd;border-radius:4px}
+html[data-theme="sakura"] .arch-card{position:relative;padding:.9rem 1rem 1.75rem;background:var(--glass-card,rgba(251,243,246,.88));-webkit-backdrop-filter:blur(calc(40px * var(--set-blur,1))) saturate(1.6) brightness(calc(1.06 * var(--set-bright,1)));backdrop-filter:blur(calc(40px * var(--set-blur,1))) saturate(1.6) brightness(calc(1.06 * var(--set-bright,1)));border:1px solid #e9d5dd;border-radius:4px}
 html[data-theme="sakura"] .arch-card .arch-no{display:block;font-size:.68rem;letter-spacing:.2em;color:#a86a86;margin-bottom:.25rem}
 html[data-theme="sakura"] .arch-card h3{font-size:1.05rem;font-weight:700;letter-spacing:.04em;margin-bottom:.2rem}
 html[data-theme="sakura"] .arch-card p{font-size:.86rem;line-height:1.7;color:#7d6c76}
@@ -56,15 +58,15 @@ html[data-theme="sakura"] .theme-opt.active .tick{opacity:1}
 html[data-theme="sakura"] .page-desc{margin-top:1.2rem;max-width:28em;color:#7d6c76;font-size:.95rem}
 html[data-theme="sakura"] .back{display:inline-block;margin-top:2.4rem;font-size:.95rem;color:#7d4c62}
 html[data-theme="liquid-glass"] body{touch-action:pan-y}
-html[data-theme="liquid-glass"] .wrap{max-width:46rem;margin:0 auto;padding:0 1.4rem 1.4rem;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-html[data-theme="liquid-glass"] .glass{background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90);border:none;outline:none}
-html[data-theme="liquid-glass"] .nav{position:fixed;top:.7rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 1.6rem);max-width:46rem;height:64px;box-sizing:border-box;padding:4px 8px 4px 20px;border-radius:999px}
+html[data-theme="liquid-glass"] .wrap{max-width:var(--set-width,46rem);margin:0 auto;padding:0 1.4rem 1.4rem;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html[data-theme="liquid-glass"] .glass{background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90);border:none;outline:none}
+html[data-theme="liquid-glass"] .nav{position:fixed;top:.7rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 1.6rem);max-width:var(--set-width,46rem);height:64px;box-sizing:border-box;padding:4px 8px 4px 20px;border-radius:999px}
 html[data-theme="liquid-glass"] .nav .brand{font-weight:700;font-size:1.02rem;letter-spacing:.12em}
 html[data-theme="liquid-glass"] .brand-avatar{display:inline-flex;width:38px;height:38px}
 html[data-theme="liquid-glass"] .brand-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px;transform:rotate(-2.5deg)}
 html[data-theme="liquid-glass"] .burger{width:45px;height:45px;min-height:45px;border:none;background:transparent;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;padding:0;border-radius:50%}
 html[data-theme="liquid-glass"] .burger span{display:block;width:20px;height:1.6px;background:#000;border-radius:2px}
-html[data-theme="liquid-glass"] .menu{position:fixed;top:.7rem;left:50%;transform:translateX(-50%);z-index:9;width:calc(100% - 1.6rem);max-width:46rem;box-sizing:border-box;padding:56px 1.2rem 1.2rem;border-radius:32px;clip-path:inset(0 0 100% 0 round 32px);visibility:hidden;pointer-events:none;transition:clip-path .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;display:flex;flex-direction:column;gap:1rem}
+html[data-theme="liquid-glass"] .menu{position:fixed;top:.7rem;left:50%;transform:translateX(-50%);z-index:9;width:calc(100% - 1.6rem);max-width:var(--set-width,46rem);box-sizing:border-box;padding:56px 1.2rem 1.2rem;border-radius:32px;clip-path:inset(0 0 100% 0 round 32px);visibility:hidden;pointer-events:none;transition:clip-path .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;display:flex;flex-direction:column;gap:1rem}
 html[data-theme="liquid-glass"] .nav.open ~ .menu{clip-path:inset(0 0 0% 0 round 32px);visibility:visible;pointer-events:auto;transition:clip-path .55s cubic-bezier(.22,1,.36,1),visibility 0s}
 html[data-theme="liquid-glass"] .menu a{display:flex;align-items:center;padding:.85rem 1rem;font-size:1.1rem;font-weight:600;opacity:0}
 html[data-theme="liquid-glass"] .nav.open ~ .menu a{opacity:1}
@@ -72,7 +74,7 @@ html[data-theme="liquid-glass"] .navmask{position:fixed;inset:0;z-index:8;opacit
 html[data-theme="liquid-glass"] .nav.open ~ .navmask{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .4s cubic-bezier(.22,1,.36,1),visibility 0s}
 html[data-theme="liquid-glass"] .gslot{position:relative;display:block;overflow:hidden}
 html[data-theme="liquid-glass"] header{padding:6.8rem 0 1.8rem;display:flex;align-items:flex-start;gap:1.2rem}
-html[data-theme="liquid-glass"] .portrait{margin:0;flex:0 0 auto;width:112px;height:112px;padding:6px;border-radius:30px;background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90)}
+html[data-theme="liquid-glass"] .portrait{margin:0;flex:0 0 auto;width:112px;height:112px;padding:6px;border-radius:30px;background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90)}
 html[data-theme="liquid-glass"] .portrait img{display:block;width:100%;height:100%;object-fit:cover;border-radius:24px}
 html[data-theme="liquid-glass"] .kicker{font-size:.74rem;letter-spacing:.4em;color:#7d4c62;text-transform:uppercase;margin-bottom:1rem}
 html[data-theme="liquid-glass"] h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;line-height:1.25;letter-spacing:.03em}
@@ -80,7 +82,7 @@ html[data-theme="liquid-glass"] .intro{margin-top:1.3rem;max-width:28em;color:#5
 html[data-theme="liquid-glass"] .arch{margin-top:1.2rem}
 html[data-theme="liquid-glass"] .arch-kicker{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:#7d4c62;margin-bottom:.5rem}
 html[data-theme="liquid-glass"] .arch-title{font-size:clamp(1.5rem,5.8vw,2rem);font-weight:800;letter-spacing:.04em;line-height:1.3;margin-bottom:1.1rem}
-html[data-theme="liquid-glass"] .arch-card{position:relative;padding:.8rem 1rem .85rem;background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);backdrop-filter:blur(14px) saturate(1.9) brightness(1.12);border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90)}
+html[data-theme="liquid-glass"] .arch-card{position:relative;padding:.8rem 1rem .85rem;background:rgba(250,250,250,.26);-webkit-backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));backdrop-filter:blur(calc(14px * var(--set-blur,1))) saturate(1.9) brightness(calc(1.12 * var(--set-bright,1)));border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,.10),inset 0 0 .5px .5px rgba(255,255,255,.90)}
 html[data-theme="liquid-glass"] .arch-card .arch-no{display:block;font-size:.68rem;letter-spacing:.2em;color:#7d4c62;margin-bottom:.25rem}
 html[data-theme="liquid-glass"] .arch-card h3{font-size:1.05rem;font-weight:800;letter-spacing:.04em;margin-bottom:.2rem}
 html[data-theme="liquid-glass"] .arch-card p{font-size:.86rem;line-height:1.7;color:#5c5c60}
@@ -90,11 +92,7 @@ html[data-theme="liquid-glass"] .glass-tag{display:inline-block;flex:0 0 auto;pa
 html[data-theme="liquid-glass"] .arch-deck[data-for="sakura"]{display:none}
 html[data-theme="liquid-glass"] .arch-deck[data-for="liquid"]{display:block}
 .arch-deck:not(.is-ready) .arch-card:not(:first-child){display:none}
-.arch-dots,.arch-hint{display:none}
-html[data-theme="sakura"] .arch-dots[data-for="sakura"].is-ready{display:flex}
-html[data-theme="sakura"] .arch-hint[data-for="sakura"].is-ready{display:block}
-html[data-theme="liquid-glass"] .arch-dots[data-for="liquid"].is-ready{display:flex}
-html[data-theme="liquid-glass"] .arch-hint[data-for="liquid"].is-ready{display:block}
+.arch-dots,.arch-hint{display:none!important}
 html[data-theme="liquid-glass"] .credit{margin-top:.85rem}
 html[data-theme="liquid-glass"] .credit h2{font-size:.95rem;font-weight:700;letter-spacing:.08em;margin-bottom:.3rem}
 html[data-theme="liquid-glass"] .credit p{font-size:.86rem;line-height:1.7;color:#5c5c60}
@@ -193,27 +191,28 @@ function homeBody() {
       <p class="arch-kicker enter">Site Map</p>
       <h2 class="arch-title enter" id="arch-title">博客架构</h2>
       <div class="arch-deck enter" data-for="sakura" tabindex="0" role="group" aria-label="博客架构">
-        <article class="arch-card" aria-hidden="false"><span class="arch-no">01</span><h3>前端与渲染</h3><p>由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。</p></article>
-        <article class="arch-card" aria-hidden="true"><span class="arch-no">02</span><h3>后端与托管</h3><p>没有后端与数据库；GitHub Pages 托管纯静态文件，内容直接写在前端源码里。</p></article>
-        <article class="arch-card" aria-hidden="true"><span class="arch-no">03</span><h3>主题与构建</h3><p>theme.js 负责主题样式开关；Node 脚本打包 CSS、生成四个页面与首屏关键样式。</p></article>
+        <article class="arch-card" aria-hidden="false"><span class="arch-no">02</span><h3>后端与托管</h3><p>新主机服务器托管站点：PHP 8.4、SQLite 记录访问量、/api 提供统计与行情代理；GitHub Pages 同步保留，域名 github.xitide.top。</p></article>
+        <article class="arch-card" aria-hidden="true"><span class="arch-no">01</span><h3>前端与渲染</h3><p>由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。</p></article>
+        <article class="arch-card" aria-hidden="true"><span class="arch-no">03</span><h3>主题与构建</h3><p>theme.js 负责主题样式开关；Node 脚本打包 CSS、生成页面与首屏关键样式；设置页可调模糊、亮度、宽度与缩放。</p></article>
       </div>
-      <div class="arch-dots enter" data-for="sakura" data-arch-dots>
-        <button class="arch-dot" type="button" data-arch-to="0" aria-current="true" aria-label="第 1 张：前端与渲染"></button>
-        <button class="arch-dot" type="button" data-arch-to="1" aria-label="第 2 张：后端与托管"></button>
-        <button class="arch-dot" type="button" data-arch-to="2" aria-label="第 3 张：主题与构建"></button>
-      </div>
-      <p class="arch-hint enter" data-for="sakura">上滑或下滑切换</p>
       <div class="arch-deck enter" data-for="liquid" tabindex="0" role="group" aria-label="博客架构">
-        <article class="arch-card" aria-hidden="false"><div class="arch-head"><span class="arch-no">01</span><h3>前端与渲染</h3><span class="glass-tag">玻璃UI</span></div><p>同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。</p></article>
-        <article class="arch-card" aria-hidden="true"><div class="arch-head"><span class="arch-no">02</span><h3>后端与托管</h3></div><p>无后端、无数据库；GitHub Pages 托管静态文件；玻璃效果只作用于前端界面。</p></article>
-        <article class="arch-card" aria-hidden="true"><div class="arch-head"><span class="arch-no">03</span><h3>主题与构建</h3><span class="glass-tag">玻璃UI</span></div><p>theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置页的主题按钮、返回按钮与列表滚动容器由 Glass 组件渲染，组件不可用时回退普通 DOM。</p></article>
+        <article class="arch-card" aria-hidden="false"><div class="arch-head"><span class="arch-no">02</span><h3>后端与托管</h3><span class="glass-tag">玻璃UI</span></div><p>服务器跑 PHP 与 SQLite：访问记录、文章浏览量、K 线统计都由服务器保存；/api 代理行情接口；GitHub Pages 作为备用入口。</p></article>
+        <article class="arch-card" aria-hidden="true"><div class="arch-head"><span class="arch-no">01</span><h3>前端与渲染</h3></div><p>同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。</p></article>
+        <article class="arch-card" aria-hidden="true"><div class="arch-head"><span class="arch-no">03</span><h3>主题与构建</h3><span class="glass-tag">玻璃UI</span></div><p>theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置面板由设置模块统一控制模糊、透明、缩放等参数。</p></article>
       </div>
-      <div class="arch-dots enter" data-for="liquid" data-arch-dots>
-        <button class="arch-dot" type="button" data-arch-to="0" aria-current="true" aria-label="第 1 张：前端与渲染"></button>
-        <button class="arch-dot" type="button" data-arch-to="1" aria-label="第 2 张：后端与托管"></button>
-        <button class="arch-dot" type="button" data-arch-to="2" aria-label="第 3 张：主题与构建"></button>
+    </section>
+    <section class="views" aria-labelledby="views-title">
+      <p class="views-kicker enter">Site Views</p>
+      <h2 class="views-title enter" id="views-title">站点浏览量</h2>
+      <div class="views-summary enter" id="views-summary">
+        <div><span>累计浏览</span><b>—</b></div>
+        <div><span>今日浏览</span><b>—</b></div>
+        <div><span>今日访客</span><b>—</b></div>
+        <div><span>今日占比</span><b>—</b></div>
       </div>
-      <p class="arch-hint enter" data-for="liquid">上滑或下滑切换</p>
+      <div class="views-legend"><span><i class="k-up"></i>上涨日</span><span><i class="k-down"></i>下跌日</span></div>
+      <div class="views-chart kline enter" id="views-chart"><p class="k-empty">正在加载浏览量…</p></div>
+      <div class="views-table-wrap enter" id="views-table"></div>
     </section>
   </div>`;
 }
@@ -221,11 +220,59 @@ function homeBody() {
 function settingsBody() {
   return `  <div class="wrap settings">
     <h1>设置</h1>
-    <div class="set-block">
-      <h2>主 题</h2>
-      <button type="button" class="theme-opt lq-btn" data-theme-id="sakura"><span class="tname">原生主题</span><span class="tsub">樱粉 · 头像取色</span><span class="tick">✓</span></button>
-    </div>
+    <p class="page-desc">按字母顺序排列：拖动滑杆即时生效，设置保存在本机浏览器。</p>
+    <div class="set-block set-panel" id="settings-panel"></div>
     <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
+  </div>`;
+}
+
+function toolsBody() {
+  return `  <div class="wrap settings">
+    <h1>工具</h1>
+    <p class="page-desc">看股价、看 K 线、搜股票。数据由服务器代理公开行情接口，仅供参考。</p>
+    <div class="tool-block">
+      <h2>指数快览</h2>
+      <div class="tool-indexes" id="tool-indexes"></div>
+    </div>
+    <div class="tool-block">
+      <h2>查股票</h2>
+      <form class="tool-search" id="tool-search-form" autocomplete="off">
+        <input id="tool-search-input" type="search" placeholder="输入股票名称或代码，例如 贵州茅台 / 600519" aria-label="搜索股票">
+        <ul class="tool-suggestions" id="tool-suggestions"></ul>
+      </form>
+    </div>
+    <div class="tool-stock-head">
+      <h2 class="tool-stock-title" id="tool-quote-title">贵州茅台</h2>
+    </div>
+    <div class="tool-block">
+      <h2>实时报价</h2>
+      <div class="tool-quote" id="tool-quote"><p class="tool-empty">正在加载报价…</p></div>
+    </div>
+    <div class="tool-block">
+      <h2>K 线</h2>
+      <div class="klt-row">
+        <button type="button" class="klt-btn active" data-klt="101">日 K</button>
+        <button type="button" class="klt-btn" data-klt="102">周 K</button>
+        <button type="button" class="klt-btn" data-klt="103">月 K</button>
+      </div>
+      <div class="tool-kline" id="tool-kline"><p class="tool-empty">正在加载 K 线…</p></div>
+    </div>
+  </div>`;
+}
+
+function articlesBody() {
+  return `  <div class="wrap settings">
+    <h1>文章</h1>
+    <p class="page-desc">这里记录站点搭建与访问统计的做法，每篇都带浏览量。</p>
+    <ul class="article-list" id="article-list"><li>正在加载文章…</li></ul>
+    <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
+  </div>`;
+}
+
+function articleBody() {
+  return `  <div class="wrap settings article" id="article-page">
+    <article id="article-root"></article>
+    <a class="back lq-btn" href="articles.html" draggable="false">← 返回文章列表</a>
   </div>`;
 }
 
@@ -239,8 +286,9 @@ function listBody(title, empty, desc) {
 var PAGES = [
   { id: 'index', title: 'CY520-1314 · 博客', body: homeBody() },
   { id: 'settings', title: '设置 · CY520-1314 · 博客', body: settingsBody() },
-  { id: 'tools', title: '工具 · CY520-1314 · 博客', body: listBody('工具', '暂无工具', '这里暂时还没有工具，等你来放。') },
-  { id: 'articles', title: '文章 · CY520-1314 · 博客', body: listBody('文章', '暂无文章', '文章还没有写，名字和内容都还在路上。') }
+  { id: 'tools', title: '工具 · CY520-1314 · 博客', body: toolsBody() },
+  { id: 'articles', title: '文章 · CY520-1314 · 博客', body: articlesBody() },
+  { id: 'article', title: '文章 · CY520-1314 · 博客', body: articleBody() }
 ];
 
 var SCRIPTS = `
@@ -249,6 +297,13 @@ var SCRIPTS = `
 <script src="vendor/react-dom/react-dom.min.js"></script>
 <script src="src/glass.js?v=${JS_V}"></script>
 <script src="components/web/liquid-button.js?v=${JS_V}"></script>
+<script src="src/settings.js?v=${JS_V}"></script>
+<script src="src/content.js?v=${JS_V}"></script>
+<script src="src/stats.js?v=${JS_V}"></script>
+<script src="src/kline.js?v=${JS_V}"></script>
+<script src="src/views.js?v=${JS_V}"></script>
+<script src="src/tools.js?v=${JS_V}"></script>
+<script src="src/articles.js?v=${JS_V}"></script>
 <script src="src/app.js?v=${JS_V}"></script>
 <script src="src/deck.js?v=${JS_V}"></script>
 <script>
@@ -367,6 +422,7 @@ PAGES.forEach(function (p) {
 </script>
 <div id="root">
 ${navBlock(p.id)}
+<script>window.__PAGE_BODY__ = ${JSON.stringify(p.body)};</script>
 ${p.body}
 </div>
 ${SCRIPTS}

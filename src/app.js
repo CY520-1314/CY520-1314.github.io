@@ -98,15 +98,15 @@
 
   /* ── 首页 ── */
   var ARCH_NATIVE = [
+    { no: '02', title: '后端与托管', desc: '新主机服务器托管站点：PHP 8.4、SQLite 记录访问量、/api 提供统计与行情代理；GitHub Pages 同步保留，域名 github.xitide.top。' },
     { no: '01', title: '前端与渲染', desc: '由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。' },
-    { no: '02', title: '后端与托管', desc: '没有后端与数据库；GitHub Pages 托管纯静态文件，内容直接写在前端源码里。' },
-    { no: '03', title: '主题与构建', desc: 'theme.js 负责主题样式开关；Node 脚本打包 CSS、生成四个页面与首屏关键样式。' }
+    { no: '03', title: '主题与构建', desc: 'theme.js 负责主题样式开关；Node 脚本打包 CSS、生成页面与首屏关键样式；设置页可调模糊、亮度、宽度与缩放。' }
   ];
 
   var ARCH_LIQUID = [
-    { no: '01', title: '前端与渲染', glass: true, desc: '同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。' },
-    { no: '02', title: '后端与托管', glass: false, desc: '无后端、无数据库；GitHub Pages 托管静态文件；玻璃效果只作用于前端界面。' },
-    { no: '03', title: '主题与构建', glass: true, desc: 'theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置页的主题按钮、返回按钮与列表滚动容器由 Glass 组件渲染，组件不可用时回退普通 DOM。' }
+    { no: '02', title: '后端与托管', glass: true, desc: '服务器跑 PHP 与 SQLite：访问记录、文章浏览量、K 线统计都由服务器保存；/api 代理行情接口；GitHub Pages 作为备用入口。' },
+    { no: '01', title: '前端与渲染', glass: false, desc: '同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。' },
+    { no: '03', title: '主题与构建', glass: true, desc: 'theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置面板由设置模块统一控制模糊、透明、缩放等参数。' }
   ];
 
   var HomePage = R.createClass({
@@ -144,24 +144,33 @@
             );
           })
         ),
-        h('div', { className: 'arch-dots enter', 'data-for': archFor, 'data-arch-dots': true },
-          archData.map(function (c, i) {
-            return h('button', {
-              key: c.no, type: 'button', className: 'arch-dot',
-              'data-arch-to': String(i),
-              'aria-current': i === 0 ? 'true' : undefined,
-              'aria-label': '第 ' + (i + 1) + ' 张：' + c.title
-            });
-          })
+        null
+      );
+      var viewsSection = h('section', { className: 'views', 'aria-labelledby': 'views-title' },
+        h('p', { className: 'views-kicker enter' }, 'Site Views'),
+        h('h2', { className: 'views-title enter', id: 'views-title' }, '站点浏览量'),
+        h('div', { className: 'views-summary enter', id: 'views-summary' },
+          h('div', null, h('span', null, '累计浏览'), h('b', null, '—')),
+          h('div', null, h('span', null, '今日浏览'), h('b', null, '—')),
+          h('div', null, h('span', null, '今日访客'), h('b', null, '—')),
+          h('div', null, h('span', null, '今日占比'), h('b', null, '—'))
         ),
-        h('p', { className: 'arch-hint enter', 'data-for': archFor }, '上滑或下滑切换')
+        h('div', { className: 'views-legend' },
+          h('span', null, h('i', { className: 'k-up' }), '上涨日'),
+          h('span', null, h('i', { className: 'k-down' }), '下跌日')
+        ),
+        h('div', { className: 'views-chart kline enter', id: 'views-chart' },
+          h('p', { className: 'k-empty' }, '正在加载浏览量…')
+        ),
+        h('div', { className: 'views-table-wrap enter', id: 'views-table' })
       );
       if (!p.liquid) {
-        return h('div', { className: 'wrap', id: 'top' }, header, archSection);
+        return h('div', { className: 'wrap', id: 'top' }, header, archSection, viewsSection);
       }
       return h('div', { className: 'wrap', id: 'top' },
         header,
         archSection,
+        viewsSection,
         h('div', { className: 'credit enter' },
           h('h2', null, '制作信息'),
           h('p', null, 'React · Liquid Glass 组件库 · HTML/CSS/JavaScript')
@@ -170,116 +179,20 @@
     }
   });
 
-  /* ── 设置页 ── */
-  var SettingsPage = R.createClass({
-    displayName: 'SettingsPage',
-    handlePick: function (id) { this.pick(id); },
-    handleBack: function () { window.location.href = 'index.html'; },
-    pick: function (id) {
-      if (id !== 'sakura') return;
-      if (window.BlogTheme) {
-        window.BlogTheme.set(id);
-        window.BlogTheme.apply(id);
-      }
-      if (this.props.onThemeChange) this.props.onThemeChange(id);
-    },
-    render: function () {
-      var p = this.props;
-      var activeId = 'sakura';
-      if (!p.liquid) {
-        var nativeOpt = function (id, name, sub) {
-          return h('button', {
-            key: id, type: 'button',
-            className: 'theme-opt lq-btn' + (activeId === id ? ' active' : ''),
-            'data-theme-id': id,
-            onClick: function () { this.pick(id); }.bind(this)
-          },
-            h('span', { className: 'tname' }, name),
-            h('span', { className: 'tsub' }, sub),
-            h('span', { className: 'tick' }, '✓')
-          );
-        };
-        return h('div', { className: 'wrap settings' },
-          h('h1', null, '设置'),
-          h('div', { className: 'set-block' },
-            h('h2', null, '主 题'),
-            nativeOpt.call(this, 'sakura', '原生主题', '樱粉 · 头像取色')
-          ),
-          h('a', { className: 'back lq-btn', href: 'index.html', draggable: false }, '← 返回首页')
-        );
-      }
-      var buttons = [
-        { id: 'sakura', label: '原生主题', fullWidth: true, style: activeId === 'sakura' ? btnActive(p.dark) : btnIdle(p.dark) }
-      ];
-      var backLiquid = p.dark
-        ? { label: '返回首页', fullWidth: true, style: { tintColor: [0, 0, 0, 0], surfaceColor: [1, 1, 1, 0.14], labelColor: [1, 1, 1, 0.92] } }
-        : { label: '返回首页', fullWidth: true, style: 'pinkSurface' };
-      return h('div', { className: 'wrap settings' },
-        h('h1', { className: 'enter' }, '设置'),
-        h('div', { className: 'set-block' },
-          h('h2', { className: 'enter' }, '主 题'),
-          h('div', { className: 'theme-glass' },
-            h(Glass, {
-              mode: 'buttons', theme: p.theme, dark: p.dark,
-              config: { buttons: { items: buttons, btnH: 48, gap: 16 } },
-              onButtonTap: this.handlePick
-            },
-              h('div', { className: 'theme-fb' },
-                h('button', {
-                  type: 'button', className: 'theme-opt lq-btn' + (activeId === 'sakura' ? ' active' : ''),
-                  'data-theme-id': 'sakura',
-                  onClick: function () { this.pick('sakura'); }.bind(this)
-                }, '原生主题')
-              )
-            )
-          )
-        ),
-        h('div', { className: 'back-glass' },
-          h(Glass, {
-            mode: 'liquid-button', theme: p.theme, dark: p.dark,
-            config: { liquid: backLiquid },
-            onButtonTap: this.handleBack
-          },
-            h('a', { className: 'back back-fb lq-btn', href: 'index.html', draggable: false }, '← 返回首页')
-          )
-        )
-      );
+  /* ── 其余页面：直接使用构建脚本生成的静态 HTML，由对应脚本增强 ── */
+  function bootModules() {
+    var page = PAGE;
+    if (page === 'index' && window.BlogViews) window.BlogViews.init();
+    if (page === 'settings' && window.BlogSettings) {
+      var el = document.getElementById('settings-panel');
+      if (el) window.BlogSettings.mount(el);
     }
-  });
-
-  /* ── 工具 / 文章页（滚动列表 = scroll-container） ── */
-  var ListPage = R.createClass({
-    displayName: 'ListPage',
-    render: function () {
-      var p = this.props;
-      if (!p.liquid) {
-        return h('div', { className: 'wrap settings' },
-          h('h1', null, p.title),
-          h('p', { className: 'page-desc' }, p.desc)
-        );
-      }
-      var items = p.items || [];
-      var fallback = h('ul', { className: 'page-list' }, items.map(function (it, i) {
-        return h('li', { key: i }, it.title);
-      }));
-      return h('div', { className: 'wrap settings' },
-        h('h1', { className: 'enter' }, p.title),
-        h('div', { className: 'scroll-mod' },
-          h(Glass, {
-            mode: 'scroll-container', theme: p.theme, dark: p.dark,
-            config: { scroll: items },
-            onLinkTap: p.onLinkTap
-          }, fallback)
-        )
-      );
-    }
-  });
+    if (page === 'tools' && window.BlogTools) window.BlogTools.refresh();
+    if (page === 'articles' && window.BlogArticles && window.BlogArticles.initList) window.BlogArticles.initList();
+    if (page === 'article' && window.BlogArticles && window.BlogArticles.initArticle) window.BlogArticles.initArticle();
+  }
 
   /* ── 根组件 ── */
-  var LIST_DATA = {
-    tools: [{ title: '暂无工具' }],
-    articles: [{ title: '暂无文章' }]
-  };
 
   var App = R.createClass({
     displayName: 'App',
@@ -310,6 +223,7 @@
       randomizeEnter();
       if (window.LiquidButtons) window.LiquidButtons.init();
       if (this.state.theme === 'liquid-glass') { try { Runtime.begin(); } catch (e) {} }
+      bootModules();
     },
     componentWillUnmount: function () {
       if (this._onTheme) window.removeEventListener('blogthemechange', this._onTheme);
@@ -328,18 +242,12 @@
       var s = this.state;
       var pageEl;
       var liquid = s.theme === 'liquid-glass';
-      var desc = s.page === 'tools' ? '这里暂时还没有工具，等你来放。' : '文章还没有写，名字和内容都还在路上。';
-      if (s.page === 'settings') {
-        pageEl = h(SettingsPage, {
-          theme: s.theme, dark: s.dark, liquid: liquid,
-          onThemeChange: function (t) { this.setState({ theme: t }); }.bind(this)
-        });
-      } else if (s.page === 'tools' || s.page === 'articles') {
-        pageEl = h(ListPage, {
-          title: s.page === 'tools' ? '工具' : '文章',
-          desc: desc,
-          items: LIST_DATA[s.page],
-          theme: s.theme, dark: s.dark, liquid: liquid
+      if (s.page === 'index') {
+        pageEl = h(HomePage, { theme: s.theme, dark: s.dark, liquid: liquid });
+      } else if (typeof window.__PAGE_BODY__ === 'string') {
+        pageEl = h('div', {
+          className: 'react-body',
+          dangerouslySetInnerHTML: { __html: window.__PAGE_BODY__ }
         });
       } else {
         pageEl = h(HomePage, { theme: s.theme, dark: s.dark, liquid: liquid });

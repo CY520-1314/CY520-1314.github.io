@@ -7,9 +7,9 @@
   --accent-deep: #7d4c62;
   --rule: #e9d5dd;
   --glass: rgba(251,243,246,.52);
-  --glass-blur: 40px;   /* 原生主题：模糊度调高 */
+  --glass-blur: calc(40px * var(--set-blur, 1));   /* 原生主题：模糊度调高 */
   --glass-sat: 1.6;
-  --glass-bright: 1.06;
+  --glass-bright: calc(1.06 * var(--set-bright, 1));
   --glow-a: rgba(196,132,158,.30);
   --glow-b: rgba(122,131,104,.22);
   --glow-c: rgba(226,207,229,.32);

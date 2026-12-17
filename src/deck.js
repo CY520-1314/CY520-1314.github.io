@@ -119,7 +119,8 @@
     var idx = (typeof cache[key] === 'number') ? cache[key] : 0;
     var cards = deck.querySelectorAll('.arch-card');
     var next = idx + dir;
-    if (next < 0 || next >= cards.length) return;
+    if (next < 0) next = cards.length - 1;
+    if (next >= cards.length) next = 0;
     setIndex(deck, next);
   }
 
@@ -189,9 +190,8 @@
       var idx = (typeof cache[key] === 'number') ? cache[key] : 0;
       var cards = deck.querySelectorAll('.arch-card');
       var eff = dy;
-      if ((idx === 0 && dy > 0) || (idx === cards.length - 1 && dy < 0)) {
-        eff = dy * 0.32;
-      }
+      if (idx === 0 && dy > 0) eff = dy * 0.32;
+      if (idx === cards.length - 1 && dy < 0) eff = dy * 0.32;
       setDy(deck, eff);
       state.lastY = t.clientY;
     }
@@ -224,8 +224,8 @@
       var idx = (typeof cache[key] === 'number') ? cache[key] : 0;
       var cards = deck.querySelectorAll('.arch-card');
       var next = idx + delta;
-      if (next < 0) next = 0;
-      if (next >= cards.length) next = cards.length - 1;
+      if (next < 0) next = cards.length - 1;
+      if (next >= cards.length) next = 0;
 
       resetDrag(deck);
       if (next !== idx) {
