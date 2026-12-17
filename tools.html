@@ -14,7 +14,11 @@ body{position:fixed;top:0;left:0;font-family:"Noto Serif SC","Songti SC","SimSun
 a{color:inherit;text-decoration:none;outline:none}
 img{max-width:100%}
 #root,.app{height:100%}
+.react-body{height:100%}
+.react-body>.wrap{height:100%}
 #root{filter:contrast(var(--set-contrast,1))}
+html body .wrap{opacity:var(--set-opacity,1);line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em)}
+html body .wrap p,html body .wrap li,html body .wrap article,html body .wrap .article-body p,html body .wrap .arch-card p,html body .wrap .intro,html body .wrap .page-desc,html body .wrap .article-excerpt{line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em)}
 .bg{position:fixed;inset:-2%;z-index:-2;pointer-events:none;background:radial-gradient(55rem 42rem at 88% -5%,rgba(196,132,158,.30),transparent 62%),radial-gradient(42rem 36rem at -12% 30%,rgba(122,131,104,.22),transparent 66%),radial-gradient(50rem 44rem at 75% 100%,rgba(226,207,229,.32),transparent 62%)}
 html[data-theme="sakura"] .wrap{max-width:var(--set-width,46rem);margin:0 auto;padding:0 1.6rem 1.4rem;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 html[data-theme="sakura"] .nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.95rem 1.4rem}
@@ -152,8 +156,8 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
 @media (prefers-reduced-motion: reduce){.loader-bars i{animation:none}.loader-bars .lb-red{transform:translateY(0)}.loader-bars .lb-blue{transform:translateY(28px)}}
 
 </style>
-<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=12" media="all">
-<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=12" media="not all">
+<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=13" media="all">
+<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=13" media="not all">
 <script>
 /* 首屏主题：液态玻璃暂时禁用，强制使用原生 sakura 主题 */
 (function () {
@@ -250,20 +254,20 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
   </div>
 </div>
 
-<script src="theme.js?v=14"></script>
+<script src="theme.js?v=15"></script>
 <script src="vendor/react/react.min.js"></script>
 <script src="vendor/react-dom/react-dom.min.js"></script>
-<script src="src/glass.js?v=14"></script>
-<script src="components/web/liquid-button.js?v=14"></script>
-<script src="src/settings.js?v=14"></script>
-<script src="src/content.js?v=14"></script>
-<script src="src/stats.js?v=14"></script>
-<script src="src/kline.js?v=14"></script>
-<script src="src/views.js?v=14"></script>
-<script src="src/tools.js?v=14"></script>
-<script src="src/articles.js?v=14"></script>
-<script src="src/app.js?v=14"></script>
-<script src="src/deck.js?v=14"></script>
+<script src="src/glass.js?v=15"></script>
+<script src="components/web/liquid-button.js?v=15"></script>
+<script src="src/settings.js?v=15"></script>
+<script src="src/content.js?v=15"></script>
+<script src="src/stats.js?v=15"></script>
+<script src="src/kline.js?v=15"></script>
+<script src="src/views.js?v=15"></script>
+<script src="src/tools.js?v=15"></script>
+<script src="src/articles.js?v=15"></script>
+<script src="src/app.js?v=15"></script>
+<script src="src/deck.js?v=15"></script>
 <script>
 /* 锁定缩放：拦掉双指手势与双击放大（老浏览器兜底） */
 (function () {

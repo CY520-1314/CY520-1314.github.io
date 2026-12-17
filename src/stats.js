@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var host = window.location.hostname || '';
-  var isHost = /(^|\.)(tttttttttt\.top|xitide\.top)$/i.test(host);
+  var isHost = /(^|\.)tttttttttt\.top$/i.test(host) || /^(www\.)?xitide\.top$/i.test(host);
   var API_BASE = isHost ? '' : 'https://kurumi.tttttttttt.top';
 
   var cache = null;

@@ -10,7 +10,7 @@
     { key: 'bright', en: 'Brightness', zh: '亮度', min: 80, max: 140, step: 2, def: 100, unit: '%', css: '--set-bright', kind: 'ratio' },
     { key: 'contrast', en: 'Contrast', zh: '对比度', min: 80, max: 140, step: 2, def: 100, unit: '%', css: '--set-contrast', kind: 'ratio' },
     { key: 'font', en: 'Font Size', zh: '字号', min: 85, max: 130, step: 5, def: 100, unit: '%', css: '--set-font', kind: 'ratio' },
-    { key: 'width', en: 'Layout Width', zh: '版心宽度', min: 34, max: 60, step: 1, def: 46, unit: 'rem', css: '--set-width', kind: 'rem' },
+    { key: 'width', en: 'Layout Width', zh: '版心宽度', min: 16, max: 46, step: 1, def: 46, unit: 'rem', css: '--set-width', kind: 'rem' },
     { key: 'lh', en: 'Line Height', zh: '行高', min: 150, max: 220, step: 5, def: 185, unit: '%', css: '--set-lh', kind: 'ratio' },
     { key: 'opacity', en: 'Opacity', zh: '透明度', min: 20, max: 100, step: 5, def: 100, unit: '%', css: '--set-opacity', kind: 'ratio' },
     { key: 'scale', en: 'Scale', zh: '比例缩放', min: 85, max: 120, step: 5, def: 100, unit: '%', css: '--set-scale', kind: 'ratio' },

@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '12';
-var JS_V = '14';
+var CSS_V = '13';
+var JS_V = '15';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -18,7 +18,11 @@ body{position:fixed;top:0;left:0;font-family:"Noto Serif SC","Songti SC","SimSun
 a{color:inherit;text-decoration:none;outline:none}
 img{max-width:100%}
 #root,.app{height:100%}
+.react-body{height:100%}
+.react-body>.wrap{height:100%}
 #root{filter:contrast(var(--set-contrast,1))}
+html body .wrap{opacity:var(--set-opacity,1);line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em)}
+html body .wrap p,html body .wrap li,html body .wrap article,html body .wrap .article-body p,html body .wrap .arch-card p,html body .wrap .intro,html body .wrap .page-desc,html body .wrap .article-excerpt{line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em)}
 .bg{position:fixed;inset:-2%;z-index:-2;pointer-events:none;background:radial-gradient(55rem 42rem at 88% -5%,rgba(196,132,158,.30),transparent 62%),radial-gradient(42rem 36rem at -12% 30%,rgba(122,131,104,.22),transparent 66%),radial-gradient(50rem 44rem at 75% 100%,rgba(226,207,229,.32),transparent 62%)}
 html[data-theme="sakura"] .wrap{max-width:var(--set-width,46rem);margin:0 auto;padding:0 1.6rem 1.4rem;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 html[data-theme="sakura"] .nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.95rem 1.4rem}
