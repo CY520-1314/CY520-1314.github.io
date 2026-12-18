@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '15';
-var JS_V = '17';
+var CSS_V = '16';
+var JS_V = '19';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -174,7 +174,7 @@ function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function navBlock(page) {
   var brand = page === 'settings'
     ? '<span class="brand brand-avatar"><img src="avatar.jpg" alt="我的头像" width="38" height="38"></span>'
-    : '<span class="brand">未命名</span>';
+    : '<span class="brand">久留美</span>';
   return `  <div class="nav-wrap">
     <nav class="nav glass lq-surface" id="nav" role="navigation" aria-label="主导航">
       ${brand}
@@ -196,8 +196,8 @@ function homeBody() {
       <figure class="portrait enter"><img src="avatar.jpg" alt="我的头像" width="112" height="112"></figure>
       <div class="hero-text">
         <p class="kicker enter">Personal Blog</p>
-        <h1 class="enter">未命名</h1>
-        <p class="intro enter">这里暂时还什么都没有，<em>名字和内容</em>都还在路上。</p>
+        <h1 class="enter">久留美</h1>
+        <p class="intro enter">这里是久留美，我的个人博客。<em>读过的、写下的、做过的</em>，都会慢慢存进来。</p>
       </div>
     </header>
     <section class="arch" aria-labelledby="arch-title">
@@ -344,11 +344,11 @@ function listBody(title, empty, desc) {
 }
 
 var PAGES = [
-  { id: 'index', title: 'CY520-1314 · 博客', body: homeBody() },
-  { id: 'settings', title: '设置 · CY520-1314 · 博客', body: settingsBody() },
-  { id: 'tools', title: '工具 · CY520-1314 · 博客', body: toolsBody() },
-  { id: 'articles', title: '文章 · CY520-1314 · 博客', body: articlesBody() },
-  { id: 'article', title: '文章 · CY520-1314 · 博客', body: articleBody() }
+  { id: 'index', title: '久留美', body: homeBody() },
+  { id: 'settings', title: '设置 · 久留美', body: settingsBody() },
+  { id: 'tools', title: '工具 · 久留美', body: toolsBody() },
+  { id: 'articles', title: '文章 · 久留美', body: articlesBody() },
+  { id: 'article', title: '文章 · 久留美', body: articleBody() }
 ];
 
 var SCRIPTS = `

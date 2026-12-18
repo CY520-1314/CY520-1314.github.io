@@ -55,7 +55,7 @@
       var brand = (p.page === 'settings')
         ? h('span', { className: 'brand brand-avatar' },
             h('img', { src: 'avatar.jpg', alt: '我的头像', width: 38, height: 38 }))
-        : h('span', { className: 'brand' }, '未命名');
+        : h('span', { className: 'brand' }, '久留美');
       var burger = h('button', {
         className: 'burger', id: 'burger', type: 'button',
         'aria-label': '菜单', 'aria-expanded': open ? 'true' : 'false',
@@ -119,9 +119,9 @@
         ),
         h('div', { className: 'hero-text' },
           h('p', { className: 'kicker enter' }, 'Personal Blog'),
-          h('h1', { className: 'enter' }, '未命名'),
+          h('h1', { className: 'enter' }, '久留美'),
           h('p', { className: 'intro enter' },
-            '这里暂时还什么都没有，', h('em', null, '名字和内容'), '都还在路上。')
+            '这里是久留美，我的个人博客。', h('em', null, '读过的、写下的、做过的'), '，都会慢慢存进来。')
         )
       );
       var archFor = p.liquid ? 'liquid' : 'sakura';

@@ -51,7 +51,7 @@
       + '<h1>' + a.title.replace(/</g, '&lt;') + '</h1>'
       + '<div class="article-body">' + paras + '</div>'
       + '<a class="back" href="articles.html">← 返回文章列表</a>';
-    document.title = a.title + ' · CY520-1314 · 博客';
+    document.title = a.title + ' · 久留美';
   }
 
   window.BlogArticles = window.BlogArticles || {};

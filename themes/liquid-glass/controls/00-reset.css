@@ -1,5 +1,6 @@
 /* ── 00 · 基础重置（固定视口，禁止缩放） ── */
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 html { background: var(--paper); }
 html, body { width:100%; height:100%; overflow:hidden; overscroll-behavior:none; }
 body {
