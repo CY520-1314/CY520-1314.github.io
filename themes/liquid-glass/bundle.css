@@ -272,6 +272,7 @@ h1 {
   touch-action: pan-y; outline: none;
   -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent;
+  transition: height .42s var(--ease);
 }
 .arch-deck.is-ready { cursor: grab; touch-action: none; }
 .arch-deck.is-dragging { cursor: grabbing; }

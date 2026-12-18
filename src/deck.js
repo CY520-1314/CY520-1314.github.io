@@ -76,6 +76,9 @@
     if (index >= cards.length) index = cards.length - 1;
     parts = parts || findParts(deck);
 
+    /* 卡片高度平滑：换卡前锁定旧高，换卡后过渡到新高，避免下方内容跳动 */
+    var prevH = deck.getBoundingClientRect ? deck.getBoundingClientRect().height : 0;
+
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       removeClass(c, 'is-active');
@@ -85,6 +88,20 @@
       else if (i === index - 1) addClass(c, 'is-prev');
       else if (i === index + 1) addClass(c, 'is-next');
       c.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+    }
+
+    if (prevH > 0 && cards[index]) {
+      var wantH = cards[index].offsetHeight;
+      if (wantH > 0 && Math.abs(wantH - prevH) >= 1) {
+        deck.style.height = prevH + 'px';
+        void deck.offsetHeight; /* 强制回流，让浏览器先应用旧高 */
+        deck.style.height = wantH + 'px';
+        if (deck.__hTimer) clearTimeout(deck.__hTimer);
+        deck.__hTimer = setTimeout(function () {
+          deck.__hTimer = null;
+          deck.style.height = '';
+        }, 520); /* 略长于 .42s 过渡，结束后交还给内容自适应 */
+      }
     }
 
     if (parts.dots) {
