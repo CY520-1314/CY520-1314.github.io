@@ -1,4 +1,4 @@
-/* 生成四个静态页面（index / settings / tools / articles）。
+﻿/* 生成四个静态页面（index / settings / tools / articles）。
    页面自带：内联首屏关键样式（避免慢网纯文本）、双主题单文件样式包链接、
    静态回退内容（JS/WebGL 不可用时仍可读可导航）、React + 玻璃运行时脚本。
    改页面后运行：node scripts/build-pages.js
@@ -7,7 +7,7 @@ var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
 var CSS_V = '18';
-var JS_V = '20';
+var JS_V = '21';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -493,3 +493,4 @@ ${SCRIPTS}
   fs.writeFileSync(path.join(ROOT, p.id + '.html'), html);
   console.log(p.id + '.html', html.length, 'bytes');
 });
+
