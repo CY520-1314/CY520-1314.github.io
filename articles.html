@@ -10,7 +10,7 @@
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 html,body{background:#fbf3f6}
 html{font-size:calc(16px * var(--set-font,1))}
-body{position:fixed;top:0;left:0;font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;color:#33262f;line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em);touch-action:pan-y;-webkit-text-size-adjust:100%;zoom:var(--set-scale,1)}
+body{position:fixed;top:0;left:0;font-family:"JiuLiumei Serif","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-weight:400;font-synthesis:none;color:#33262f;line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em);touch-action:pan-y;-webkit-text-size-adjust:100%;zoom:var(--set-scale,1)}
 a{color:inherit;text-decoration:none;outline:none}
 img{max-width:100%}
 #root,.app{height:100%}
@@ -165,8 +165,9 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
 @media (prefers-reduced-motion: reduce){.loader-bars i{animation:none}.loader-bars .lb-red{transform:translateY(0)}.loader-bars .lb-blue{transform:translateY(28px)}}
 
 </style>
-<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=17" media="all">
-<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=17" media="not all">
+<link rel="preload" href="assets/fonts/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=18" media="all">
+<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=18" media="not all">
 <script>
 /* 首屏主题：液态玻璃暂时禁用，强制使用原生 sakura 主题 */
 (function () {
@@ -215,7 +216,6 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
   setTimeout(hide, 8000);
 })();
 </script>
-<div id="root">
   <div class="nav-wrap">
     <nav class="nav glass lq-surface" id="nav" role="navigation" aria-label="主导航">
       <span class="brand">久留美</span>
@@ -229,6 +229,7 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
     </div>
     <div class="navmask" id="navmask"></div>
   </div>
+<div id="root">
 <script>window.__PAGE_BODY__ = "  <div class=\"wrap settings\">\n    <h1>文章</h1>\n    <p class=\"page-desc\">这里记录站点搭建与访问统计的做法，每篇都带浏览量。</p>\n    <ul class=\"article-list\" id=\"article-list\"><li>正在加载文章…</li></ul>\n    <a class=\"back lq-btn\" href=\"index.html\" draggable=\"false\">← 返回首页</a>\n  </div>";</script>
   <div class="wrap settings">
     <h1>文章</h1>
@@ -273,7 +274,7 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
     return null;
   }
   document.addEventListener('click', function (e) {
-    if (document.documentElement.getAttribute('data-react') === '1') return;
+    
     var burger = findUp(e.target, 'burger');
     if (burger) {
       var nav = document.getElementById('nav');

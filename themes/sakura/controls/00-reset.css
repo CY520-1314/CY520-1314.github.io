@@ -6,7 +6,8 @@ html { scroll-behavior: smooth; background: var(--paper); }
 html, body { width:100%; height:100%; overflow:hidden; overscroll-behavior:none; }
 body {
   position: fixed; inset: 0;
-  font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  font-family: "JiuLiumei Serif", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  font-weight: 400; font-synthesis: none;
   background: transparent;
   color: var(--ink);
   line-height: var(--set-lh, 1.85);

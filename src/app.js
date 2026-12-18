@@ -40,62 +40,6 @@
     { id: 'nav-articles', label: '文章' }
   ];
 
-  /* ── 顶栏胶囊 + 展开菜单（玻璃面板为背景，菜单项为普通文字行） ── */
-  var Nav = R.createClass({
-    displayName: 'Nav',
-    getInitialState: function () { return { open: false }; },
-    toggle: function (force) {
-      var open = (typeof force === 'boolean') ? force : !this.state.open;
-      this.setState({ open: open });
-    },
-    handleBurger: function () { this.toggle(); },
-    handleMask: function () { this.toggle(false); },
-    render: function () {
-      var p = this.props, open = this.state.open;
-      var brand = (p.page === 'settings')
-        ? h('span', { className: 'brand brand-avatar' },
-            h('img', { src: 'avatar.jpg', alt: '我的头像', width: 38, height: 38 }))
-        : h('span', { className: 'brand' }, '久留美');
-      var burger = h('button', {
-        className: 'burger', id: 'burger', type: 'button',
-        'aria-label': '菜单', 'aria-expanded': open ? 'true' : 'false',
-        onClick: this.handleBurger
-      }, h('span', null), h('span', null), h('span', null));
-      if (!p.liquid) {
-        return h('div', { className: 'nav-wrap' },
-          h('nav', { className: 'nav glass lq-surface' + (open ? ' open' : ''), id: 'nav', role: 'navigation', 'aria-label': '主导航' },
-            brand,
-            burger
-          ),
-          h('div', { className: 'menu glass', id: 'menu' },
-            NAV_ITEMS.map(function (it) {
-              return h('a', {
-                key: it.id, href: NAV_MAP[it.id], draggable: false,
-                onClick: function () { this.toggle(false); }.bind(this)
-              }, it.label);
-            }, this)
-          ),
-          h('div', { className: 'navmask', id: 'navmask', onClick: this.handleMask })
-        );
-      }
-      return h('div', { className: 'nav-wrap' },
-        h('nav', { className: 'nav glass lq-surface' + (open ? ' open' : ''), id: 'nav', role: 'navigation', 'aria-label': '主导航' },
-          brand,
-          burger
-        ),
-        h('div', { className: 'menu glass', id: 'menu' },
-          NAV_ITEMS.map(function (it) {
-            return h('a', {
-              key: it.id, href: NAV_MAP[it.id], draggable: false,
-              onClick: function () { this.toggle(false); }.bind(this)
-            }, it.label);
-          }, this)
-        ),
-        h('div', { className: 'navmask', id: 'navmask', onClick: this.handleMask })
-      );
-    }
-  });
-
   /* ── 首页 ── */
   var ARCH_NATIVE = [
     { no: '02', title: '后端与托管', desc: '新主机服务器托管站点：PHP 8.4、SQLite 记录访问量、/api 提供统计与行情代理；GitHub Pages 同步保留，域名 github.xitide.top。' },
@@ -264,10 +208,7 @@
       } else {
         pageEl = h(HomePage, { theme: s.theme, dark: s.dark, liquid: liquid });
       }
-      return h('div', { className: 'app' },
-        h(Nav, { theme: s.theme, dark: s.dark, page: s.page, liquid: liquid }),
-        pageEl
-      );
+      return h('div', { className: 'app' }, pageEl);
     }
   });
 

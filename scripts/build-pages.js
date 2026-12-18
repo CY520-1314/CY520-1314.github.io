@@ -6,7 +6,7 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '17';
+var CSS_V = '18';
 var JS_V = '20';
 
 var CRITICAL = `
@@ -14,7 +14,7 @@ var CRITICAL = `
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 html,body{background:#fbf3f6}
 html{font-size:calc(16px * var(--set-font,1))}
-body{position:fixed;top:0;left:0;font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;color:#33262f;line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em);touch-action:pan-y;-webkit-text-size-adjust:100%;zoom:var(--set-scale,1)}
+body{position:fixed;top:0;left:0;font-family:"JiuLiumei Serif","Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-weight:400;font-synthesis:none;color:#33262f;line-height:var(--set-lh,1.85);letter-spacing:var(--set-ls,.02em);touch-action:pan-y;-webkit-text-size-adjust:100%;zoom:var(--set-scale,1)}
 a{color:inherit;text-decoration:none;outline:none}
 img{max-width:100%}
 #root,.app{height:100%}
@@ -387,7 +387,7 @@ var SCRIPTS = `
     return null;
   }
   document.addEventListener('click', function (e) {
-    if (document.documentElement.getAttribute('data-react') === '1') return;
+    
     var burger = findUp(e.target, 'burger');
     if (burger) {
       var nav = document.getElementById('nav');
@@ -430,6 +430,7 @@ PAGES.forEach(function (p) {
 <title>${p.title}</title>
 <style>${CRITICAL}
 </style>
+<link rel="preload" href="assets/fonts/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=${CSS_V}" media="all">
 <link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=${CSS_V}" media="not all">
 <script>
@@ -480,8 +481,8 @@ PAGES.forEach(function (p) {
   setTimeout(hide, 8000);
 })();
 </script>
-<div id="root">
 ${navBlock(p.id)}
+<div id="root">
 <script>window.__PAGE_BODY__ = ${JSON.stringify(p.body)};</script>
 ${p.body}
 </div>
