@@ -6,7 +6,7 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '18';
+var CSS_V = '19';
 var JS_V = '21';
 
 var CRITICAL = `
@@ -493,4 +493,5 @@ ${SCRIPTS}
   fs.writeFileSync(path.join(ROOT, p.id + '.html'), html);
   console.log(p.id + '.html', html.length, 'bytes');
 });
+
 

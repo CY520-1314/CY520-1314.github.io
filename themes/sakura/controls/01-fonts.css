@@ -1,26 +1,26 @@
 ﻿/* ── 00 · 字体：自带思源宋体静态字重（拉丁/中文同一字族），跨浏览器字重一致 ── */
 @font-face {
   font-family: "JiuLiumei Serif";
-  src: url("../assets/fonts/noto-serif-sc-400.woff2") format("woff2");
+  src: url("../../assets/fonts/noto-serif-sc-400.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "JiuLiumei Serif";
-  src: url("../assets/fonts/noto-serif-sc-500.woff2") format("woff2");
+  src: url("../../assets/fonts/noto-serif-sc-500.woff2") format("woff2");
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "JiuLiumei Serif";
-  src: url("../assets/fonts/noto-serif-sc-600.woff2") format("woff2");
+  src: url("../../assets/fonts/noto-serif-sc-600.woff2") format("woff2");
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "JiuLiumei Serif";
-  src: url("../assets/fonts/noto-serif-sc-700.woff2") format("woff2");
+  src: url("../../assets/fonts/noto-serif-sc-700.woff2") format("woff2");
   font-weight: 700; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "JiuLiumei Serif";
-  src: url("../assets/fonts/noto-serif-sc-800.woff2") format("woff2");
+  src: url("../../assets/fonts/noto-serif-sc-800.woff2") format("woff2");
   font-weight: 800; font-style: normal; font-display: swap;
 }
