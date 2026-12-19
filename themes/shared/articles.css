@@ -58,3 +58,5 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   transition: background .25s var(--ease), transform .25s var(--ease);
 }
 .img-lightbox .lb-close:hover { background: rgba(255, 255, 255, .3); transform: rotate(90deg); }
+article-back
+.article-back { animation: artRise .7s cubic-bezier(.22,1,.36,1) backwards; animation-delay: .5s; }

@@ -284,7 +284,7 @@
       + '<h1>' + esc(art.title) + '</h1>';
     if (art.excerpt) html += '<p class="page-desc">' + esc(art.excerpt) + '</p>';
     html += '<div class="article-body">' + renderBlocks(art.blocks) + '</div>'
-      + '<a class="back lq-btn" href="articles.html" draggable="false">← 返回文章列表</a>';
+      + '<a class="back lq-btn article-back" href="articles.html" draggable="false">← 返回文章列表</a>';
     container.innerHTML = html;
     document.title = art.title + ' · 久留美';
     bindLightbox(container);

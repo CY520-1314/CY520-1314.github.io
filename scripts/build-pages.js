@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '20';
-var JS_V = '22';
+var CSS_V = '22';
+var JS_V = '24';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -154,6 +154,14 @@ html[data-theme="sakura"] .arch{margin-top:.35rem}html[data-theme="sakura"] .arc
 html[data-theme="liquid-glass"] header{padding-top:4.9rem;padding-bottom:.4rem;gap:.8rem}html[data-theme="liquid-glass"] .portrait{width:64px;height:64px}html[data-theme="liquid-glass"] .kicker{font-size:.64rem;letter-spacing:.3em;margin-bottom:.35rem}html[data-theme="liquid-glass"] h1{font-size:1.7rem}html[data-theme="liquid-glass"] .intro{font-size:.82rem;margin-top:.35rem}
 html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-glass"] .arch-kicker{font-size:.6rem}html[data-theme="liquid-glass"] .arch-title{font-size:1.1rem;margin-bottom:.3rem}html[data-theme="liquid-glass"] .arch-card{padding:.3rem .65rem .4rem}html[data-theme="liquid-glass"] .arch-card h3{font-size:.82rem;margin-bottom:0}html[data-theme="liquid-glass"] .arch-card .arch-no{margin-bottom:0;font-size:.6rem}html[data-theme="liquid-glass"] .arch-card p{font-size:.68rem;line-height:1.4}html[data-theme="liquid-glass"] .glass-tag{font-size:.56rem;padding:0 .4rem}
 }
+.radius-ctl{gap:.5rem;align-items:center}
+.radius-label{font-size:.78rem;color:var(--ink-soft);letter-spacing:.04em}
+.radius-toggle{position:relative;width:52px;height:28px;flex:0 0 auto;padding:0;border-radius:999px;border:1px solid var(--rule,#e9d5dd);background:var(--glass,rgba(251,243,246,.52));cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;display:inline-block;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.radius-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.radius-thumb{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--accent,#a86a86);box-shadow:0 2px 6px rgba(0,0,0,.18);transition:left .32s var(--ease),border-radius .32s var(--ease)}
+.radius-toggle.is-sharp .radius-thumb{left:calc(100% - 24px);border-radius:3px}
+.radius-toggle.is-sharp{border-color:var(--accent,#a86a86);background:rgba(168,106,134,.16)}
+html[data-radius="sharp"] .arch-card,html[data-radius="sharp"] .portrait img,html[data-radius="sharp"] .brand-avatar img,html[data-radius="sharp"] .views-chart,html[data-radius="sharp"] .tool-quote,html[data-radius="sharp"] .tool-kline,html[data-radius="sharp"] .article-img,html[data-radius="sharp"] .article-video video,html[data-radius="sharp"] .article-body pre,html[data-radius="sharp"] .back,html[data-radius="sharp"] .index-item,html[data-radius="sharp"] .set-reset,html[data-radius="sharp"] .klt-btn,html[data-radius="sharp"] .tool-dir,html[data-radius="sharp"] .tool-search input{border-radius:0!important}
 /* 首屏加载遮罩：红蓝 K 线柱一上一下，四周毛玻璃模糊；资源就绪后淡出，不刷新 */
 .loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:transparent;-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s linear .45s}
 .loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
@@ -338,7 +346,6 @@ function articlesBody() {
 function articleBody() {
   return `  <div class="wrap settings article" id="article-page">
     <article id="article-root"></article>
-    <a class="back lq-btn" href="articles.html" draggable="false">← 返回文章列表</a>
   </div>`;
 }
 
