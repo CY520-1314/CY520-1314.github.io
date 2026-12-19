@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '22';
-var JS_V = '24';
+var CSS_V = '23';
+var JS_V = '25';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -349,6 +349,19 @@ function articleBody() {
   </div>`;
 }
 
+function notFoundBody() {
+  return `  <div class="wrap settings">
+    <h1>页面走丢了</h1>
+    <p class="page-desc">这个地址没有对应的页面，可能是链接写错了，或者页面被挪走了。(´･ω･\`)</p>
+    <p class="nf-links">
+      <a class="article-link" href="index.html">回到首页</a>
+      <a class="article-link" href="articles.html">看看文章</a>
+      <a class="article-link" href="tools.html">去工具页</a>
+    </p>
+    <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
+  </div>`;
+}
+
 function publishBody() {
   return `  <div class="wrap settings">
     <h1>发布文章</h1>
@@ -371,7 +384,8 @@ var PAGES = [
   { id: 'tools', title: '工具 · 久留美', body: toolsBody() },
   { id: 'articles', title: '文章 · 久留美', body: articlesBody() },
   { id: 'article', title: '文章 · 久留美', body: articleBody() },
-  { id: 'publish', title: '发布文章 · 久留美', body: publishBody() }
+  { id: 'publish', title: '发布文章 · 久留美', body: publishBody() },
+  { id: '404', title: '页面不存在 · 久留美', body: notFoundBody() }
 ];
 
 var SCRIPTS = `
