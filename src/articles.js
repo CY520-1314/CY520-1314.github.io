@@ -18,6 +18,10 @@
 
   var apiCache = null, apiCacheAt = 0, apiList = null;
 
+  function parseJSON(text) {
+    var t = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    try { return JSON.parse(t); } catch (e) { return null; }
+  }
   function apiBase() {
     if (window.BlogStats && window.BlogStats.apiBase != null) return window.BlogStats.apiBase;
     return '';
@@ -39,8 +43,7 @@
     xhr.timeout = 8000;
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
-      var d = null;
-      try { d = JSON.parse(xhr.responseText); } catch (e) {}
+      var d = parseJSON(xhr.responseText);
       if (xhr.status >= 200 && xhr.status < 300 && d && d.ok && d.posts) {
         apiList = d.posts; apiCacheAt = now; cb(null, d.posts);
       } else cb(new Error('list unavailable'));
@@ -58,8 +61,7 @@
     xhr.timeout = 8000;
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
-      var d = null;
-      try { d = JSON.parse(xhr.responseText); } catch (e) {}
+      var d = parseJSON(xhr.responseText);
       if (xhr.status >= 200 && xhr.status < 300 && d && d.ok && d.post) {
         if (!apiCache) apiCache = {};
         apiCache[id] = d.post; cb(null, d.post);

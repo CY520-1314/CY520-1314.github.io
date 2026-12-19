@@ -61,7 +61,7 @@
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
       var data = null;
-      try { data = JSON.parse(xhr.responseText); } catch (e) {}
+      try { data = JSON.parse(String(xhr.responseText || '').replace(/^\uFEFF/, '')); } catch (e) {}
       if (xhr.status >= 200 && xhr.status < 300 && data && data.ok) {
         cache = data;
         cacheAt = now;

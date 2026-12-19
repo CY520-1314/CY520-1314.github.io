@@ -12,6 +12,10 @@
     return n;
   }
   function apiBase() { return (window.BlogStats && window.BlogStats.apiBase != null) ? window.BlogStats.apiBase : ''; }
+  function parseJSON(text) {
+    var t = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    try { return JSON.parse(t); } catch (e) { return null; }
+  }
   function key() { try { return localStorage.getItem(KEY_STORE) || ''; } catch (e) { return ''; } }
   function setKey(v) { try { localStorage.setItem(KEY_STORE, v); } catch (e) {} }
 
@@ -115,7 +119,7 @@
       xhr.open('POST', apiBase() + '/api/posts.jpg?action=upload', true);
       xhr.setRequestHeader('X-Publish-Key', keyIn.value.trim());
       xhr.onload = function () {
-        var d = null; try { d = JSON.parse(xhr.responseText); } catch (e) {}
+        var d = parseJSON(xhr.responseText);
         if (xhr.status === 200 && d && d.ok) cb(d.url, d.kind);
         else alert((d && d.error) || ('上传失败 HTTP ' + xhr.status));
       };
@@ -136,7 +140,7 @@
       xhr.setRequestHeader('Content-Type', 'application/json');
       xhr.setRequestHeader('X-Publish-Key', keyIn.value.trim());
       xhr.onload = function () {
-        var d = null; try { d = JSON.parse(xhr.responseText); } catch (e) {}
+        var d = parseJSON(xhr.responseText);
         if (xhr.status === 200 && d && d.ok) {
           idIn.value = d.id;
           alert('已保存：' + d.id);
