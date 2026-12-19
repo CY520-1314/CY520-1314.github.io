@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '19';
-var JS_V = '21';
+var CSS_V = '20';
+var JS_V = '22';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -269,6 +269,11 @@ function toolsBody() {
             <span class="td-main"><span class="td-name">浏览量</span><span class="td-sub">全站访问统计与每日走势</span></span>
             <span class="td-go" aria-hidden="true">→</span>
           </button>
+          <a class="tool-dir" href="http://admin.xitide.top/" target="_blank" rel="noopener">
+            <span class="td-no">03</span>
+            <span class="td-main"><span class="td-name">AI 聚合站</span><span class="td-sub">多供应商模型聚合 · 自建密钥调用</span></span>
+            <span class="td-go" aria-hidden="true">→</span>
+          </a>
         </nav>
       </div>
     </div>
@@ -324,6 +329,7 @@ function articlesBody() {
   return `  <div class="wrap settings">
     <h1>文章</h1>
     <p class="page-desc">这里记录站点搭建与访问统计的做法，每篇都带浏览量。</p>
+    <p class="sub small" style="margin-top:.6rem"><a class="article-link" id="pub-link" href="publish.html">写文章</a></p>
     <ul class="article-list" id="article-list"><li>正在加载文章…</li></ul>
     <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
   </div>`;
@@ -332,6 +338,15 @@ function articlesBody() {
 function articleBody() {
   return `  <div class="wrap settings article" id="article-page">
     <article id="article-root"></article>
+    <a class="back lq-btn" href="articles.html" draggable="false">← 返回文章列表</a>
+  </div>`;
+}
+
+function publishBody() {
+  return `  <div class="wrap settings">
+    <h1>发布文章</h1>
+    <p class="page-desc">标题、摘要、正文块（段落 / 小标题 / 引用 / 代码 / 图片 / 视频）。保存需要发布密钥。</p>
+    <div id="pub-app"></div>
     <a class="back lq-btn" href="articles.html" draggable="false">← 返回文章列表</a>
   </div>`;
 }
@@ -348,7 +363,8 @@ var PAGES = [
   { id: 'settings', title: '设置 · 久留美', body: settingsBody() },
   { id: 'tools', title: '工具 · 久留美', body: toolsBody() },
   { id: 'articles', title: '文章 · 久留美', body: articlesBody() },
-  { id: 'article', title: '文章 · 久留美', body: articleBody() }
+  { id: 'article', title: '文章 · 久留美', body: articleBody() },
+  { id: 'publish', title: '发布文章 · 久留美', body: publishBody() }
 ];
 
 var SCRIPTS = `
@@ -366,6 +382,7 @@ var SCRIPTS = `
 <script src="src/articles.js?v=${JS_V}"></script>
 <script src="src/app.js?v=${JS_V}"></script>
 <script src="src/deck.js?v=${JS_V}"></script>
+<script src="src/publish.js?v=${JS_V}"></script>
 <script>
 /* 锁定缩放：拦掉双指手势与双击放大（老浏览器兜底） */
 (function () {

@@ -166,8 +166,8 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
 
 </style>
 <link rel="preload" href="assets/fonts/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
-<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=19" media="all">
-<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=19" media="not all">
+<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=20" media="all">
+<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=20" media="not all">
 <script>
 /* 首屏主题：液态玻璃暂时禁用，强制使用原生 sakura 主题 */
 (function () {
@@ -230,7 +230,7 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
     <div class="navmask" id="navmask"></div>
   </div>
 <div id="root">
-<script>window.__PAGE_BODY__ = "  <div class=\"wrap settings\">\n    <h1>工具</h1>\n    <p class=\"page-desc\">看股价、看 K 线、搜股票。数据由服务器代理公开行情接口，仅供参考。</p>\n    <div id=\"tool-home\">\n      <div class=\"tool-block\">\n        <h2>板块</h2>\n        <nav class=\"tool-dirs\" aria-label=\"工具板块\">\n          <button type=\"button\" class=\"tool-dir\" data-tool-view=\"stock\">\n            <span class=\"td-no\">01</span>\n            <span class=\"td-main\"><span class=\"td-name\">查股票</span><span class=\"td-sub\">指数快览 · 搜索 · 实时报价 · 日 / 周 / 月 K 线</span></span>\n            <span class=\"td-go\" aria-hidden=\"true\">→</span>\n          </button>\n          <button type=\"button\" class=\"tool-dir\" data-tool-view=\"views\">\n            <span class=\"td-no\">02</span>\n            <span class=\"td-main\"><span class=\"td-name\">浏览量</span><span class=\"td-sub\">全站访问统计与每日走势</span></span>\n            <span class=\"td-go\" aria-hidden=\"true\">→</span>\n          </button>\n        </nav>\n      </div>\n    </div>\n    <div id=\"tool-view-stock\" class=\"tool-view\" hidden>\n      <button type=\"button\" class=\"tool-back\" data-tool-back>← 返回板块</button>\n      <div class=\"tool-block\">\n        <h2>指数快览</h2>\n        <div class=\"tool-indexes\" id=\"tool-indexes\"></div>\n      </div>\n      <div class=\"tool-block\">\n        <h2>查股票</h2>\n        <form class=\"tool-search\" id=\"tool-search-form\" autocomplete=\"off\">\n          <input id=\"tool-search-input\" type=\"search\" placeholder=\"输入股票名称或代码，例如 贵州茅台 / 600519\" aria-label=\"搜索股票\">\n          <ul class=\"tool-suggestions\" id=\"tool-suggestions\"></ul>\n        </form>\n      </div>\n      <div class=\"tool-stock-head\">\n        <h2 class=\"tool-stock-title\" id=\"tool-quote-title\">贵州茅台</h2>\n      </div>\n      <div class=\"tool-block\">\n        <h2>实时报价</h2>\n        <div class=\"tool-quote\" id=\"tool-quote\"><p class=\"tool-empty\">正在加载报价…</p></div>\n      </div>\n      <div class=\"tool-block\">\n        <h2>K 线</h2>\n        <div class=\"klt-row\">\n          <button type=\"button\" class=\"klt-btn active\" data-klt=\"101\">日 K</button>\n          <button type=\"button\" class=\"klt-btn\" data-klt=\"102\">周 K</button>\n          <button type=\"button\" class=\"klt-btn\" data-klt=\"103\">月 K</button>\n        </div>\n        <div class=\"tool-kline\" id=\"tool-kline\"><p class=\"tool-empty\">正在加载 K 线…</p></div>\n      </div>\n    </div>\n    <div id=\"tool-view-views\" class=\"tool-view\" hidden>\n      <button type=\"button\" class=\"tool-back\" data-tool-back>← 返回板块</button>\n      <div class=\"tool-block\">\n        <h2>站点浏览量</h2>\n        <div class=\"views-summary\" id=\"views-summary\">\n          <div><span>累计浏览</span><b>—</b></div>\n          <div><span>今日浏览</span><b>—</b></div>\n          <div><span>今日访客</span><b>—</b></div>\n          <div><span>今日占比</span><b>—</b></div>\n        </div>\n        <div class=\"views-legend\"><span><i class=\"k-up\"></i>上涨日</span><span><i class=\"k-down\"></i>下跌日</span></div>\n        <div class=\"views-chart kline\" id=\"views-chart\"><p class=\"k-empty\">正在加载浏览量…</p></div>\n        <div class=\"views-table-wrap\" id=\"views-table\"></div>\n      </div>\n    </div>\n  </div>";</script>
+<script>window.__PAGE_BODY__ = "  <div class=\"wrap settings\">\n    <h1>工具</h1>\n    <p class=\"page-desc\">看股价、看 K 线、搜股票。数据由服务器代理公开行情接口，仅供参考。</p>\n    <div id=\"tool-home\">\n      <div class=\"tool-block\">\n        <h2>板块</h2>\n        <nav class=\"tool-dirs\" aria-label=\"工具板块\">\n          <button type=\"button\" class=\"tool-dir\" data-tool-view=\"stock\">\n            <span class=\"td-no\">01</span>\n            <span class=\"td-main\"><span class=\"td-name\">查股票</span><span class=\"td-sub\">指数快览 · 搜索 · 实时报价 · 日 / 周 / 月 K 线</span></span>\n            <span class=\"td-go\" aria-hidden=\"true\">→</span>\n          </button>\n          <button type=\"button\" class=\"tool-dir\" data-tool-view=\"views\">\n            <span class=\"td-no\">02</span>\n            <span class=\"td-main\"><span class=\"td-name\">浏览量</span><span class=\"td-sub\">全站访问统计与每日走势</span></span>\n            <span class=\"td-go\" aria-hidden=\"true\">→</span>\n          </button>\n          <a class=\"tool-dir\" href=\"http://admin.xitide.top/\" target=\"_blank\" rel=\"noopener\">\n            <span class=\"td-no\">03</span>\n            <span class=\"td-main\"><span class=\"td-name\">AI 聚合站</span><span class=\"td-sub\">多供应商模型聚合 · 自建密钥调用</span></span>\n            <span class=\"td-go\" aria-hidden=\"true\">→</span>\n          </a>\n        </nav>\n      </div>\n    </div>\n    <div id=\"tool-view-stock\" class=\"tool-view\" hidden>\n      <button type=\"button\" class=\"tool-back\" data-tool-back>← 返回板块</button>\n      <div class=\"tool-block\">\n        <h2>指数快览</h2>\n        <div class=\"tool-indexes\" id=\"tool-indexes\"></div>\n      </div>\n      <div class=\"tool-block\">\n        <h2>查股票</h2>\n        <form class=\"tool-search\" id=\"tool-search-form\" autocomplete=\"off\">\n          <input id=\"tool-search-input\" type=\"search\" placeholder=\"输入股票名称或代码，例如 贵州茅台 / 600519\" aria-label=\"搜索股票\">\n          <ul class=\"tool-suggestions\" id=\"tool-suggestions\"></ul>\n        </form>\n      </div>\n      <div class=\"tool-stock-head\">\n        <h2 class=\"tool-stock-title\" id=\"tool-quote-title\">贵州茅台</h2>\n      </div>\n      <div class=\"tool-block\">\n        <h2>实时报价</h2>\n        <div class=\"tool-quote\" id=\"tool-quote\"><p class=\"tool-empty\">正在加载报价…</p></div>\n      </div>\n      <div class=\"tool-block\">\n        <h2>K 线</h2>\n        <div class=\"klt-row\">\n          <button type=\"button\" class=\"klt-btn active\" data-klt=\"101\">日 K</button>\n          <button type=\"button\" class=\"klt-btn\" data-klt=\"102\">周 K</button>\n          <button type=\"button\" class=\"klt-btn\" data-klt=\"103\">月 K</button>\n        </div>\n        <div class=\"tool-kline\" id=\"tool-kline\"><p class=\"tool-empty\">正在加载 K 线…</p></div>\n      </div>\n    </div>\n    <div id=\"tool-view-views\" class=\"tool-view\" hidden>\n      <button type=\"button\" class=\"tool-back\" data-tool-back>← 返回板块</button>\n      <div class=\"tool-block\">\n        <h2>站点浏览量</h2>\n        <div class=\"views-summary\" id=\"views-summary\">\n          <div><span>累计浏览</span><b>—</b></div>\n          <div><span>今日浏览</span><b>—</b></div>\n          <div><span>今日访客</span><b>—</b></div>\n          <div><span>今日占比</span><b>—</b></div>\n        </div>\n        <div class=\"views-legend\"><span><i class=\"k-up\"></i>上涨日</span><span><i class=\"k-down\"></i>下跌日</span></div>\n        <div class=\"views-chart kline\" id=\"views-chart\"><p class=\"k-empty\">正在加载浏览量…</p></div>\n        <div class=\"views-table-wrap\" id=\"views-table\"></div>\n      </div>\n    </div>\n  </div>";</script>
   <div class="wrap settings">
     <h1>工具</h1>
     <p class="page-desc">看股价、看 K 线、搜股票。数据由服务器代理公开行情接口，仅供参考。</p>
@@ -248,6 +248,11 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
             <span class="td-main"><span class="td-name">浏览量</span><span class="td-sub">全站访问统计与每日走势</span></span>
             <span class="td-go" aria-hidden="true">→</span>
           </button>
+          <a class="tool-dir" href="http://admin.xitide.top/" target="_blank" rel="noopener">
+            <span class="td-no">03</span>
+            <span class="td-main"><span class="td-name">AI 聚合站</span><span class="td-sub">多供应商模型聚合 · 自建密钥调用</span></span>
+            <span class="td-go" aria-hidden="true">→</span>
+          </a>
         </nav>
       </div>
     </div>
@@ -299,20 +304,21 @@ html[data-theme="liquid-glass"] .arch{margin-top:.3rem}html[data-theme="liquid-g
   </div>
 </div>
 
-<script src="theme.js?v=21"></script>
+<script src="theme.js?v=22"></script>
 <script src="vendor/react/react.min.js"></script>
 <script src="vendor/react-dom/react-dom.min.js"></script>
-<script src="src/glass.js?v=21"></script>
-<script src="components/web/liquid-button.js?v=21"></script>
-<script src="src/settings.js?v=21"></script>
-<script src="src/content.js?v=21"></script>
-<script src="src/stats.js?v=21"></script>
-<script src="src/kline.js?v=21"></script>
-<script src="src/views.js?v=21"></script>
-<script src="src/tools.js?v=21"></script>
-<script src="src/articles.js?v=21"></script>
-<script src="src/app.js?v=21"></script>
-<script src="src/deck.js?v=21"></script>
+<script src="src/glass.js?v=22"></script>
+<script src="components/web/liquid-button.js?v=22"></script>
+<script src="src/settings.js?v=22"></script>
+<script src="src/content.js?v=22"></script>
+<script src="src/stats.js?v=22"></script>
+<script src="src/kline.js?v=22"></script>
+<script src="src/views.js?v=22"></script>
+<script src="src/tools.js?v=22"></script>
+<script src="src/articles.js?v=22"></script>
+<script src="src/app.js?v=22"></script>
+<script src="src/deck.js?v=22"></script>
+<script src="src/publish.js?v=22"></script>
 <script>
 /* 锁定缩放：拦掉双指手势与双击放大（老浏览器兜底） */
 (function () {
