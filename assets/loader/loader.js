@@ -55,6 +55,9 @@
       var el = list[i];
       if (!el || el.__rbDone) continue;
       if (el.children && el.children.length) continue;
+      /* 不要替换整页加载遮罩自己的文字，也不要嵌入在加载动画/灯箱内部 */
+      if (el.closest && el.closest('.loader, #loader, .rb-loader, .img-lightbox')) continue;
+      if (el.classList && (el.classList.contains('loader-text') || el.classList.contains('rb-loader'))) continue;
       if (!isLoaderText(el.textContent)) continue;
       el.__rbDone = 1;
       el.innerHTML = html();

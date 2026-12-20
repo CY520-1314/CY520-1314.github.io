@@ -7,7 +7,7 @@ var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
 var CSS_V = '25';
-var JS_V = '27';
+var JS_V = '28';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -390,7 +390,6 @@ var PAGES = [
 
 var SCRIPTS = `
 <script src="theme.js?v=${JS_V}"></script>
-<script src="assets/loader/loader.js?v=${JS_V}"></script>
 <script src="vendor/react/react.min.js"></script>
 <script src="vendor/react-dom/react-dom.min.js"></script>
 <script src="src/glass.js?v=${JS_V}"></script>
@@ -470,6 +469,7 @@ PAGES.forEach(function (p) {
 <style>${CRITICAL}
 </style>
 <link rel="preload" href="assets/fonts/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/loader/loader.js?v=${JS_V}"></script>
 <link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=${CSS_V}" media="all">
 <link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=${CSS_V}" media="not all">
 <script>
@@ -512,9 +512,11 @@ PAGES.forEach(function (p) {
       loader.setAttribute('aria-hidden', 'true');
       setTimeout(function () {
         if (loader.parentNode) loader.parentNode.removeChild(loader);
+        document.documentElement.classList.remove('page-loading');
       }, 700);
     }, wait);
   }
+  document.documentElement.classList.add('page-loading');
   if (document.readyState === 'complete') hide();
   else window.addEventListener('load', hide);
   setTimeout(hide, 8000);
