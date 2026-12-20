@@ -639,27 +639,31 @@ h1 {
 @keyframes artRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .anim-block, .article-back { animation: none; opacity: 1; } }
 
-/* 图片灯箱：FLIP 从缩略图位置放大 / 缩回；动画由 Web Animations 多关键帧驱动，只改 transform */
+/* 图片灯箱：动画只动 transform（合成层），从缩略图位置放大 / 缩回原位置 */
 html.lb-lock, html.lb-lock body { overflow: hidden; }
 .img-lightbox {
   position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0;
-  transition: opacity .2s linear;
   -webkit-tap-highlight-color: transparent;
 }
 .img-lightbox.is-open { pointer-events: auto; opacity: 1; }
 .img-lightbox .lb-backdrop {
-  position: absolute; inset: 0; background: rgba(18, 10, 16, .72);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  will-change: opacity;
+  position: absolute; inset: 0; background: rgba(18, 10, 16, .74);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+  opacity: 0; transition: opacity .3s cubic-bezier(.22,1,.36,1);
 }
+.img-lightbox.is-open .lb-backdrop { opacity: 1; }
 .img-lightbox .lb-stage { position: absolute; inset: 0; pointer-events: none; }
+.img-lightbox .lb-frame {
+  position: fixed; display: block; overflow: hidden; pointer-events: auto;
+  border-radius: 10px; background: #111;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .6);
+  transform-origin: 0 0; will-change: transform; backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
 .img-lightbox .lb-img {
-  position: fixed; display: block; max-width: none; max-height: none;
-  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .6); background: #111;
-  will-change: transform, border-radius; pointer-events: auto;
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  user-select: none; -webkit-user-select: none; pointer-events: auto;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  transform-origin: 0 0; user-select: none; -webkit-user-select: none;
-  cursor: zoom-out;
 }
 .img-lightbox .lb-close {
   position: absolute; top: 14px; right: 14px; z-index: 2; width: 42px; height: 42px;

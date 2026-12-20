@@ -128,30 +128,8 @@
     return html;
   }
 
-  /* 图片灯箱：从图片实际位置放大，关闭缩回原位置（FLIP + 多关键帧，GPU 变换） */
-  function easeSamples(n, ease) {
-    /* 用标准缓动曲线采样成多段关键帧，避免单段过渡的卡顿感 */
-    n = n || 16;
-    var out = [];
-    var x1 = ease[0], y1 = ease[1], x2 = ease[2], y2 = ease[3];
-    function bez(t, p1, p2) { var u = 1 - t; return u * u * u * 0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t; }
-    function solveX(t) {
-      var lo = 0, hi = 1;
-      for (var i = 0; i < 20; i++) {
-        var mid = (lo + hi) / 2;
-        if (bez(mid, x1, x2) < t) lo = mid; else hi = mid;
-      }
-      return (lo + hi) / 2;
-    }
-    for (var i = 0; i <= n; i++) {
-      var t = i / n;
-      var e = bez(solveX(t), y1, y2);
-      out.push({ t: t, e: e });
-    }
-    return out;
-  }
-  var LB_EASE = [0.22, 1, 0.36, 1];
-  var LB_SAMPLES = null;
+  /* 图片灯箱：只动 transform 的 GPU 合成动画（不重排、不重绘），从缩略图真实位置放大，关闭缩回原位 */
+  var lbState = null;
 
   function ensureLightbox() {
     var lb = document.getElementById('img-lightbox');
@@ -162,12 +140,13 @@
     lb.setAttribute('aria-hidden', 'true');
     lb.innerHTML = '<div class="lb-backdrop"></div>'
       + '<button class="lb-close" type="button" aria-label="关闭图片">×</button>'
-      + '<div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>';
+      + '<div class="lb-stage"><div class="lb-frame"><img class="lb-img" alt="" draggable="false" decoding="async"></div></div>';
     document.body.appendChild(lb);
     lb.querySelector('.lb-close').addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
-    /* 点空白区域（除图片本身与关闭按钮外的任意位置）都可以关闭 */
+    /* 点图片以外任意区域（上下左右空白）都可关闭 */
     lb.addEventListener('click', function (e) {
-      if (e.target && e.target.classList && e.target.classList.contains('lb-img')) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('.lb-frame')) return;
       closeLightbox();
     });
     document.addEventListener('keydown', function (e) {
@@ -176,113 +155,106 @@
     return lb;
   }
 
-  var lbState = null;
-
-  function lbCleanup(lb) {
+  function lbReset(lb) {
+    var frame = lb.querySelector('.lb-frame');
     var img = lb.querySelector('.lb-img');
-    img.getAnimations && img.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) {} });
+    if (frame) {
+      frame.getAnimations && frame.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      frame.style.transform = '';
+    }
     lb.classList.remove('is-open', 'is-closing');
     lb.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('lb-lock');
-    img.removeAttribute('src');
-    img.style.transform = '';
-    img.style.opacity = '';
-    img.style.borderRadius = '';
+    if (img) { img.removeAttribute('src'); img.style.transform = ''; }
   }
 
   function openLightbox(src, originEl, alt) {
     if (lbState && lbState.open) return;
     var lb = ensureLightbox();
+    var frame = lb.querySelector('.lb-frame');
     var img = lb.querySelector('.lb-img');
     var from = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
     var vw = window.innerWidth || document.documentElement.clientWidth;
     var vh = window.innerHeight || document.documentElement.clientHeight;
-    var nw = (originEl && originEl.naturalWidth) || img.naturalWidth || (from ? from.width : vw * .8);
-    var nh = (originEl && originEl.naturalHeight) || img.naturalHeight || (from ? from.height : vh * .6);
+    var nw = (originEl && originEl.naturalWidth) || (from ? from.width : vw * .8);
+    var nh = (originEl && originEl.naturalHeight) || (from ? from.height : vh * .6);
     var maxW = vw * .92, maxH = vh * .86;
     var ratio = Math.min(maxW / nw, maxH / nh);
     var tw = Math.max(60, nw * ratio), th = Math.max(60, nh * ratio);
-    var toRect = { left: (vw - tw) / 2, top: (vh - th) / 2, width: tw, height: th };
+    var to = { left: (vw - tw) / 2, top: (vh - th) / 2, width: tw, height: th };
     var start = from ? { left: from.left, top: from.top, width: from.width, height: from.height }
       : { left: vw / 2 - 1, top: vh / 2 - 1, width: 2, height: 2 };
-    lbState = { origin: originEl, start: start, to: toRect, open: true };
-    img.getAnimations && img.getAnimations().forEach(function (an) { try { an.cancel(); } catch (e) {} });
-    img.src = src;
+    var dx = start.left - to.left, dy = start.top - to.top;
+    var sx = start.width / to.width, sy = start.height / to.height;
+
+    /* 先取消旧动画，再定最终布局（只做一次布局），把起点写进 transform */
+    frame.getAnimations && frame.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) {} });
+    img.removeAttribute('src');
+    frame.style.left = to.left + 'px';
+    frame.style.top = to.top + 'px';
+    frame.style.width = to.width + 'px';
+    frame.style.height = to.height + 'px';
+    frame.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
     img.alt = alt || '';
-    /* 最终位置直接定好；动画只改 transform/opacity，走合成层不触发重排 */
-    img.style.left = toRect.left + 'px';
-    img.style.top = toRect.top + 'px';
-    img.style.width = toRect.width + 'px';
-    img.style.height = toRect.height + 'px';
-    img.style.transformOrigin = '0 0';
-    var dx = start.left - toRect.left, dy = start.top - toRect.top;
-    var sx = start.width / toRect.width, sy = start.height / toRect.height;
+    img.src = src;
+    lbState = { origin: originEl, start: start, to: to, open: true, closing: false };
     lb.classList.add('is-open');
     lb.classList.remove('is-closing');
     lb.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('lb-lock');
 
-    if (!LB_SAMPLES) LB_SAMPLES = easeSamples(16, LB_EASE);
-    var frames = [];
-    for (var i = 0; i < LB_SAMPLES.length; i++) {
-      var s = LB_SAMPLES[i];
-      var k = s.e;
-      var tx = dx * (1 - k), ty = dy * (1 - k);
-      var scx = sx + (1 - sx) * k, scy = sy + (1 - sy) * k;
-      var rad = 10 + (4 - 10) * k;
-      frames.push({ offset: s.t, transform: 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + scx.toFixed(4) + ',' + scy.toFixed(4) + ')', borderRadius: rad.toFixed(1) + 'px' });
+    var started = false;
+    function begin() {
+      if (started || !lbState || !lbState.open || lbState.closing) return;
+      started = true;
+      var anim;
+      try {
+        anim = frame.animate([
+          { transform: 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' },
+          { transform: 'translate3d(0,0,0) scale(1,1)' }
+        ], { duration: 360, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
+      } catch (e) { frame.style.transform = 'translate3d(0,0,0) scale(1,1)'; return; }
+      anim.onfinish = function () {
+        if (lbState && lbState.open && !lbState.closing) frame.style.transform = 'translate3d(0,0,0) scale(1,1)';
+        try { anim.cancel(); } catch (e) {}
+      };
     }
-    frames.push({ offset: 1, transform: 'translate3d(0,0,0) scale(1,1)', borderRadius: '4px' });
-    try {
-      var a = img.animate(frames, { duration: 380, easing: 'linear', fill: 'both' });
-      a.onfinish = function () { try { if (lbState && lbState.open) { img.style.transform = ''; img.style.borderRadius = '4px'; a.cancel(); } } catch (e) {} };
-    } catch (e) { img.style.transition = 'transform .38s cubic-bezier(.22,1,.36,1)'; img.style.transform = ''; }
-    var bd = lb.querySelector('.lb-backdrop');
-    if (bd && bd.animate) {
-      try { bd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }); } catch (e) {}
-    }
+    /* 等图片解码完成再放大，避免第一帧空白/跳动；超时兜底 */
+    var fired = false;
+    function once() { if (fired) return; fired = true; begin(); }
+    if (img.decode) {
+      img.decode().then(once, once);
+      setTimeout(once, 120);
+    } else if (img.complete) { once(); }
+    else { img.onload = once; img.onerror = once; setTimeout(once, 120); }
   }
 
   function closeLightbox() {
     var lb = document.getElementById('img-lightbox');
     if (!lb || !lb.classList.contains('is-open') || !lbState) return;
     if (lbState.closing) return;
-    var img = lb.querySelector('.lb-img');
+    var frame = lb.querySelector('.lb-frame');
     var st = lbState;
-    var origin = st.origin;
-    var to = st.to;
-    var from = st.start;
-    if (!origin || !origin.getBoundingClientRect) { lbCleanup(lb); lbState = null; return; }
-    var cur = origin.getBoundingClientRect();
-    var dx = cur.left - to.left, dy = cur.top - to.top;
-    var sx = cur.width / to.width, sy = cur.height / to.height;
     st.closing = true;
     lb.classList.add('is-closing');
-
-    if (!LB_SAMPLES) LB_SAMPLES = easeSamples(16, LB_EASE);
-    var frames = [];
-    for (var i = 0; i < LB_SAMPLES.length; i++) {
-      var s = LB_SAMPLES[i];
-      var k = s.e;
-      var tx = dx * k, ty = dy * k;
-      var scx = 1 + (sx - 1) * k, scy = 1 + (sy - 1) * k;
-      var rad = 4 + (10 - 4) * k;
-      frames.push({ offset: s.t, transform: 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + scx.toFixed(4) + ',' + scy.toFixed(4) + ')', borderRadius: rad.toFixed(1) + 'px' });
-    }
-    frames.push({ offset: 1, transform: 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')', borderRadius: '10px' });
-    var done = function () { lbCleanup(lb); lbState = null; };
+    var origin = st.origin;
+    if (!origin || !origin.getBoundingClientRect) { lbReset(lb); lbState = null; return; }
+    var cur = origin.getBoundingClientRect();
+    var dx = cur.left - st.to.left, dy = cur.top - st.to.top;
+    var sx = cur.width / st.to.width, sy = cur.height / st.to.height;
+    var done = function () {
+      if (lbState !== st) return;
+      lbReset(lb);
+      lbState = null;
+    };
     try {
-      var a = img.animate(frames, { duration: 320, easing: 'linear', fill: 'both' });
-      a.onfinish = done;
-      setTimeout(function () { if (lbState === st && st.closing) done(); }, 420);
+      var anim = frame.animate([
+        { transform: 'translate3d(0,0,0) scale(1,1)' },
+        { transform: 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')' }
+      ], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
+      anim.onfinish = done;
+      setTimeout(done, 380);
     } catch (e) { done(); }
-    var bd = lb.querySelector('.lb-backdrop');
-    if (bd && bd.animate) {
-      try {
-        var curOp = parseFloat(getComputedStyle(bd).opacity) || 1;
-        bd.animate([{ opacity: curOp }, { opacity: 0 }], { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
-      } catch (e) {}
-    }
   }
 
   function bindLightbox(root) {
