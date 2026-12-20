@@ -161,10 +161,13 @@
     if (frame) {
       frame.getAnimations && frame.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) {} });
       frame.style.transform = '';
+      frame.style.transition = '';
     }
     lb.classList.remove('is-open', 'is-closing');
     lb.setAttribute('aria-hidden', 'true');
+    /* 解除滚动锁定：html 和 body 的 class 都清掉，避免 iOS/WebView 残留锁 */
     document.documentElement.classList.remove('lb-lock');
+    if (document.body) document.body.classList.remove('lb-lock');
     if (img) { img.removeAttribute('src'); img.style.transform = ''; }
   }
 
@@ -202,6 +205,15 @@
     lb.classList.remove('is-closing');
     lb.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('lb-lock');
+    if (document.body) document.body.classList.add('lb-lock');
+    /* 兜底：极端情况下动画中断也不会把页面锁死 */
+    if (lbState.__safety) clearTimeout(lbState.__safety);
+    lbState.__safety = setTimeout(function () {
+      if (lbState && lbState.open && !lbState.closing) {
+        document.documentElement.classList.remove('lb-lock');
+        if (document.body) document.body.classList.remove('lb-lock');
+      }
+    }, 30000);
 
     var started = false;
     function begin() {
@@ -245,7 +257,7 @@
     st.closing = true;
     lb.classList.add('is-closing');
     var origin = st.origin;
-    if (!origin || !origin.getBoundingClientRect) { lbReset(lb); lbState = null; return; }
+    if (!origin || !origin.getBoundingClientRect) { lbReset(lb); lbState = null; document.documentElement.classList.remove('lb-lock'); if (document.body) document.body.classList.remove('lb-lock'); return; }
     var cur = origin.getBoundingClientRect();
     var dx = cur.left - st.to.left, dy = cur.top - st.to.top;
     var sx = cur.width / st.to.width, sy = cur.height / st.to.height;
