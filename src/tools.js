@@ -157,7 +157,10 @@
   function loadQuote() {
     if (!state.code) return;
     var box = $('#tool-quote');
-    if (box) box.setAttribute('data-loading', '1');
+    if (box) {
+      box.setAttribute('data-loading', '1');
+      if (window.SiteLoader && !box.__hasQuote) box.innerHTML = '<div class="rb-loader-host is-block">' + SiteLoader.html() + '</div>';
+    }
     loadJSON(api('quote', { code: state.code, t: Date.now() }), function (d) {
       if (box) box.removeAttribute('data-loading');
       if (!d || !d.ok || !d.quote) {
@@ -166,6 +169,7 @@
       }
       var q = d.quote;
       state.lastQuote = q;
+      if (box) box.__hasQuote = 1;
       renderQuote(box, q);
     });
   }
@@ -204,6 +208,7 @@
     if (!state.code) return;
     var box = $('#tool-kline');
     if (!box) return;
+    if (window.SiteLoader) box.innerHTML = '<div class="rb-loader-host is-block">' + SiteLoader.html() + '</div>';
     loadJSON(api('kline', { code: state.code, klt: state.klt, lmt: 60, t: Date.now() }), function (d) {
       if (!d || !d.ok || !d.klines || !d.klines.length) {
         box.innerHTML = '<p class="tool-empty">K 线暂时取不到，请稍后再试。</p>';

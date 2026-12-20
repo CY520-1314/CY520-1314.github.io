@@ -116,7 +116,7 @@
           h('span', null, h('i', { className: 'k-down' }), '下跌日')
         ),
         h('div', { className: 'views-chart kline enter', id: 'views-chart' },
-          h('p', { className: 'k-empty' }, '正在加载浏览量…')
+          h('p', { className: 'k-empty rb-loader-host' }, '正在加载')
         ),
         h('div', { className: 'views-table-wrap enter', id: 'views-table' })
       );

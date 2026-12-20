@@ -6,8 +6,8 @@
 var fs = require('fs');
 var path = require('path');
 var ROOT = path.join(__dirname, '..');
-var CSS_V = '24';
-var JS_V = '26';
+var CSS_V = '25';
+var JS_V = '27';
 
 var CRITICAL = `
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -244,7 +244,7 @@ function homeBody() {
         <div><span>今日占比</span><b>—</b></div>
       </div>
       <div class="views-legend"><span><i class="k-up"></i>上涨日</span><span><i class="k-down"></i>下跌日</span></div>
-      <div class="views-chart kline enter" id="views-chart"><p class="k-empty">正在加载浏览量…</p></div>
+      <div class="views-chart kline enter" id="views-chart"><p class="k-empty rb-loader-host">正在加载</p></div>
       <div class="views-table-wrap enter" id="views-table"></div>
     </section>
   </div>`;
@@ -303,7 +303,7 @@ function toolsBody() {
       </div>
       <div class="tool-block">
         <h2>实时报价</h2>
-        <div class="tool-quote" id="tool-quote"><p class="tool-empty">正在加载报价…</p></div>
+        <div class="tool-quote" id="tool-quote"><p class="tool-empty rb-loader-host">正在加载</p></div>
       </div>
       <div class="tool-block">
         <h2>K 线</h2>
@@ -312,7 +312,7 @@ function toolsBody() {
           <button type="button" class="klt-btn" data-klt="102">周 K</button>
           <button type="button" class="klt-btn" data-klt="103">月 K</button>
         </div>
-        <div class="tool-kline" id="tool-kline"><p class="tool-empty">正在加载 K 线…</p></div>
+        <div class="tool-kline" id="tool-kline"><p class="tool-empty rb-loader-host">正在加载</p></div>
       </div>
     </div>
     <div id="tool-view-views" class="tool-view" hidden>
@@ -326,7 +326,7 @@ function toolsBody() {
           <div><span>今日占比</span><b>—</b></div>
         </div>
         <div class="views-legend"><span><i class="k-up"></i>上涨日</span><span><i class="k-down"></i>下跌日</span></div>
-        <div class="views-chart kline" id="views-chart"><p class="k-empty">正在加载浏览量…</p></div>
+        <div class="views-chart kline" id="views-chart"><p class="k-empty rb-loader-host">正在加载</p></div>
         <div class="views-table-wrap" id="views-table"></div>
       </div>
     </div>
@@ -338,7 +338,7 @@ function articlesBody() {
     <h1>文章</h1>
     <p class="page-desc">这里记录站点搭建与访问统计的做法，每篇都带浏览量。</p>
     <p class="sub small" style="margin-top:.6rem"><a class="article-link" id="pub-link" href="publish.html">写文章</a></p>
-    <ul class="article-list" id="article-list"><li>正在加载文章…</li></ul>
+    <ul class="article-list" id="article-list"><li class="rb-loader-host">正在加载</li></ul>
     <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
   </div>`;
 }
@@ -390,6 +390,7 @@ var PAGES = [
 
 var SCRIPTS = `
 <script src="theme.js?v=${JS_V}"></script>
+<script src="assets/loader/loader.js?v=${JS_V}"></script>
 <script src="vendor/react/react.min.js"></script>
 <script src="vendor/react-dom/react-dom.min.js"></script>
 <script src="src/glass.js?v=${JS_V}"></script>

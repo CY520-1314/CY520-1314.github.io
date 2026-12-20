@@ -174,8 +174,8 @@ html[data-radius="sharp"] .arch-card,html[data-radius="sharp"] .portrait img,htm
 
 </style>
 <link rel="preload" href="assets/fonts/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
-<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=24" media="all">
-<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=24" media="not all">
+<link id="theme-sakura" rel="stylesheet" href="themes/sakura/bundle.css?v=25" media="all">
+<link id="theme-liquid-glass" rel="stylesheet" href="themes/liquid-glass/bundle.css?v=25" media="not all">
 <script>
 /* 首屏主题：液态玻璃暂时禁用，强制使用原生 sakura 主题 */
 (function () {
@@ -238,7 +238,7 @@ html[data-radius="sharp"] .arch-card,html[data-radius="sharp"] .portrait img,htm
     <div class="navmask" id="navmask"></div>
   </div>
 <div id="root">
-<script>window.__PAGE_BODY__ = "  <div class=\"wrap\" id=\"top\">\n    <header>\n      <figure class=\"portrait enter\"><img src=\"avatar.jpg\" alt=\"我的头像\" width=\"112\" height=\"112\"></figure>\n      <div class=\"hero-text\">\n        <p class=\"kicker enter\">Personal Blog</p>\n        <h1 class=\"enter\">久留美</h1>\n        <p class=\"intro enter\">这里是久留美，我的个人博客。<em>读过的、写下的、做过的</em>，都会慢慢存进来。</p>\n      </div>\n    </header>\n    <section class=\"arch\" aria-labelledby=\"arch-title\">\n      <p class=\"arch-kicker enter\">Site Map</p>\n      <h2 class=\"arch-title enter\" id=\"arch-title\">博客架构</h2>\n      <div class=\"arch-deck enter\" data-for=\"sakura\" tabindex=\"0\" role=\"group\" aria-label=\"博客架构\">\n        <article class=\"arch-card\" aria-hidden=\"false\"><span class=\"arch-no\">02</span><h3>后端与托管</h3><p>新主机服务器托管站点：PHP 8.4、SQLite 记录访问量、/api 提供统计与行情代理；GitHub Pages 同步保留，域名 github.xitide.top。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><span class=\"arch-no\">01</span><h3>前端与渲染</h3><p>由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><span class=\"arch-no\">03</span><h3>主题与构建</h3><p>theme.js 负责主题样式开关；Node 脚本打包 CSS、生成页面与首屏关键样式；设置页可调模糊、亮度、宽度与缩放。</p></article>\n      </div>\n      <nav class=\"arch-dots enter\" data-for=\"sakura\" aria-label=\"卡片指示器\">\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"0\" aria-label=\"第 1 张卡片\" aria-current=\"true\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"1\" aria-label=\"第 2 张卡片\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"2\" aria-label=\"第 3 张卡片\"></button>\n      </nav>\n      <p class=\"arch-hint enter\" data-for=\"sakura\">上下轻扫或按键换卡</p>\n      <div class=\"arch-deck enter\" data-for=\"liquid\" tabindex=\"0\" role=\"group\" aria-label=\"博客架构\">\n        <article class=\"arch-card\" aria-hidden=\"false\"><div class=\"arch-head\"><span class=\"arch-no\">02</span><h3>后端与托管</h3><span class=\"glass-tag\">玻璃UI</span></div><p>服务器跑 PHP 与 SQLite：访问记录、文章浏览量、K 线统计都由服务器保存；/api 代理行情接口；GitHub Pages 作为备用入口。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><div class=\"arch-head\"><span class=\"arch-no\">01</span><h3>前端与渲染</h3></div><p>同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><div class=\"arch-head\"><span class=\"arch-no\">03</span><h3>主题与构建</h3><span class=\"glass-tag\">玻璃UI</span></div><p>theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置面板由设置模块统一控制模糊、透明、缩放等参数。</p></article>\n      </div>\n      <nav class=\"arch-dots enter\" data-for=\"liquid\" aria-label=\"卡片指示器\">\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"0\" aria-label=\"第 1 张卡片\" aria-current=\"true\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"1\" aria-label=\"第 2 张卡片\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"2\" aria-label=\"第 3 张卡片\"></button>\n      </nav>\n      <p class=\"arch-hint enter\" data-for=\"liquid\">上下轻扫或按键换卡</p>\n    </section>\n    <section class=\"views\" aria-labelledby=\"views-title\">\n      <p class=\"views-kicker enter\">Site Views</p>\n      <h2 class=\"views-title enter\" id=\"views-title\">站点浏览量</h2>\n      <div class=\"views-summary enter\" id=\"views-summary\">\n        <div><span>累计浏览</span><b>—</b></div>\n        <div><span>今日浏览</span><b>—</b></div>\n        <div><span>今日访客</span><b>—</b></div>\n        <div><span>今日占比</span><b>—</b></div>\n      </div>\n      <div class=\"views-legend\"><span><i class=\"k-up\"></i>上涨日</span><span><i class=\"k-down\"></i>下跌日</span></div>\n      <div class=\"views-chart kline enter\" id=\"views-chart\"><p class=\"k-empty\">正在加载浏览量…</p></div>\n      <div class=\"views-table-wrap enter\" id=\"views-table\"></div>\n    </section>\n  </div>";</script>
+<script>window.__PAGE_BODY__ = "  <div class=\"wrap\" id=\"top\">\n    <header>\n      <figure class=\"portrait enter\"><img src=\"avatar.jpg\" alt=\"我的头像\" width=\"112\" height=\"112\"></figure>\n      <div class=\"hero-text\">\n        <p class=\"kicker enter\">Personal Blog</p>\n        <h1 class=\"enter\">久留美</h1>\n        <p class=\"intro enter\">这里是久留美，我的个人博客。<em>读过的、写下的、做过的</em>，都会慢慢存进来。</p>\n      </div>\n    </header>\n    <section class=\"arch\" aria-labelledby=\"arch-title\">\n      <p class=\"arch-kicker enter\">Site Map</p>\n      <h2 class=\"arch-title enter\" id=\"arch-title\">博客架构</h2>\n      <div class=\"arch-deck enter\" data-for=\"sakura\" tabindex=\"0\" role=\"group\" aria-label=\"博客架构\">\n        <article class=\"arch-card\" aria-hidden=\"false\"><span class=\"arch-no\">02</span><h3>后端与托管</h3><p>新主机服务器托管站点：PHP 8.4、SQLite 记录访问量、/api 提供统计与行情代理；GitHub Pages 同步保留，域名 github.xitide.top。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><span class=\"arch-no\">01</span><h3>前端与渲染</h3><p>由 HTML、CSS、JavaScript 写成，React 15.6.2 用 ES5 渲染界面；静态 HTML 先给出首屏，再由 React 接管交互，不经过框架构建。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><span class=\"arch-no\">03</span><h3>主题与构建</h3><p>theme.js 负责主题样式开关；Node 脚本打包 CSS、生成页面与首屏关键样式；设置页可调模糊、亮度、宽度与缩放。</p></article>\n      </div>\n      <nav class=\"arch-dots enter\" data-for=\"sakura\" aria-label=\"卡片指示器\">\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"0\" aria-label=\"第 1 张卡片\" aria-current=\"true\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"1\" aria-label=\"第 2 张卡片\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"2\" aria-label=\"第 3 张卡片\"></button>\n      </nav>\n      <p class=\"arch-hint enter\" data-for=\"sakura\">上下轻扫或按键换卡</p>\n      <div class=\"arch-deck enter\" data-for=\"liquid\" tabindex=\"0\" role=\"group\" aria-label=\"博客架构\">\n        <article class=\"arch-card\" aria-hidden=\"false\"><div class=\"arch-head\"><span class=\"arch-no\">02</span><h3>后端与托管</h3><span class=\"glass-tag\">玻璃UI</span></div><p>服务器跑 PHP 与 SQLite：访问记录、文章浏览量、K 线统计都由服务器保存；/api 代理行情接口；GitHub Pages 作为备用入口。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><div class=\"arch-head\"><span class=\"arch-no\">01</span><h3>前端与渲染</h3></div><p>同样由 HTML、CSS、JavaScript 与 React 15.6.2 写成；导航栏与展开菜单使用 .glass 表面样式，首页卡片是带 backdrop-filter 的玻璃卡片。</p></article>\n        <article class=\"arch-card\" aria-hidden=\"true\"><div class=\"arch-head\"><span class=\"arch-no\">03</span><h3>主题与构建</h3><span class=\"glass-tag\">玻璃UI</span></div><p>theme.js 切换主题；Node 脚本打包 CSS、生成页面；设置面板由设置模块统一控制模糊、透明、缩放等参数。</p></article>\n      </div>\n      <nav class=\"arch-dots enter\" data-for=\"liquid\" aria-label=\"卡片指示器\">\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"0\" aria-label=\"第 1 张卡片\" aria-current=\"true\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"1\" aria-label=\"第 2 张卡片\"></button>\n        <button type=\"button\" class=\"arch-dot\" data-arch-to=\"2\" aria-label=\"第 3 张卡片\"></button>\n      </nav>\n      <p class=\"arch-hint enter\" data-for=\"liquid\">上下轻扫或按键换卡</p>\n    </section>\n    <section class=\"views\" aria-labelledby=\"views-title\">\n      <p class=\"views-kicker enter\">Site Views</p>\n      <h2 class=\"views-title enter\" id=\"views-title\">站点浏览量</h2>\n      <div class=\"views-summary enter\" id=\"views-summary\">\n        <div><span>累计浏览</span><b>—</b></div>\n        <div><span>今日浏览</span><b>—</b></div>\n        <div><span>今日访客</span><b>—</b></div>\n        <div><span>今日占比</span><b>—</b></div>\n      </div>\n      <div class=\"views-legend\"><span><i class=\"k-up\"></i>上涨日</span><span><i class=\"k-down\"></i>下跌日</span></div>\n      <div class=\"views-chart kline enter\" id=\"views-chart\"><p class=\"k-empty rb-loader-host\">正在加载</p></div>\n      <div class=\"views-table-wrap enter\" id=\"views-table\"></div>\n    </section>\n  </div>";</script>
   <div class="wrap" id="top">
     <header>
       <figure class="portrait enter"><img src="avatar.jpg" alt="我的头像" width="112" height="112"></figure>
@@ -284,27 +284,28 @@ html[data-radius="sharp"] .arch-card,html[data-radius="sharp"] .portrait img,htm
         <div><span>今日占比</span><b>—</b></div>
       </div>
       <div class="views-legend"><span><i class="k-up"></i>上涨日</span><span><i class="k-down"></i>下跌日</span></div>
-      <div class="views-chart kline enter" id="views-chart"><p class="k-empty">正在加载浏览量…</p></div>
+      <div class="views-chart kline enter" id="views-chart"><p class="k-empty rb-loader-host">正在加载</p></div>
       <div class="views-table-wrap enter" id="views-table"></div>
     </section>
   </div>
 </div>
 
-<script src="theme.js?v=26"></script>
+<script src="theme.js?v=27"></script>
+<script src="assets/loader/loader.js?v=27"></script>
 <script src="vendor/react/react.min.js"></script>
 <script src="vendor/react-dom/react-dom.min.js"></script>
-<script src="src/glass.js?v=26"></script>
-<script src="components/web/liquid-button.js?v=26"></script>
-<script src="src/settings.js?v=26"></script>
-<script src="src/content.js?v=26"></script>
-<script src="src/stats.js?v=26"></script>
-<script src="src/kline.js?v=26"></script>
-<script src="src/views.js?v=26"></script>
-<script src="src/tools.js?v=26"></script>
-<script src="src/articles.js?v=26"></script>
-<script src="src/app.js?v=26"></script>
-<script src="src/deck.js?v=26"></script>
-<script src="src/publish.js?v=26"></script>
+<script src="src/glass.js?v=27"></script>
+<script src="components/web/liquid-button.js?v=27"></script>
+<script src="src/settings.js?v=27"></script>
+<script src="src/content.js?v=27"></script>
+<script src="src/stats.js?v=27"></script>
+<script src="src/kline.js?v=27"></script>
+<script src="src/views.js?v=27"></script>
+<script src="src/tools.js?v=27"></script>
+<script src="src/articles.js?v=27"></script>
+<script src="src/app.js?v=27"></script>
+<script src="src/deck.js?v=27"></script>
+<script src="src/publish.js?v=27"></script>
 <script>
 /* 锁定缩放：拦掉双指手势与双击放大（老浏览器兜底） */
 (function () {

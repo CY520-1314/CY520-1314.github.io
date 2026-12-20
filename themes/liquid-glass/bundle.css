@@ -900,6 +900,8 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   opacity: 0; transition: opacity .3s cubic-bezier(.22,1,.36,1);
 }
 .img-lightbox.is-open .lb-backdrop { opacity: 1; }
+.img-lightbox.is-closing .lb-backdrop { opacity: 0; transition: opacity .18s ease-out; }
+.img-lightbox.is-closing { pointer-events: none; }
 .img-lightbox .lb-stage { position: absolute; inset: 0; pointer-events: none; }
 .img-lightbox .lb-frame {
   position: fixed; display: block; overflow: hidden; pointer-events: auto;
