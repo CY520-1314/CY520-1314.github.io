@@ -91,7 +91,7 @@
       var nowInput = $('#tool-search-input');
       var nowQ = nowInput ? nowInput.value.trim() : '';
       if (nowQ !== q) return;
-      /* 免费主机偶发失败/空响应：自动重试一次再报空 */
+      /* 主机偶发失败/空响应：自动重试一次再报空 */
       if (!d || !d.ok || !d.items || !d.items.length) {
         if (list.getAttribute('data-retry') !== q) {
           list.setAttribute('data-retry', q);

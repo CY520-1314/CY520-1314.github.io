@@ -31,14 +31,14 @@
       id: 'build-blog',
       title: '这个博客是怎么搭起来的',
       date: '2026-12-16',
-      excerpt: '从静态页面、React 15 到免费主机，一共改了几版。',
+      excerpt: '从静态页面、React 15 到主机托管，一共改了几版。',
       blocks: [
         { type: 'p', text: '最初这里只有一张首页。后来页面拆成四个：首页、文章、工具、设置，导航共用一套 (๑•̀ㅂ•́)و✧' },
         { type: 'image', url: 'assets/images/blog-home.jpg', caption: '首页 · 纸墨风与粉发色系' },
         { type: 'h2', text: '前端是怎么写的' },
         { type: 'p', text: '前端用 HTML、CSS、JavaScript 写，React 15.6.2 只负责把静态首屏接管成可交互的界面，不经过打包器。主题分原生和液态玻璃两套，颜色和控件都收在主题文件夹里，切换的时候直接去对应目录取。' },
         { type: 'h2', text: '托管与统计' },
-        { type: 'p', text: '站点现在放在免费主机上，根目录 /htdocs；GitHub Pages 保留了另一份，域名是 github.xitide.top。浏览量由服务器记录：每次打开页面，前端把访问记录发到服务器上的统计接口，数据存在服务器本地。' },
+        { type: 'p', text: '站点现在放在主机上，根目录 /htdocs；GitHub Pages 保留了另一份，域名是 github.xitide.top。浏览量由服务器记录：每次打开页面，前端把访问记录发到服务器上的统计接口，数据存在服务器本地。' },
         { type: 'image', url: 'assets/images/blog-arch.jpg', caption: '首页的博客架构堆叠卡片' },
         { type: 'p', text: '文章系统也升级了：正文按块渲染，支持段落、小标题、引用、代码、图片和视频；点图片会从缩略图的位置放大到全屏，再点一下缩回原来的位置，像变魔术一样 (✧ω✧)。' },
         { type: 'quote', text: '慢慢搭，慢慢写，这里会越来越像自己。' }
