@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>页面不存在 · 久留美</title>
+<script>
+(function () {
+  try {
+    var seg = location.pathname.split('/');
+    if (seg.length > 2) {
+      location.replace('/404.html?from=' + encodeURIComponent(location.pathname + location.search));
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -241,16 +251,16 @@ html[data-radius="sharp"] .arch-card,html[data-radius="sharp"] .portrait img,htm
     <div class="navmask" id="navmask"></div>
   </div>
 <div id="root">
-<script>window.__PAGE_BODY__ = "  <div class=\"wrap settings\">\n    <h1>页面走丢了</h1>\n    <p class=\"page-desc\">这个地址没有对应的页面，可能是链接写错了，或者页面被挪走了。(´･ω･`)</p>\n    <p class=\"nf-links\">\n      <a class=\"article-link\" href=\"index.html\">回到首页</a>\n      <a class=\"article-link\" href=\"articles.html\">看看文章</a>\n      <a class=\"article-link\" href=\"tools.html\">去工具页</a>\n    </p>\n    <a class=\"back lq-btn\" href=\"index.html\" draggable=\"false\">← 返回首页</a>\n  </div>";</script>
+<script>window.__PAGE_BODY__ = "  <div class=\"wrap settings\">\n    <h1>页面走丢了</h1>\n    <p class=\"page-desc\">这个地址没有对应的页面，可能是链接写错了，或者页面被挪走了。(´･ω･`)</p>\n    <p class=\"nf-links\">\n      <a class=\"article-link\" href=\"/index.html\">回到首页</a>\n      <a class=\"article-link\" href=\"/articles.html\">看看文章</a>\n      <a class=\"article-link\" href=\"/tools.html\">去工具页</a>\n    </p>\n    <a class=\"back lq-btn\" href=\"/index.html\" draggable=\"false\">← 返回首页</a>\n  </div>";</script>
   <div class="wrap settings">
     <h1>页面走丢了</h1>
     <p class="page-desc">这个地址没有对应的页面，可能是链接写错了，或者页面被挪走了。(´･ω･`)</p>
     <p class="nf-links">
-      <a class="article-link" href="index.html">回到首页</a>
-      <a class="article-link" href="articles.html">看看文章</a>
-      <a class="article-link" href="tools.html">去工具页</a>
+      <a class="article-link" href="/index.html">回到首页</a>
+      <a class="article-link" href="/articles.html">看看文章</a>
+      <a class="article-link" href="/tools.html">去工具页</a>
     </p>
-    <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
+    <a class="back lq-btn" href="/index.html" draggable="false">← 返回首页</a>
   </div>
 </div>
 

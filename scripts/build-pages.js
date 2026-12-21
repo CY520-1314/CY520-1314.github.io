@@ -354,13 +354,27 @@ function notFoundBody() {
     <h1>页面走丢了</h1>
     <p class="page-desc">这个地址没有对应的页面，可能是链接写错了，或者页面被挪走了。(´･ω･\`)</p>
     <p class="nf-links">
-      <a class="article-link" href="index.html">回到首页</a>
-      <a class="article-link" href="articles.html">看看文章</a>
-      <a class="article-link" href="tools.html">去工具页</a>
+      <a class="article-link" href="/index.html">回到首页</a>
+      <a class="article-link" href="/articles.html">看看文章</a>
+      <a class="article-link" href="/tools.html">去工具页</a>
     </p>
-    <a class="back lq-btn" href="index.html" draggable="false">← 返回首页</a>
+    <a class="back lq-btn" href="/index.html" draggable="false">← 返回首页</a>
   </div>`;
 }
+
+/* 404 页专用：全站页面都在根目录，深层路径一定是错误入口。
+   这段内联脚本不依赖任何外部资源，在样式/脚本加载前就把地址
+   归位到 /404.html，避免相对路径资源全部失效导致页面卡死。 */
+var NOT_FOUND_HEAD = `<script>
+(function () {
+  try {
+    var seg = location.pathname.split('/');
+    if (seg.length > 2) {
+      location.replace('/404.html?from=' + encodeURIComponent(location.pathname + location.search));
+    }
+  } catch (e) {}
+})();
+</script>`;
 
 function publishBody() {
   return `  <div class="wrap settings">
@@ -466,6 +480,7 @@ PAGES.forEach(function (p) {
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>${p.title}</title>
+${p.id === '404' ? NOT_FOUND_HEAD : ''}
 <style>${CRITICAL}
 </style>
 <link rel="preload" href="assets/fonts/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
