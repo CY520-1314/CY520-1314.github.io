@@ -80,6 +80,7 @@
 /* 导航里的头像（同主页头像，斜 -2.5°） */
 .brand-avatar { display: inline-flex; width: 38px; height: 38px; }
 .brand-avatar img {
+  cursor: zoom-in;
   display: block; width: 100%; height: 100%; object-fit: cover;
   border-radius: 9px; transform: rotate(-2.5deg);
   transition: transform .55s var(--ease);

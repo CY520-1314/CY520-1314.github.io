@@ -434,8 +434,24 @@
     });
   }
 
+  /* 头像点击放大：复用同一套灯箱（首页头像 + 设置页导航头像） */
+  function bindAvatarZoom() {
+    if (document.__avatarZoomBound) return;
+    document.__avatarZoomBound = true;
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var img = t.closest('.portrait img, .brand-avatar img');
+      if (!img) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(img.getAttribute('src'), img, img.getAttribute('alt') || '我的头像');
+    });
+  }
+
   function init() {
     var page = (document.body && document.body.getAttribute('data-page')) || '';
+    bindAvatarZoom();
     if (page === 'articles') {
       initArticles();
     }
@@ -446,6 +462,7 @@
   window.BlogArticles.initList = initArticles;
   window.BlogArticles.initArticle = initArticle;
   window.BlogArticles.renderInline = inline;
+  window.BlogArticles.openLightbox = openLightbox;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
